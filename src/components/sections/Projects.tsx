@@ -2,6 +2,8 @@
 
 import Container from "@/components/layout/Container";
 import { useState } from "react";
+import { JSX } from "react";
+
 import {
   BoxSeam,
   Database,
