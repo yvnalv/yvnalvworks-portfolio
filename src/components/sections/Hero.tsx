@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { FaTwitter, FaInstagram, FaLinkedin, FaGithub } from 'react-icons/fa';
+import {FaInstagram, FaLinkedin, FaGithub } from 'react-icons/fa';
 import Container from "@/components/layout/Container";
 
 export default function Hero() {
