@@ -32,7 +32,7 @@ export default function Hero() {
             View Projects
           </Link>
           <a
-            href="/resume.pdf"
+            href="/(CV) Yovan Alvianto - Software Engineer.pdf"
             download
             className="inline-block border border-[#c1ff72] text-[#c1ff72] hover:bg-[#c1ff72] hover:text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] hover:shadow-teal-500/20 shadow"
           >
@@ -43,13 +43,13 @@ export default function Hero() {
 
         {/* Social Icons */}
         <div className="flex space-x-6 mt-2">
-          <a href="#" aria-label="Github" className="text-gray-400 hover:text-white">
+          <a href="https://github.com/yvnalv" aria-label="Github" className="text-gray-400 hover:text-white">
             <FaGithub className="w-6 h-6" />
           </a>
-          <a href="#" aria-label="Instagram" className="text-gray-400 hover:text-white">
+          <a href="https://www.instagram.com/yvnalvworks" aria-label="Instagram" className="text-gray-400 hover:text-white">
             <FaInstagram className="w-6 h-6" />
           </a>
-          <a href="#" aria-label="LinkedIn" className="text-gray-400 hover:text-white">
+          <a href="https://www.linkedin.com/in/yovan-alvianto/" aria-label="LinkedIn" className="text-gray-400 hover:text-white">
             <FaLinkedin className="w-6 h-6" />
           </a>
         </div>

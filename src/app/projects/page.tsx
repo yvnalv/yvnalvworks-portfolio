@@ -5,6 +5,7 @@ import { JSX } from "react";
 import Container from "@/components/layout/Container";
 import Image from "next/image";
 import Link from "next/link";
+import { projects } from "@/data/projects";
 
 import {
   BoxSeam,
@@ -14,59 +15,14 @@ import {
   Cpu,
 } from "react-bootstrap-icons";
 
-interface Project {
-  title: string;
-  slug: string;
-  description: string;
-  tags: string[];
-  icon: JSX.Element;
-  image: string;
-}
-
-
-const projects: Project[] = [
-  {
-    title: "Zaiko - SME Inventory System",
-    slug: "zaiko-inventory-system",
-    description: "Developed a web-based inventory system for small businesses to manage stock and orders efficiently.",
-    tags: ["Software Development", "Inventory", "UI/UX"],
-    icon: <BoxSeam className="text-3xl" />,
-    image: "/images/projects/zaiko.png",
-  },
-  {
-    title: "E-Commerce Price Tracker",
-    slug: "price-tracker",
-    description: "Automated product price scraping from online stores for real-time competitive analysis.",
-    tags: ["Web Scraping", "Data Collection", "Automation"],
-    icon: <Database className="text-3xl" />,
-    image: "/images/projects/price-tracker.jpg",
-  },
-  {
-    title: "Trashr - Smart Trash Bin",
-    slug: "trashr-smart-trash-bin",
-    description: "Built an IoT-based waste management system with fill-level sensors and cloud data logging.",
-    tags: ["IoT", "Hardware Integration"],
-    icon: <Trash className="text-3xl" />,
-    image: "/images/projects/trasher.jpg",
-  },
-  {
-    title: "Energy Monitoring System",
-    slug: "energy-monitoring",
-    description: "Implemented a real-time electricity usage monitoring dashboard with forecasting and anomaly detection.",
-    tags: ["IoT", "Machine Learning", "Dashboard"],
-    icon: <HddNetwork className="text-3xl" />,
-    image: "/images/projects/energy-monitoring.png",
-  },
-  {
-    title: "Used Car Price Prediction",
-    slug: "car-price-prediction",
-    description: "Deployed a machine learning model via REST API to predict car prices based on features.",
-    tags: ["ML Model", "API", "Web App"],
-    icon: <Cpu className="text-3xl" />,
-    image: "/images/projects/car-price.jpg",
-  },
-];
-
+// map icon name to actual component
+const iconMap: Record<string, JSX.Element> = {
+  BoxSeam: <BoxSeam className="text-3xl" />,
+  Cpu: <Cpu className="text-3xl" />,
+  Database: <Database className="text-3xl" />,
+  HddNetwork: <HddNetwork className="text-3xl" />,
+  Trash: <Trash className="text-3xl" />,
+};
 
 const ITEMS_PER_PAGE = 6;
 
@@ -109,8 +65,8 @@ export default function ProjectsPage() {
               className="w-full h-44 object-cover"
             />
 
-            <div className="flex items-center gap-4 px-6 pt-4 group-hover:text-[#121212]">
-              {project.icon}
+            <div className="flex items-center text-[#c1ff72] gap-4 px-6 pt-4 group-hover:text-[#121212]">
+              {iconMap[project.icon]}
               <h3 className="text-white font-semibold text-lg group-hover:text-[#121212]">
                 {project.title}
               </h3>

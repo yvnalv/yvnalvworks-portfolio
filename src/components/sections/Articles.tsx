@@ -18,13 +18,13 @@ export default function ArticlesSection() {
         <p className="text-gray-400">
           Insights and case studies from our projects, research, and client work.
         </p>
-      </div>
+      </div> 
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {articles.map((article, idx) => (
           <div
             key={idx}
-            className="group bg-[#232325] rounded-sm overflow-hidden shadow hover:shadow-teal-500/20 hover:scale-[1.02] transition duration-200 flex flex-col"
+            className="group bg-[#232325] rounded-sm overflow-hidden shadow hover:shadow-[#c1ff72] hover:scale-[1.02] transition duration-200 flex flex-col"
           >
             <div className="relative w-full h-48">
               <Image

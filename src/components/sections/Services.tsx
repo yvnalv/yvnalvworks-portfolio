@@ -116,7 +116,7 @@ export default function Services() {
             key={idx}
             href={`/projects?category=${service.slug}`}
             aria-label={`View projects for ${service.title}`}
-            className="flex flex-col gap-2 bg-[#232325] rounded-sm px-6 py-5 shadow hover:shadow-teal-500/20 transition-shadow hover:scale-[1.02] duration-200"
+            className="flex flex-col gap-2 bg-[#232325] rounded-sm px-6 py-5 shadow hover:shadow-[#c1ff72] transition-shadow hover:scale-[1.02] duration-200"
           >
             <div className="flex items-center gap-4">
               <div>{service.icon}</div>
