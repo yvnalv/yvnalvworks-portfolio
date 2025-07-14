@@ -5,7 +5,6 @@ import { JSX } from "react";
 import Container from "@/components/layout/Container";
 import Image from "next/image";
 import Link from "next/link";
-import ProjectCard from "@/components/cards/ProjectCard";
 
 import {
   BoxSeam,
@@ -85,7 +84,7 @@ export default function ProjectsPage() {
             Portfolio
         </span>
         <h2 className="text-3xl md:text-4xl font-bold mt-2 mb-4">
-            Solutions We've Built for Real-World Impact
+            Solutions We have Built for Real-World Impact
         </h2>
         <p className="text-gray-400 leading-relaxed">
             These projects reflect our commitment to solving real business challenges using data, technology, and design.
