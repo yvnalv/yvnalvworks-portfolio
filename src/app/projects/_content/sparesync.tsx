@@ -7,9 +7,10 @@ import { ChevronLeft, ChevronRight } from "react-bootstrap-icons";
 export default function Sparesync() {
     const screenshots = [
     "/images/projects/sparesync/sign-in.png",
-    "/images/projects/sparesync/dashboard.jpg",
-    "/images/projects/sparesync/transaction.jpg",
-    "/images/projects/sparesync/report.jpg",
+    "/images/projects/sparesync/dashboard.png",
+    "/images/projects/sparesync/transaction.png",
+    "/images/projects/sparesync/traceability.png",
+    "/images/projects/sparesync/report.png",
   ];
 
   const [index, setIndex] = useState(0);
@@ -26,7 +27,7 @@ export default function Sparesync() {
     <div className="max-w-5xl mx-auto py-30 md:py-40 px-4">
       {/* Title */}
       <h1 className="text-3xl md:text-5xl font-bold mb-4">
-        SpareSync: Inventory Management System
+        SpareSync : Inventory Management
       </h1>
 
       {/* Tags */}
@@ -77,6 +78,38 @@ export default function Sparesync() {
           Instead of forcing enterprise-grade systems, we focused on intuitive, web-based solutions with role-based access and responsive design.
         </p>
       </section>
+      
+      
+      <section className="mt-14">
+        <h2 className="text-2xl font-semibold mb-6">Project Showcase</h2>
+
+        <div className="relative w-full max-w-6xl h-[230px] md:h-[500px] mx-auto overflow-hidden rounded shadow-lg border border-zinc-700">
+            <Image
+            src={screenshots[index]}
+            alt={`Screenshot ${index + 1}`}
+            fill
+            className="object-cover transition-opacity duration-300"
+            />
+
+            {/* Arrows */}
+            <button
+            onClick={prevImage}
+            className="absolute left-3 top-1/2 -translate-y-1/2 bg-zinc-800/70 hover:bg-zinc-700 text-white p-2 rounded-full"
+            >
+            <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+            onClick={nextImage}
+            className="absolute right-3 top-1/2 -translate-y-1/2 bg-zinc-800/70 hover:bg-zinc-700 text-white p-2 rounded-full"
+            >
+            <ChevronRight className="w-5 h-5" />
+            </button>
+        </div>
+
+        <p className="text-sm text-gray-400 text-center mt-3 mb-4">
+            Toggle to explore key features of the SpareSync inventory dashboard.
+        </p>
+      </section>
 
       <section className="mb-10">
         <h2 className="text-2xl font-semibold mb-2">Methodology & Key Features</h2>
@@ -108,37 +141,6 @@ export default function Sparesync() {
             <li>Faster transaction processing</li>
           </ul>
         </div>
-      </section>
-      
-      <section className="mt-14">
-        <h2 className="text-2xl font-semibold mb-6">Project Showcase</h2>
-
-        <div className="relative w-full max-w-6xl h-[230px] md:h-[500px] mx-auto overflow-hidden rounded shadow-lg border border-zinc-700">
-            <Image
-            src={screenshots[index]}
-            alt={`Screenshot ${index + 1}`}
-            fill
-            className="object-cover transition-opacity duration-300"
-            />
-
-            {/* Arrows */}
-            <button
-            onClick={prevImage}
-            className="absolute left-3 top-1/2 -translate-y-1/2 bg-zinc-800/70 hover:bg-zinc-700 text-white p-2 rounded-full"
-            >
-            <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-            onClick={nextImage}
-            className="absolute right-3 top-1/2 -translate-y-1/2 bg-zinc-800/70 hover:bg-zinc-700 text-white p-2 rounded-full"
-            >
-            <ChevronRight className="w-5 h-5" />
-            </button>
-        </div>
-
-        <p className="text-sm text-gray-400 text-center mt-3">
-            Toggle to explore key features of the SpareSync inventory dashboard.
-        </p>
       </section>
 
     </div>

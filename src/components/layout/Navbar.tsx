@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const navItems = [
-  { name: "Home", href: "/" },
+  // { name: "Home", href: "/" },
   { name: "Projects", href: "/projects" },
   { name: "Services", href: "/services" },
   { name: "Resume", href: "/resume" },

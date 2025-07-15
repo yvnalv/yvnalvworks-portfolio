@@ -18,7 +18,7 @@ export default function Hero() {
           Data Scientist<br />and Software Engineer.
         </h1>
         <p className="text-gray-300 mb-6 text-left">
-          I’m Yovan Alvianto, a data scientist and software designer based in Indonesia.
+          I’m Yovan Alvianto, a data scientist and software engineer based in Indonesia.
           <br />
           I really love working with data and help people to make the right data-driven decisions.
         </p>
