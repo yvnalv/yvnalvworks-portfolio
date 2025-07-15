@@ -1,26 +1,28 @@
 // app/projects/[slug]/page.tsx
 import { notFound } from "next/navigation";
-import { Metadata } from "next";
-import SpareSync from "../_content/sparesync-inventory-system";
+import SpareSync from "../_content/sparesync";
+import { projects } from '@/data/projects';
+
+type Props = {
+  params: Promise<{ slug: string }>;
+};
 
 const components: Record<string, React.FC> = {
-  "sparesync-inventory-system": SpareSync,
+  "sparesync": SpareSync,
 };
 
 export async function generateStaticParams() {
   return Object.keys(components).map((slug) => ({ slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  return {
-    title: params.slug.replace(/-/g, " ").toUpperCase(),
-    description: `Case study for ${params.slug}`,
-  };
-}
+// Do NOT use async here
+export default async  function ProjectDetailPage({ params }: Props) {
+  const { slug } = await params;
+  const project = projects.find((p) => p.slug === slug);
 
-// 🔥 Do NOT use async here
-export default function Page({ params }: { params: { slug: string } }) {
-  const Component = components[params.slug];
+  const Component = components[slug];
+
+  if (!project) return notFound();
 
   if (!Component) return notFound();
 

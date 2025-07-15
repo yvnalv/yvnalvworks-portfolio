@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "react-bootstrap-icons";
 
-export default function ZaikoInventorySystem() {
+export default function Sparesync() {
     const screenshots = [
     "/images/projects/sparesync/sign-in.png",
     "/images/projects/sparesync/dashboard.jpg",

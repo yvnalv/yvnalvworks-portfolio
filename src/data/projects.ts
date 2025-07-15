@@ -10,7 +10,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     title: "SpareSync - Inventory System",
-    slug: "sparesync-inventory-system",
+    slug: "sparesync",
     description: "Developed a web-based inventory system for small businesses to manage stock and orders efficiently.",
     tags: ["Software Development", "Inventory", "UI/UX"],
     icon: "BoxSeam",
