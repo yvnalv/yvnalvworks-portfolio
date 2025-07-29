@@ -6,28 +6,35 @@ import Container from "@/components/layout/Container";
 import { CheckCircleFill } from "react-bootstrap-icons";
 
 const skills = [
-  { name: "Python", level: 90 },
-  { name: "JavaScript/TypeScript", level: 85 },
-  { name: "C# / ASP.NET", level: 80 },
-  { name: "SQL", level: 75 },
-  { name: "Machine Learning", level: 85 },
+  { name: "Python", level: 95 },
+  { name: "Machine Learning", level: 90 },
+  { name: "C# / ASP.NET", level: 90 },
+  { name: "Agentic AI", level: 75 },
+  { name: "SQL", level: 80 },
   { name: "IoT Integration", level: 70 },
 ];
 
 const certificates = [
   {
-    title: "TensorFlow Developer Certificate",
-    issuedBy: "DeepLearning.AI",
-    year: 2024,
+    title: "Data Scientist Certificate",
+    issuedBy: "Datacamp",
+    year: 2025,
     description:
-      "Covered neural networks, computer vision, and deployment using TensorFlow ecosystem.",
+      "Completed advanced curriculum covering supervised and unsupervised machine learning, model evaluation, feature engineering, and real-world applications of classification, regression, and clustering. Gained hands-on experience with tools such as scikit-learn, XGBoost, and SQL for data-driven problem solving at scale.",
   },
   {
-    title: "Microsoft Certified: Azure Data Scientist Associate",
-    issuedBy: "Microsoft",
+    title: "Data Scientist Associate Certificate",
+    issuedBy: "Datacamp",
+    year: 2025,
+    description:
+      "Validated foundational skills in Python, data manipulation (pandas), data visualization (Matplotlib & Seaborn), statistical thinking, and introductory machine learning. Demonstrated capability to work through the full data science lifecycle from data cleaning to insights.",
+  },
+  {
+    title: "Cloud Practitioner Essentials (AWS)",
+    issuedBy: "Dicoding",
     year: 2023,
     description:
-      "Focused on building, evaluating, and deploying ML models on Azure platform.",
+      "Gained foundational knowledge of AWS cloud services, global infrastructure, security best practices, pricing models, and deployment strategies. Developed understanding of core services such as EC2, S3, RDS, and IAM, and how to leverage the cloud for scalable, cost-effective solutions.Focused on building, evaluating, and deploying ML models on Azure platform.",
   },
 ];
 
@@ -76,8 +83,24 @@ export default function ResumePage() {
                 "Python, TypeScript, C#, SQL",
                 "Next.js, ASP.NET Core, Express.js",
                 "TailwindCSS, Bootstrap",
-                "PostgreSQL, MongoDB, Firebase",
-                "Docker, Git, Vercel, Azure",
+                "PostgreSQL, MongoDB, SQL Server",
+                "AWS, Docker, Git, Vercel, Azure",
+              ]} />
+            </Section>
+
+            {/* Languages */}
+            <Section title="Languages">
+              <InfoList items={[
+                "Indonesian - Native",
+                "English – Professional Working Proficiency",
+                "Japanese – Intermediate Proficiency",
+              ]} />
+            </Section>
+
+            {/* Awards */}
+            <Section title="Awards">
+              <InfoList items={[
+                "2nd Winner of Panasonic Asia Pacific Cost Buster Competition in Singapore",
               ]} />
             </Section>
           </div>
@@ -87,37 +110,48 @@ export default function ResumePage() {
             {/* Summary */}
             <Section title="Summary">
               <p className="text-gray-300 text-sm leading-relaxed">
-                Experienced Data Scientist & Software Engineer with a strong background in full-stack development, machine learning, and IoT system integration. Proven ability to build scalable, data-driven applications and real-time dashboards for SMEs and enterprises.
+                Innovative and results-driven professional with 5+ years of experience in data-driven software engineering, data science, and machine learning. Proven ability to design and deploy intelligent systems that extract insights, automate workflows, and support strategic decision-making. Skilled in building robust APIs, scalable web applications, and efficient data pipelines. Experienced in professional web scraping, collecting and processing large-scale structured and unstructured data from diverse sources. Passionate about turning data into actionable value through clean architecture, machine learning models, and end-to-end deployment solutions.
               </p>
             </Section>
 
             {/* Experience */}
-            <Section title="Experience">
+            <Section title="Professional Experience">
               <Job
-                title="Software Engineer – Freelance"
-                time="2022 – Present"
+                title="Data Scientist – Freelance & Project-based"
+                time="2020 – Present"
                 bullets={[
-                  "Developed custom inventory systems and web dashboards for SMEs",
-                  "Built full-stack energy monitoring systems with IoT integration",
-                  "Deployed ML models via REST API for business applications",
+                  "Built industrial energy monitoring system combining real-time IoT data ingestion, forecasting, and anomaly detection.",
+                  "Designed robust data pipelines to collect electricity usage (voltage, current, power factor) via ESP32 devices and MQTT, storing time-series data in SQL Server.",
+                  "Built and deployed ML models to forecast energy consumption, detect abnormal patterns, and enable proactive energy management.",
+                  "Built a web scraping pipeline to collect used car pricing data from one of Indonesia’s largest car e-commerce platforms. Performed data cleaning, preprocessing, and exploratory analysis to uncover market trends and pricing patterns.",
                 ]}
               />
               <Job
-                title="Data Scientist – Project-based"
-                time="2021 – 2022"
+                title="Production Innovation & Digital Transformation"
+                time="2012 – Present"
                 bullets={[
-                  "Performed EDA, cleaning, and modeling of real-world datasets",
-                  "Delivered accurate ML models and visualized insights for stakeholders",
-                  "Worked in agile teams with Git, Docker, and cloud environments",
+                  "Actively contributed in roadmap planning, developing, and deploying digital solutions as part of the company’s digital transformation, achieved 30% manual process reduction.",
+                  "Developed end-to-end web apps using ASP.NET Core + SignalR & SQL Server for real-time spare parts inventory control solutions and BI dashboards. Save 80% from the manual transaction time & eliminate paper usage.",
+                  "Built C#/.NET Core desktop applications for real-time production line monitoring. Enabled early detection of bottlenecks and deviations using rule-based logic and statistical methods, empowering supervisors with actionable insights to improve takt time, line balance, and overall equipment efficiency (OEE).",
+                  "Designed and deployed REST APIs to unify inventory and maintenance data, enabling predictive maintenance through time-series analysis and anomaly detection on equipment usage patterns.",
+                ]}
+              />              
+              <Job
+                title=" Panasonic Technical College Japan"
+                time="2018 – 2019"
+                bullets={[
+                  "Specialized comprehensive program blending technical skills, business management, and industry 4.0 practices.",
+                  "Gained hands-on experience in IoT development, smart manufacturing, and digital transformation projects.",
+                  "Trained in a Japanese environment, gaining cross-cultural communication skills and a high standard of discipline",
                 ]}
               />
             </Section>
 
             {/* Education */}
             <Section title="Education">
-              <p className="text-white font-semibold text-sm">Bachelor of Computer Science</p>
-              <p className="text-gray-400 text-sm">Universitas [Your School Name], 2017 – 2021</p>
-              <p className="italic text-sm text-gray-400">GPA: 3.8 / 4.0</p>
+              <p className="text-white font-semibold text-sm"> Associate Degree in Information Systems</p>
+              <p className="text-gray-400 text-sm"> Universitas Bina Sarana Informatika, 2011 – 2015</p>
+              <p className="italic text-sm text-gray-400">GPA: 3.25 / 4.0</p>
             </Section>
           </div>
         </div>
