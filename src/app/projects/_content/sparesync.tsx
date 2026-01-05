@@ -44,7 +44,7 @@ export default function Sparesync() {
 
       {/* Cover Image */}
       <Image
-        src="/images/projects/zaiko.png"
+        src="/images/projects/sparesync/Cover.png"
         alt="SpareSync Inventory System"
         width={1200}
         height={600}

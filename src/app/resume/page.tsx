@@ -8,15 +8,15 @@ import { CheckCircleFill } from "react-bootstrap-icons";
 const skills = [
   { name: "Python", level: 95 },
   { name: "Machine Learning", level: 90 },
-  { name: "C# / ASP.NET", level: 90 },
-  { name: "Agentic AI", level: 75 },
+  { name: ".NET", level: 90 },
+  { name: "Computer Vision", level: 85 },
   { name: "SQL", level: 80 },
   { name: "IoT Integration", level: 70 },
 ];
 
 const certificates = [
   {
-    title: "Data Scientist Certificate",
+    title: "Data Scientist Professional Certificate",
     issuedBy: "Datacamp",
     year: 2025,
     description:
@@ -70,7 +70,9 @@ export default function ResumePage() {
             <Section title="Skills">
               <InfoList items={[
                 "Data Science, Machine Learning",
-                "Full-Stack Software Development",
+                "System Architecture",
+                "Software Development",
+                "Computer Vision",
                 "REST API, SQL/NoSQL, Web Scraping",
                 "Real-Time Systems, IoT Integration",
                 "Cloud Deployment, CI/CD",
@@ -82,7 +84,7 @@ export default function ResumePage() {
               <InfoList items={[
                 "Python, TypeScript, C#, SQL",
                 "Next.js, ASP.NET Core, Express.js",
-                "TailwindCSS, Bootstrap",
+                ".NET, TailwindCSS, Bootstrap",
                 "PostgreSQL, MongoDB, SQL Server",
                 "AWS, Docker, Git, Vercel, Azure",
               ]} />

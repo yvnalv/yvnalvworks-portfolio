@@ -9,11 +9,27 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: "VialVision",
+    slug: "vialvision",
+    description: "An edge-AI computer vision system using YOLO on Raspberry Pi to detect and classify vial conditions.",
+    tags: ["Computer Vision", "AI", "Raspberry Pi"],
+    icon: "Eye",
+    image: "/images/projects/vialvision/cover.png",
+  },
+  {
+    title: "Genome Visualization",
+    slug: "genome-visualization",
+    description: "Built a reproducible Python pipeline to generate publication-quality comparative genome figures.",
+    tags: ["Bioinformatics", "Data Visualization"],
+    icon: "Diagram3",
+    image: "/images/projects/genome/cover.png",
+  },
+  {
     title: "Volto - Energy Monitoring",
     slug: "volto",
     description: "Implemented a real-time electricity usage monitoring dashboard with forecasting and anomaly detection.",
-    tags: ["IoT", "Machine Learning", "Dashboard"],
-    icon: "HddNetwork",
+    tags: ["IoT", "Machine Learning", "Web App"],
+    icon: "LightningCharge",
     image: "/images/projects/volto/cover.png",
   },
   {
@@ -33,12 +49,20 @@ export const projects: Project[] = [
     image: "/images/projects/pricetracker/cover.png",
   },
   {
+    title: "Prodigy - Production System",
+    slug: "prodigy",
+    description: "Developed a full-scale production monitoring system to improve decision-making on the shop floor.",
+    tags: ["Web App", "Real-time System", "Digital Transformation"],
+    icon: "HddNetwork",
+    image: "/images/projects/prodigy/cover.png",
+  },
+  {
     title: "SpareSync - Inventory Management",
     slug: "sparesync",
     description: "Developed a web-based inventory system for small businesses to manage stock and orders efficiently.",
-    tags: ["Software Development", "Inventory", "UI/UX"],
+    tags: ["Web App", "Machine Learning", "Digital Transformation"],
     icon: "BoxSeam",
-    image: "/images/projects/zaiko.png",
+    image: "/images/projects/sparesync/Cover.png",
   },
   {
     title: "Trashr - Smart Trash Bin",

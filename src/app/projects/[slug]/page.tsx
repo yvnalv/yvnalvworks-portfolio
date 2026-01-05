@@ -7,6 +7,9 @@ import CarPricePrediction from "../_content/carprice";
 import { projects } from '@/data/projects';
 import type { Metadata } from "next";
 import PriceTracker from "../_content/pricetracker";
+import GenomeVisualization from "../_content/genomeviz";
+import Prodigy from "../_content/prodigy";
+import VialVision from "../_content/vialvision";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -18,6 +21,9 @@ const components: Record<string, React.FC> = {
   "trashr": Trashr,
   "car-price-prediction": CarPricePrediction,
   "price-tracker": PriceTracker,
+  "genome-visualization": GenomeVisualization,
+  "prodigy": Prodigy,
+  "vialvision": VialVision,
 };
 
 export async function generateStaticParams() {

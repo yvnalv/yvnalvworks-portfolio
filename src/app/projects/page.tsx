@@ -13,6 +13,8 @@ import {
   Trash,
   HddNetwork,
   Cpu,
+  Eye,
+  LightningCharge
 } from "react-bootstrap-icons";
 
 // map icon name to actual component
@@ -22,6 +24,9 @@ const iconMap: Record<string, JSX.Element> = {
   Database: <Database className="text-3xl" />,
   HddNetwork: <HddNetwork className="text-3xl" />,
   Trash: <Trash className="text-3xl" />,
+  Eye: <Eye className="text-3xl" />,
+  LightningCharge: <LightningCharge className="text-3xl" />,
+
 };
 
 const ITEMS_PER_PAGE = 6;
@@ -35,7 +40,7 @@ export default function ProjectsPage() {
 
   return (
     <Container className="py-30 md:pt-40 pb-20">
-      <div className="mb-10 max-w-3xl">
+      <div className="mb-10 max-w-12xl">
         <span className="text-gray-400 uppercase tracking-widest text-sm font-semibold">
             Portfolio
         </span>
@@ -99,7 +104,7 @@ export default function ProjectsPage() {
               onClick={() => setPage(i + 1)}
               className={`px-4 py-2 rounded-sm border ${
                 page === i + 1
-                  ? "bg-teal-500 text-black"
+                  ? "bg-[#c1ff72] text-black"
                   : "text-gray-300 border-gray-600 hover:bg-gray-700"
               } transition`}
             >

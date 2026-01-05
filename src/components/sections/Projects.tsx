@@ -12,6 +12,9 @@ import {
   Database,
   HddNetwork,
   Trash,
+  Diagram3,
+  Eye,
+  LightningCharge
 } from "react-bootstrap-icons";
 
 // map icon name to actual component
@@ -21,6 +24,9 @@ const iconMap: Record<string, JSX.Element> = {
   Database: <Database className="text-3xl" />,
   HddNetwork: <HddNetwork className="text-3xl" />,
   Trash: <Trash className="text-3xl" />,
+  Diagram3: <Diagram3 className="text-3xl" />,
+  Eye: <Eye className="text-3xl" />,
+  LightningCharge: <LightningCharge className="text-3xl" />,
 };
 
 
@@ -40,7 +46,7 @@ export default function Projects() {
           Featured Projects
         </h2>
         <p className="text-gray-400">
-          Explore real-world projects in AI, software, IoT, and data science.
+          Explore real-world projects in data science, software, IoT, computer vision and AI.
         </p>
       </div>
 
