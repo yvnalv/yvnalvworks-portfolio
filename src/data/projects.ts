@@ -62,7 +62,7 @@ export const projects: Project[] = [
     description: "Developed a web-based inventory system for small businesses to manage stock and orders efficiently.",
     tags: ["Web App", "Machine Learning", "Digital Transformation"],
     icon: "BoxSeam",
-    image: "/images/projects/sparesync/Cover.png",
+    image: "/images/projects/sparesync/cover.png",
   },
   {
     title: "Trashr - Smart Trash Bin",
