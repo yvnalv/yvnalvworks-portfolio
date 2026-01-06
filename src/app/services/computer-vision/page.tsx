@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/data/projects";
-import { Eye } from "react-bootstrap-icons";
+// import { Eye } from "react-bootstrap-icons";
 
 const EMAIL = "yvnalvworks@gmail.com"; // <-- change if needed
 
