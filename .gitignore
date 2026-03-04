@@ -23,6 +23,8 @@
 # misc
 .DS_Store
 *.pem
+nginx/ssl/*.crt
+nginx/ssl/*.key
 
 # debug
 npm-debug.log*
