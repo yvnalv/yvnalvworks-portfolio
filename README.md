@@ -8,24 +8,6 @@ This project includes:
 - `docker-compose.yml` for app + nginx
 - `nginx/default.conf` as reverse proxy config
 
-### Generate local self-signed certificate (required for HTTPS)
-
-Create cert files under `nginx/ssl` using Docker (no OpenSSL install needed on your machine).
-
-PowerShell:
-
-```powershell
-New-Item -ItemType Directory -Force nginx/ssl | Out-Null
-docker run --rm -v "${PWD}/nginx/ssl:/certs" alpine/openssl req -x509 -nodes -newkey rsa:2048 -keyout /certs/localhost.key -out /certs/localhost.crt -days 365 -subj "/CN=localhost"
-```
-
-Bash:
-
-```bash
-mkdir -p nginx/ssl
-docker run --rm -v "$(pwd)/nginx/ssl:/certs" alpine/openssl req -x509 -nodes -newkey rsa:2048 -keyout /certs/localhost.key -out /certs/localhost.crt -days 365 -subj "/CN=localhost"
-```
-
 ### Prerequisites
 
 - Docker Desktop installed and running
@@ -37,10 +19,9 @@ docker compose up -d --build
 ```
 
 Open `http://localhost:8080`.
-Open `https://localhost:8443` for HTTPS (browser warning is expected with self-signed cert).
 
 By default this setup maps nginx to host port `8080` to avoid conflicts on local machines.
-If you want another port, set `NGINX_PORT` (HTTP) and `NGINX_SSL_PORT` (HTTPS) before running compose.
+If you want another port, set `NGINX_PORT` before running compose.
 
 ### Logs
 
@@ -60,30 +41,136 @@ docker compose down
 docker compose up -d --build
 ```
 
-## Notes for VPS (DigitalOcean)
+## Deploy to DigitalOcean Droplet (Docker + Nginx + Let's Encrypt)
 
-Use the same files from this repository on your VPS. You do not need to create another Dockerfile directly on the VPS.
+This repository now includes production-specific files:
 
-Typical steps on VPS:
+- `docker-compose.prod.yml`
+- `nginx/prod-http.conf`
+- `nginx/prod-https.conf`
+- `.env.prod.example`
+- `scripts/renew-letsencrypt.sh`
 
-1. Install Docker + Docker Compose plugin.
-2. Clone this repository.
-3. Run:
+### 1) Create droplet + install base packages
+
+Create an Ubuntu droplet (22.04/24.04), add your SSH key, then connect:
 
 ```bash
-NGINX_PORT=80
-docker compose up -d --build
+ssh root@YOUR_DROPLET_IP
 ```
 
-On PowerShell:
+Update packages and install tools:
 
-```powershell
-$env:NGINX_PORT="80"
-docker compose up -d --build
+```bash
+apt update && apt upgrade -y
+apt install -y ca-certificates curl gnupg lsb-release git ufw
 ```
 
-4. Point your domain DNS A record to VPS IP.
-5. Add HTTPS (Let's Encrypt/certbot or a proxy like Caddy/Traefik).
+### 2) Install Docker Engine + Compose plugin
+
+```bash
+install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+chmod a+r /etc/apt/keyrings/docker.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo $VERSION_CODENAME) stable" | tee /etc/apt/sources.list.d/docker.list > /dev/null
+apt update
+apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+docker --version
+docker compose version
+```
+
+### 3) Configure firewall
+
+```bash
+ufw allow OpenSSH
+ufw allow 80/tcp
+ufw allow 443/tcp
+ufw --force enable
+```
+
+### 4) Clone repository and configure production env
+
+```bash
+git clone YOUR_REPO_URL app
+cd app
+cp .env.prod.example .env.prod
+```
+
+Edit `.env.prod` and set real values:
+
+- `LETSENCRYPT_EMAIL`
+- `PRIMARY_DOMAIN`
+- `SECONDARY_DOMAIN`
+- keep `NGINX_CONF=prod-http.conf` for first bootstrapping
+
+### 5) Point DNS records before requesting certificate
+
+Set domain DNS `A` records:
+
+- `PRIMARY_DOMAIN` -> droplet public IP
+- `SECONDARY_DOMAIN` -> droplet public IP
+
+Wait until DNS resolves to your droplet.
+
+### 6) Start app + nginx in HTTP mode
+
+```bash
+docker compose --env-file .env.prod -f docker-compose.yml -f docker-compose.prod.yml up -d --build app nginx
+```
+
+### 7) Issue initial Let's Encrypt certificate (webroot)
+
+```bash
+docker compose --env-file .env.prod -f docker-compose.yml -f docker-compose.prod.yml run --rm certbot \
+	certonly --webroot -w /var/www/certbot \
+	--email "$LETSENCRYPT_EMAIL" --agree-tos --no-eff-email \
+	--cert-name portfolio \
+	-d "$PRIMARY_DOMAIN" -d "$SECONDARY_DOMAIN"
+```
+
+### 8) Switch nginx to HTTPS config
+
+Update `.env.prod`:
+
+```bash
+NGINX_CONF=prod-https.conf
+```
+
+Reload deployment:
+
+```bash
+docker compose --env-file .env.prod -f docker-compose.yml -f docker-compose.prod.yml up -d nginx
+```
+
+Open `https://YOUR_DOMAIN`.
+
+### 9) Enable automatic renewal
+
+Make script executable:
+
+```bash
+chmod +x scripts/renew-letsencrypt.sh
+```
+
+Add cron job (runs daily at 03:15):
+
+```bash
+crontab -e
+```
+
+Add:
+
+```cron
+15 3 * * * cd /home/YOUR_USER/app && ENV_FILE=.env.prod ./scripts/renew-letsencrypt.sh >> /var/log/letsencrypt-renew.log 2>&1
+```
+
+Test once manually:
+
+```bash
+ENV_FILE=.env.prod ./scripts/renew-letsencrypt.sh
+```
+
+
 
 ## Getting Started
 
