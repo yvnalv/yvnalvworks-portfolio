@@ -105,17 +105,25 @@ Edit `.env.prod` and set real values:
 
 ### 5) Point DNS records before requesting certificate
 
-Set domain DNS `A` records:
+Set domain DNS records:
 
 - `PRIMARY_DOMAIN` -> droplet public IP
-- `SECONDARY_DOMAIN` -> droplet public IP
+- `SECONDARY_DOMAIN` -> droplet public IP, or `CNAME` to `PRIMARY_DOMAIN`
 
 Wait until DNS resolves to your droplet.
 
 ### 6) Start app + nginx in HTTP mode
 
+For first deployment:
+
 ```bash
 docker compose --env-file .env.prod -f docker-compose.yml -f docker-compose.prod.yml up -d --build app nginx
+```
+
+For normal updates (faster, no image rebuild):
+
+```bash
+docker compose --env-file .env.prod -f docker-compose.yml -f docker-compose.prod.yml up -d app nginx
 ```
 
 ### 7) Issue initial Let's Encrypt certificate (webroot)
@@ -136,10 +144,16 @@ Update `.env.prod`:
 NGINX_CONF=prod-https.conf
 ```
 
-Reload deployment:
+Important: if you previously used `set -a; . ./.env.prod; set +a`, unset exported variables first so shell values do not override `.env.prod`.
 
 ```bash
-docker compose --env-file .env.prod -f docker-compose.yml -f docker-compose.prod.yml up -d nginx
+unset NGINX_CONF LETSENCRYPT_EMAIL PRIMARY_DOMAIN SECONDARY_DOMAIN
+```
+
+Reload nginx with explicit HTTPS config:
+
+```bash
+NGINX_CONF=prod-https.conf docker compose --env-file .env.prod -f docker-compose.yml -f docker-compose.prod.yml up -d --no-deps --force-recreate nginx
 ```
 
 Open `https://YOUR_DOMAIN`.
@@ -161,13 +175,137 @@ crontab -e
 Add:
 
 ```cron
-15 3 * * * cd /home/YOUR_USER/app && ENV_FILE=.env.prod ./scripts/renew-letsencrypt.sh >> /var/log/letsencrypt-renew.log 2>&1
+15 3 * * * cd /root/app && ENV_FILE=.env.prod ./scripts/renew-letsencrypt.sh >> /var/log/letsencrypt-renew.log 2>&1
 ```
 
 Test once manually:
 
 ```bash
 ENV_FILE=.env.prod ./scripts/renew-letsencrypt.sh
+```
+
+### 10) Move an existing Vercel domain to this Droplet (HTTPS)
+
+If your domain is currently serving from Vercel, use this cutover flow.
+
+1. Keep Vercel live while preparing Droplet.
+2. Ensure app and nginx are already running on Droplet (`prod-http.conf`).
+3. In your DNS provider, update records for your domain to the Droplet IP:
+
+- `A` for root/apex (for example `@`) -> `YOUR_DROPLET_IP`
+- `A` for `www` -> `YOUR_DROPLET_IP`
+
+If your DNS is managed in Vercel DNS, update these records there.
+
+4. Wait for DNS propagation and verify:
+
+```bash
+dig +short YOUR_DOMAIN
+dig +short www.YOUR_DOMAIN
+```
+
+Both should return your Droplet IP.
+
+5. Issue certificate after DNS points to Droplet:
+
+```bash
+docker compose --env-file .env.prod -f docker-compose.yml -f docker-compose.prod.yml run --rm certbot \
+	certonly --webroot -w /var/www/certbot \
+	--email "$LETSENCRYPT_EMAIL" --agree-tos --no-eff-email \
+	--cert-name portfolio \
+	-d "$PRIMARY_DOMAIN" -d "$SECONDARY_DOMAIN"
+```
+
+6. Switch `.env.prod` to HTTPS mode:
+
+```bash
+NGINX_CONF=prod-https.conf
+```
+
+Then apply:
+
+```bash
+docker compose --env-file .env.prod -f docker-compose.yml -f docker-compose.prod.yml up -d nginx
+```
+
+7. Validate HTTPS:
+
+```bash
+curl -I https://YOUR_DOMAIN
+curl -I https://www.YOUR_DOMAIN
+```
+
+You should see successful HTTPS responses.
+
+8. Optional cleanup in Vercel project settings:
+
+- Remove the custom domain from your old Vercel project.
+- Keep DNS only in one place (avoid mixed management).
+
+### Downtime and rollback
+
+- DNS cutover can take minutes to hours depending on TTL.
+- If something breaks, temporarily point `A` records back to previous Vercel target while you fix Droplet.
+
+### Troubleshooting Notes (From Real Deployment)
+
+- If `docker compose ... config` still shows `prod-http.conf` after you changed `.env.prod` to `prod-https.conf`, your shell likely has exported variables overriding `.env.prod`.
+
+Use:
+
+```bash
+unset NGINX_CONF LETSENCRYPT_EMAIL PRIMARY_DOMAIN SECONDARY_DOMAIN
+```
+
+Then verify resolved nginx mount:
+
+```bash
+docker compose --env-file .env.prod -f docker-compose.yml -f docker-compose.prod.yml config | sed -n '/nginx:/,/certbot:/p'
+```
+
+- On low-memory droplets (for example $6), first build can be slow. For routine updates, avoid `--build` unless dependencies or Dockerfile changed.
+
+### Post-Deploy Checklist (Quick Ops)
+
+Run these after major changes or as a regular health check.
+
+1. Confirm services are up:
+
+```bash
+docker compose --env-file .env.prod -f docker-compose.yml -f docker-compose.prod.yml ps
+```
+
+2. Confirm HTTPS config is active in nginx:
+
+```bash
+docker compose --env-file .env.prod -f docker-compose.yml -f docker-compose.prod.yml exec -T nginx sh -lc 'grep -nE "listen 443|ssl_certificate" /etc/nginx/conf.d/default.conf'
+```
+
+3. Verify local and public HTTPS responses:
+
+```bash
+curl -kI https://localhost
+curl -I https://yvnalvworks.com
+curl -I https://www.yvnalvworks.com
+```
+
+4. Routine deploy (no rebuild):
+
+```bash
+git pull origin main
+docker compose --env-file .env.prod -f docker-compose.yml -f docker-compose.prod.yml up -d app nginx
+```
+
+5. Rebuild only when dependencies or Dockerfile changed:
+
+```bash
+docker compose --env-file .env.prod -f docker-compose.yml -f docker-compose.prod.yml up -d --build app nginx
+```
+
+6. If compose picks the wrong nginx config, clear exported shell variables:
+
+```bash
+unset NGINX_CONF LETSENCRYPT_EMAIL PRIMARY_DOMAIN SECONDARY_DOMAIN
 ```
 
 
