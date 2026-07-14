@@ -1,4 +1,9 @@
 services:
+  postgres:
+    # In production the database is reachable only inside the Compose network.
+    # Override the dev port publish with an empty list so it is NOT exposed to the host.
+    ports: []
+
   nginx:
     ports:
       - "80:80"
