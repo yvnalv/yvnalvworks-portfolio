@@ -12,7 +12,7 @@ Compose service on the droplet. Managed by Payload via its Postgres adapter.
 
 ## Connection
 
-The app reads a single `DATABASE_URL`:
+The app reads a single `DATABASE_URI`:
 
 ```
 postgresql://USER:PASSWORD@postgres:5432/yvnalvworks

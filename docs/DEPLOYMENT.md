@@ -30,11 +30,14 @@ Post-deploy checks are in the README's "Post-Deploy Checklist".
 ## Changes introduced by the CMS (M0+)
 
 1. **Postgres service** added to Compose (dev + prod), with a data volume; not
-   published to host. New secrets: `POSTGRES_*`, `DATABASE_URL`, `PAYLOAD_SECRET`
+   published to host. New secrets: `POSTGRES_*`, `DATABASE_URI`, `PAYLOAD_SECRET`
    in `.env.prod` and `.env.prod.example`.
 2. **Migrations run before serving** — deploy must `payload migrate` (or
    equivalent) before the app accepts traffic. Wire into the app start or a
-   one-off compose step.
+   one-off compose step. Note: the Payload CLI fails on **Node 24**
+   (`ERR_REQUIRE_ASYNC_MODULE`); the prod image uses **Node 20** where it works.
+   In dev the running server auto-syncs the schema, so the CLI is not required
+   to boot locally.
 3. **Media volume** for CMS uploads (or `/public/media`), backed up alongside DB.
 4. **Backups** — daily `pg_dump` cron (see [DATABASE.md](DATABASE.md)).
 

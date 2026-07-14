@@ -4,15 +4,16 @@ Phased migration from static site → Payload CMS. Each phase ships something
 usable; the site stays live throughout (mixed static/dynamic is acceptable
 during transition).
 
-## M0 — Documentation & foundation
+## M0 — Documentation & foundation ✅
 
 - [x] Repo review + CMS decision ([ADR-0001](adr/0001-cms-choice.md))
 - [x] `docs/` scaffold
-- [ ] Add Postgres to Docker Compose (dev + prod) with a data volume
-- [ ] Install Payload 3, boot `/admin`, create first admin user
-- [ ] Wire `DATABASE_URL` / `PAYLOAD_SECRET` into env handling
+- [x] Add Postgres to Docker Compose (dev + prod) with a data volume
+- [x] Install Payload 3, boot `/admin`, create first admin user (verified locally)
+- [x] Wire `DATABASE_URI` / `PAYLOAD_SECRET` into env handling
 
 **Done when:** `/admin` loads locally and in prod, backed by Postgres.
+_Local: done & verified. Prod deploy of the new stack happens alongside M1._
 
 ## M1 — Projects & articles in the CMS (first content cutover)
 

@@ -26,7 +26,7 @@ secrets; keep `.env.prod.example` as the template.
 Required secrets:
 
 - `PAYLOAD_SECRET` — long random string (signing).
-- `DATABASE_URL` / `POSTGRES_PASSWORD` — DB credentials.
+- `DATABASE_URI` / `POSTGRES_PASSWORD` — DB credentials.
 - `LETSENCRYPT_EMAIL`, domains (existing).
 
 ## Network

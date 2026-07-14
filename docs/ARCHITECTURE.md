@@ -54,7 +54,7 @@ Docker Compose services:
 
 | Service   | Image / build        | Notes |
 | --------- | -------------------- | ----- |
-| `app`     | this repo (Next+Payload) | needs `DATABASE_URL`, `PAYLOAD_SECRET` |
+| `app`     | this repo (Next+Payload) | needs `DATABASE_URI`, `PAYLOAD_SECRET` |
 | `postgres`| `postgres:16-alpine` | data volume, not exposed publicly |
 | `nginx`   | `nginx:1.27-alpine`  | TLS, proxy to `app` |
 | `certbot` | `certbot/certbot`    | cert issuance/renewal (prod only) |
@@ -65,7 +65,7 @@ the host/public.
 ## Cross-cutting
 
 - **Auth:** Payload's built-in auth for the admin (single admin user).
-- **Secrets:** `.env.prod` (gitignored) — `DATABASE_URL`, `PAYLOAD_SECRET`,
+- **Secrets:** `.env.prod` (gitignored) — `DATABASE_URI`, `PAYLOAD_SECRET`,
   Postgres credentials. See [SECURITY.md](SECURITY.md).
 - **SEO:** `generateMetadata` reads from CMS; sitemap generated from collections.
   See [SEO.md](SEO.md).
