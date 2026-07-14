@@ -23,6 +23,10 @@ export default buildConfig({
     outputFile: path.resolve(dirname, "payload-types.ts"),
   },
   db: postgresAdapter({
+    // Migrations live in src/migrations and are applied with `payload migrate`
+    // (run on container startup — see Dockerfile). In host dev, Payload also
+    // auto-pushes schema changes.
+    migrationDir: path.resolve(dirname, "migrations"),
     pool: {
       connectionString: process.env.DATABASE_URI || "",
     },

@@ -4,24 +4,41 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 This project includes:
 
-- `Dockerfile` for the Next.js app
-- `docker-compose.yml` for app + nginx
+- `Dockerfile` for the Next.js + Payload CMS app
+- `docker-compose.yml` for **app + postgres + nginx**
 - `nginx/default.conf` as reverse proxy config
 
 ### Prerequisites
 
 - Docker Desktop installed and running
 
-### Start
+### Start (full stack)
 
 ```bash
 docker compose up -d --build
 ```
 
-Open `http://localhost:8080`.
+This builds the app image and starts three containers: `postgres` (database),
+`app` (Next.js + Payload), and `nginx` (reverse proxy).
 
-By default this setup maps nginx to host port `8080` to avoid conflicts on local machines.
-If you want another port, set `NGINX_PORT` before running compose.
+Open:
+
+- Site: `http://localhost:8080`
+- Admin (Payload CMS): `http://localhost:8080/admin` — create the first admin
+  user on first visit.
+
+By default nginx maps to host port `8080` to avoid conflicts on local machines
+(set `NGINX_PORT` to change it). Postgres publishes on host `5432` by default;
+if that port is taken, start with a different one, e.g. `POSTGRES_PORT=5433`.
+
+**Database schema:** the `app` container runs Payload migrations on startup
+(`docker-entrypoint.sh` → `payload migrate`) before serving, so the schema is
+created/updated automatically on first boot. This is the same mechanism used in
+production (see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
+
+**Credentials:** for local testing the compose file uses default Postgres
+credentials and a placeholder `PAYLOAD_SECRET`. Override via a `.env` file or
+shell env for anything shared.
 
 ### Logs
 

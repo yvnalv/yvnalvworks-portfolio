@@ -1,19 +1,16 @@
 import type { CollectionConfig } from "payload";
 import path from "path";
-import { fileURLToPath } from "url";
-
-const filename = fileURLToPath(import.meta.url);
-const dirname = path.dirname(filename);
 
 // Uploaded media (project covers, screenshots, article images).
-// Files are stored under /public/media so they are served as static assets.
+// Files are stored under <cwd>/public/media so they are served as static assets
+// (cwd is the project root in dev and /app in the Docker image).
 export const Media: CollectionConfig = {
   slug: "media",
   access: {
     read: () => true,
   },
   upload: {
-    staticDir: path.resolve(dirname, "../../public/media"),
+    staticDir: path.resolve(process.cwd(), "public/media"),
   },
   fields: [
     {

@@ -33,23 +33,35 @@ into the CMS.
 
 ### M0 verification (2026-07-14, local)
 
-- `docker compose up -d postgres` → healthy; Payload created its schema
-  (`users`, `media`, `payload_migrations`, …) on first `/admin` hit.
-- `/admin` served the create-first-user page (200); `/api/access` → 200.
+Verified twice: (1) host `npm run dev` + Dockerized Postgres, and (2) the **full
+Docker stack** (`app` + `postgres` + `nginx`) from a clean volume.
+
+- Full stack via `docker compose up -d --build`: the `app` container runs
+  `payload migrate` on startup (entrypoint), creating the schema on a fresh DB,
+  then `next start` serves.
+- Through nginx (`http://localhost:8080`): all public pages, `/admin`, and
+  `/api/access` return **200**; `payload_migrations` shows the initial migration
+  applied.
 - Registered a **dev-only** admin (`dev@local.test`) and confirmed login returns
-  a JWT. This is a throwaway local account — create your real admin via `/admin`.
-- All existing public pages (`/`, `/projects`, `/projects/[slug]`, `/articles`,
-  `/services`) still return 200 — no regression.
+  a JWT. Throwaway local account — create your real admin via `/admin`.
+- Existing public pages unchanged — no regression.
 
 ### M0 gotchas (recorded for prod)
 
+- **Project is now an ES module** (`"type": "module"` in `package.json`). This
+  was required to fix the Payload CLI, which otherwise fails on Node ≥20.19/24
+  with `ERR_REQUIRE_ASYNC_MODULE` / `ERR_REQUIRE_ESM` (tsx `require()`-ing
+  lexical's top-level await). With `type: module`, the CLI works on the host
+  (Node 24) and in the Node 20 image. No CJS files exist in the repo, so this is
+  safe.
+- **Schema is managed by migrations, not push.** Production builds don't
+  auto-push schema; `src/migrations/*` is generated with `payload migrate:create`
+  and applied by `payload migrate` on container startup.
 - **Next pinned to `~15.4.11`.** Payload 3.86's `@payloadcms/next` peer range
-  excludes Next `15.5.x`; `~15.4.11` keeps us in the supported window.
-- **Payload CLI (`generate:types` / `generate:importmap`) fails on Node 24**
-  (`ERR_REQUIRE_ASYNC_MODULE`). The running app is unaffected (the dev server
-  auto-generates types). The prod Docker image uses Node 20, where the CLI works.
-  Local importMap set to `{}` (valid for built-in-field configs).
-- Dev Postgres publishes on host **5433** (host 5432 was already in use).
+  excludes Next `15.5.x`.
+- Local importMap set to `{}` (valid for built-in-field configs).
+- Dev Postgres publishes on host **5433** (host 5432 was already in use);
+  the full compose stack also uses `POSTGRES_PORT=5433`.
 - Env var is **`DATABASE_URI`** (Payload convention), not `DATABASE_URL`.
 
 ## Known issues to fix during migration

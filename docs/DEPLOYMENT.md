@@ -32,12 +32,14 @@ Post-deploy checks are in the README's "Post-Deploy Checklist".
 1. **Postgres service** added to Compose (dev + prod), with a data volume; not
    published to host. New secrets: `POSTGRES_*`, `DATABASE_URI`, `PAYLOAD_SECRET`
    in `.env.prod` and `.env.prod.example`.
-2. **Migrations run before serving** — deploy must `payload migrate` (or
-   equivalent) before the app accepts traffic. Wire into the app start or a
-   one-off compose step. Note: the Payload CLI fails on **Node 24**
-   (`ERR_REQUIRE_ASYNC_MODULE`); the prod image uses **Node 20** where it works.
-   In dev the running server auto-syncs the schema, so the CLI is not required
-   to boot locally.
+2. **Migrations run before serving — automatically.** The `app` image's
+   `docker-entrypoint.sh` runs `payload migrate` before `next start`, so pending
+   migrations apply on every container start (idempotent). No manual step needed.
+   - To create a new migration after changing collections:
+     `npm run payload -- migrate:create <name>` (works on the host now that the
+     project is `"type": "module"`), then commit `src/migrations/*`.
+   - The runner image includes `src/` + `tsconfig.json` so the CLI can load the
+     config at startup.
 3. **Media volume** for CMS uploads (or `/public/media`), backed up alongside DB.
 4. **Backups** — daily `pg_dump` cron (see [DATABASE.md](DATABASE.md)).
 

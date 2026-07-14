@@ -15,6 +15,9 @@ services:
       - PAYLOAD_SECRET=${PAYLOAD_SECRET:-changeme}
     expose:
       - "3000"
+    volumes:
+      # Persist CMS uploads across container rebuilds.
+      - media:/app/public/media
 
   postgres:
     image: postgres:16-alpine
@@ -51,3 +54,4 @@ services:
 
 volumes:
   pgdata:
+  media:
