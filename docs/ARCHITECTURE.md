@@ -44,9 +44,17 @@ so rendering stays fast and can be statically/ISR-rendered.
 
 ## Rendering strategy
 
-- Public content pages: **static / ISR** (revalidate on publish) for speed and
-  SEO. Avoid making the whole site dynamic just because there's a DB.
+- Public content pages: **`force-dynamic`** (server-rendered per request).
+  Chosen in M1 because static generation would require a live database during
+  `docker build`; dynamic rendering keeps the image buildable without a DB and
+  makes CMS edits appear immediately with no rebuild. Crawlers still receive
+  complete server-rendered HTML.
+  - Traffic is low and Postgres is on the same host, so the per-request query
+    cost is negligible. Revisit with ISR + on-publish revalidation in M4 if
+    needed.
 - Admin and API routes: dynamic (Node runtime).
+- `metadataBase` is set from `NEXT_PUBLIC_SERVER_URL` — without it Next resolves
+  CMS image paths against `http://localhost:3000` and social previews break.
 
 ## Deployment topology (target)
 

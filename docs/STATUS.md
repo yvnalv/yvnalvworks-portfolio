@@ -4,14 +4,17 @@ _Last updated: 2026-07-14_
 
 ## Where we are
 
-The site is **live** at https://www.yvnalvworks.com — a static, hard-coded
-Next.js 15 site deployed via Docker + nginx + Let's Encrypt on a DigitalOcean
-droplet. All content (projects, articles, services, home) is hard-coded in TSX.
+The site is **live** at https://www.yvnalvworks.com, still serving the old
+static build — **nothing has been deployed**. All CMS work is local-only until
+the owner says otherwise.
 
-**M0 is complete:** Payload CMS 3 is now embedded in the app with a Postgres
-container in the Docker stack, and `/admin` boots with working auth locally.
-The public site is unchanged. Next up is **M1** — moving projects & articles
-into the CMS.
+**M0 and M1 are complete (locally).** Payload CMS 3 is embedded in the app with
+Postgres in the Docker stack, and **projects & articles are now fully
+CMS-driven** — all 8 projects and 3 articles live in the database, editable at
+`/admin`, with no hard-coded content pages left. Services still have hard-coded
+copy (M2) but now read their featured projects from the CMS.
+
+Next up: **M2 — services into the CMS**, reusing the block library from M1.
 
 ## Decisions locked (2026-07-14)
 
@@ -19,7 +22,42 @@ into the CMS.
 - **Database:** Postgres, self-hosted as a container in the existing Docker Compose stack.
 - **Rollout:** Phased — `projects` and `articles` first, then `services`, then home/contact.
 
-## Current milestone
+## M1 — Projects & articles in the CMS (complete, 2026-07-15)
+
+- Reusable foundation: `src/fields` (slug/tags/SEO), `src/blocks` (section
+  library), `src/lib/editor.ts` (long-form + prose editors), `RichText`
+  renderer, `src/lib/content.ts` (query helpers), `publishedOnly` access.
+- **Projects** = ordered section blocks; **Articles** = free-form Medium-style
+  rich text ([ADR-0002](adr/0002-project-body-blocks.md)).
+- Seeded 8 projects + 3 articles + 22 media via `npm run seed`. Slugs unchanged.
+- Deleted `src/data/*` and the 8 `_content/*.tsx` files; 9 service pages and the
+  home sections now read from the CMS.
+
+### Verified in the full Docker stack
+
+- All routes 200 through nginx (home, projects, all 8 project pages, articles,
+  services, contact, resume, `/admin`).
+- Sections render in the original order, including the ASCII Architecture
+  diagrams and the Challenges/Impact sections.
+- Draft articles return **404** publicly — access control works.
+- Each project has its **own** cover image; media served over HTTP.
+- SEO metadata + Open Graph generated from CMS fields.
+
+### Content changes made during migration (disclosed)
+
+- **Broken screenshots removed.** Car Price (5) and Price Tracker (5) referenced
+  `car-price/` and `price-tracker/` folders that **don't exist on disk**, and
+  VialVision referenced 3 missing files — these are 404s on the live site today.
+  Those two carousels are dropped; VialVision keeps its one real image.
+- **Two articles are now drafts.** `used-car-price-prediction` and
+  `energy-monitoring-system` were listed but had no page (they 404'd). They were
+  seeded as drafts with a placeholder paragraph — write them in `/admin` to
+  publish. Their content was **not** invented.
+- **Project tags unified.** Cards and detail pages had different hard-coded tag
+  sets; the richer detail-page tags are now used everywhere. Editable in `/admin`.
+- `Diagram3` added to the card icon map (Genome Visualization had no icon).
+
+## Previous milestone
 
 **M0 — Documentation & foundation** (complete)
 
@@ -33,23 +71,35 @@ into the CMS.
 
 ### M0 verification (2026-07-14, local)
 
-- `docker compose up -d postgres` → healthy; Payload created its schema
-  (`users`, `media`, `payload_migrations`, …) on first `/admin` hit.
-- `/admin` served the create-first-user page (200); `/api/access` → 200.
+Verified twice: (1) host `npm run dev` + Dockerized Postgres, and (2) the **full
+Docker stack** (`app` + `postgres` + `nginx`) from a clean volume.
+
+- Full stack via `docker compose up -d --build`: the `app` container runs
+  `payload migrate` on startup (entrypoint), creating the schema on a fresh DB,
+  then `next start` serves.
+- Through nginx (`http://localhost:8080`): all public pages, `/admin`, and
+  `/api/access` return **200**; `payload_migrations` shows the initial migration
+  applied.
 - Registered a **dev-only** admin (`dev@local.test`) and confirmed login returns
-  a JWT. This is a throwaway local account — create your real admin via `/admin`.
-- All existing public pages (`/`, `/projects`, `/projects/[slug]`, `/articles`,
-  `/services`) still return 200 — no regression.
+  a JWT. Throwaway local account — create your real admin via `/admin`.
+- Existing public pages unchanged — no regression.
 
 ### M0 gotchas (recorded for prod)
 
+- **Project is now an ES module** (`"type": "module"` in `package.json`). This
+  was required to fix the Payload CLI, which otherwise fails on Node ≥20.19/24
+  with `ERR_REQUIRE_ASYNC_MODULE` / `ERR_REQUIRE_ESM` (tsx `require()`-ing
+  lexical's top-level await). With `type: module`, the CLI works on the host
+  (Node 24) and in the Node 20 image. No CJS files exist in the repo, so this is
+  safe.
+- **Schema is managed by migrations, not push.** Production builds don't
+  auto-push schema; `src/migrations/*` is generated with `payload migrate:create`
+  and applied by `payload migrate` on container startup.
 - **Next pinned to `~15.4.11`.** Payload 3.86's `@payloadcms/next` peer range
-  excludes Next `15.5.x`; `~15.4.11` keeps us in the supported window.
-- **Payload CLI (`generate:types` / `generate:importmap`) fails on Node 24**
-  (`ERR_REQUIRE_ASYNC_MODULE`). The running app is unaffected (the dev server
-  auto-generates types). The prod Docker image uses Node 20, where the CLI works.
-  Local importMap set to `{}` (valid for built-in-field configs).
-- Dev Postgres publishes on host **5433** (host 5432 was already in use).
+  excludes Next `15.5.x`.
+- Local importMap set to `{}` (valid for built-in-field configs).
+- Dev Postgres publishes on host **5433** (host 5432 was already in use);
+  the full compose stack also uses `POSTGRES_PORT=5433`.
 - Env var is **`DATABASE_URI`** (Payload convention), not `DATABASE_URL`.
 
 ## Known issues to fix during migration

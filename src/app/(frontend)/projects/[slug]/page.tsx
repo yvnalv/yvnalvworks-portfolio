@@ -1,0 +1,70 @@
+// Rendered per request from the CMS: content changes appear without a rebuild,
+// and the Docker image can be built without a database.
+export const dynamic = "force-dynamic";
+
+import { notFound } from "next/navigation";
+import Image from "next/image";
+import type { Metadata } from "next";
+
+import { getBySlug } from "@/lib/content";
+import RenderBlocks from "@/components/blocks/RenderBlocks";
+import { buildMetadata } from "@/lib/metadata";
+import type { Project } from "@/payload-types";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const project = await getBySlug<Project>("projects", slug);
+  if (!project) return {};
+
+  return buildMetadata({
+    title: project.title,
+    description: project.description,
+    image: project.coverImage,
+    seo: project.seo,
+  });
+}
+
+export default async function ProjectDetailPage({ params }: Props) {
+  const { slug } = await params;
+  const project = await getBySlug<Project>("projects", slug);
+
+  if (!project) return notFound();
+
+  const cover =
+    project.coverImage && typeof project.coverImage !== "number"
+      ? project.coverImage
+      : null;
+
+  return (
+    <div className="max-w-5xl mx-auto py-30 md:py-40 px-4">
+      <h1 className="text-3xl md:text-5xl font-bold mb-4">{project.title}</h1>
+
+      {project.tags && project.tags.length > 0 && (
+        <div className="flex flex-wrap gap-2 mb-6">
+          {project.tags.map((t) => (
+            <span
+              key={t.id ?? t.tag}
+              className="text-xs font-medium text-[#c1ff72] bg-zinc-800 px-3 py-1 rounded-sm"
+            >
+              {t.tag}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {cover?.url && (
+        <Image
+          src={cover.url}
+          alt={cover.alt || project.title}
+          width={1200}
+          height={600}
+          className="rounded object-cover w-full h-64 md:h-[400px] mb-10"
+        />
+      )}
+
+      <RenderBlocks blocks={project.sections} />
+    </div>
+  );
+}

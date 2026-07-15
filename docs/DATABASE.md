@@ -28,10 +28,18 @@ Payload config and generate a migration.
 
 ## Migrations
 
-- Use Payload's migration workflow (`payload migrate:create`, `payload migrate`).
-- Migrations are committed to the repo and run on deploy **before** the app
-  starts serving.
-- Never rely on auto-schema-push in production.
+- Use Payload's migration workflow. Files live in `src/migrations/` (set via
+  `db.migrationDir` in `payload.config.ts`) and are committed to the repo.
+- **Create** after changing collections: `npm run payload -- migrate:create <name>`.
+- **Apply**: `payload migrate`. This runs automatically on container startup via
+  `docker-entrypoint.sh`, before `next start` — so deploys apply pending
+  migrations before serving.
+- Never rely on auto-schema-push in production (production builds don't push).
+- The initial migration (`20260714_*_initial`) creates the `users` and `media`
+  collections plus Payload's internal tables.
+
+> Note: the Payload CLI requires the project to be an ES module
+> (`"type": "module"`), otherwise it fails on Node ≥20.19/24. This is already set.
 
 ## Backups
 
