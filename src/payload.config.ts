@@ -8,15 +8,20 @@ import sharp from "sharp";
 
 import { Users } from "./collections/Users";
 import { Media } from "./collections/Media";
+import { Projects } from "./collections/Projects";
+import { Articles } from "./collections/Articles";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 
 export default buildConfig({
+  // Used to build absolute URLs (e.g. Open Graph images). Must be set to the
+  // public origin in production, or social previews point at localhost.
+  serverURL: process.env.NEXT_PUBLIC_SERVER_URL || "",
   admin: {
     user: Users.slug,
   },
-  collections: [Users, Media],
+  collections: [Projects, Articles, Media, Users],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {
@@ -24,9 +29,12 @@ export default buildConfig({
   },
   db: postgresAdapter({
     // Migrations live in src/migrations and are applied with `payload migrate`
-    // (run on container startup — see Dockerfile). In host dev, Payload also
-    // auto-pushes schema changes.
+    // (run on container startup — see docker-entrypoint.sh).
     migrationDir: path.resolve(dirname, "migrations"),
+    // Disable dev auto-push so every environment gets its schema the same way:
+    // from migrations. Push would silently drift the dev DB, which then makes
+    // `payload migrate` stop and ask for confirmation (hanging the container).
+    push: false,
     pool: {
       connectionString: process.env.DATABASE_URI || "",
     },

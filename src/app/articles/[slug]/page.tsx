@@ -1,0 +1,82 @@
+// Rendered per request from the CMS: content changes appear without a rebuild,
+// and the Docker image can be built without a database.
+export const dynamic = "force-dynamic";
+
+import { notFound } from "next/navigation";
+import Image from "next/image";
+import type { Metadata } from "next";
+
+import Container from "@/components/layout/Container";
+import RichText from "@/components/RichText";
+import { getBySlug } from "@/lib/content";
+import { buildMetadata } from "@/lib/metadata";
+import type { Article } from "@/payload-types";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const article = await getBySlug<Article>("articles", slug);
+  if (!article) return {};
+
+  return buildMetadata({
+    title: article.title,
+    description: article.description,
+    image: article.coverImage,
+    seo: article.seo,
+  });
+}
+
+/**
+ * One template for every article. The body is free-form rich text authored in
+ * the CMS, so the layout never needs to change when you publish something new.
+ */
+export default async function ArticleDetailPage({ params }: Props) {
+  const { slug } = await params;
+  const article = await getBySlug<Article>("articles", slug);
+
+  if (!article) return notFound();
+
+  const cover =
+    article.coverImage && typeof article.coverImage !== "number"
+      ? article.coverImage
+      : null;
+
+  return (
+    <Container className="py-30 md:py-40">
+      <article className="max-w-3xl mx-auto">
+        <header className="mb-10">
+          <h1 className="text-3xl md:text-5xl font-bold mb-4">{article.title}</h1>
+          <p className="text-gray-400 text-lg leading-relaxed">
+            {article.description}
+          </p>
+
+          {article.tags && article.tags.length > 0 && (
+            <div className="flex flex-wrap gap-2 mt-6">
+              {article.tags.map((t) => (
+                <span
+                  key={t.id ?? t.tag}
+                  className="text-xs font-medium text-[#c1ff72] bg-zinc-800 px-3 py-1 rounded-sm"
+                >
+                  {t.tag}
+                </span>
+              ))}
+            </div>
+          )}
+        </header>
+
+        {cover?.url && (
+          <Image
+            src={cover.url}
+            alt={cover.alt || article.title}
+            width={1200}
+            height={600}
+            className="rounded object-cover w-full h-64 md:h-[400px] mb-10"
+          />
+        )}
+
+        <RichText data={article.content} />
+      </article>
+    </Container>
+  );
+}

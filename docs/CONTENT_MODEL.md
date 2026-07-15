@@ -1,95 +1,97 @@
 # Content Model
 
-Payload collections and globals that back the site. This is the single source
-of truth for content shape. Field names are proposals — refine as we build M1.
+Payload collections that back the site. This is the source of truth for content
+shape. Implemented in M1 for `projects` and `articles`.
+
+## Design principle
+
+Two different content types need two different authoring models:
+
+- **Projects are structured.** Case studies follow a narrative, and the template
+  owns the design. The body is an **ordered list of section blocks**, so a
+  project can add an Architecture diagram or a Challenges section without
+  free-form HTML and without the pages drifting apart visually.
+- **Articles are free-form.** Long-form writing (Medium-style): one rich-text
+  canvas, no fixed sections.
+
+Everything shared between them (slug, tags, SEO, draft/publish, the rich-text
+editor and its renderer) lives in reusable modules — see [MODULES.md](MODULES.md).
+
+## The block library — `src/blocks`
+
+Reusable page sections (`contentBlocks`). Used by `projects` today; `services`
+will reuse them in M2.
+
+| Block | Fields | Renders as |
+| --- | --- | --- |
+| `prose` | heading?, body (rich text) | Titled paragraphs |
+| `bulletList` | heading?, style (bulleted/numbered), items[{ lead?, text }] | Titled list; `lead` is bolded |
+| `callout` | heading?, body (rich text) | Bordered panel (e.g. "Key Contributions") |
+| `diagram` | heading?, content (code) | Monospace `<pre>` panel (ASCII architecture) |
+| `showcase` | heading?, images[], note? | Screenshot carousel (client component) |
+
+Rendered by `src/components/blocks/RenderBlocks.tsx` — **all section styling
+lives there, never in the content**.
 
 ## Collection: `projects`
 
-Replaces `src/data/projects.ts` + `src/app/projects/_content/*`.
-
 | Field | Type | Notes |
 | --- | --- | --- |
-| `title` | text (required) | |
-| `slug` | text (required, unique) | URL segment; auto from title, editable |
-| `description` | textarea (required) | short summary for cards + meta description |
-| `tags` | array of text | e.g. "Computer Vision", "IoT" |
-| `icon` | text/select | Bootstrap icon name (keep current approach or move to media) |
-| `coverImage` | upload → `media` (required) | card + hero image |
-| `status` | select: draft \| published | controls visibility |
-| **Body sections** | | rich detail page (replaces `_content` components) |
-| `background` | richText | |
-| `problems` | richText / array | |
-| `approach` | richText | |
-| `features` | array of text | "Methodology & Key Features" |
-| `results` | richText | |
-| `benefits` | array of text | |
-| `screenshots` | array of upload → `media` | powers the carousel |
-| `order` | number | manual ordering on the grid |
+| `title` | text (required) | Detail page `<h1>` |
+| `cardTitle` | text | Shorter title for the grid; falls back to `title` |
+| `description` | textarea (required) | Cards + meta description |
+| `coverImage` | upload → `media` | Card image + hero |
+| `tags` | array of { tag } | Chips |
+| `sections` | **blocks** (`contentBlocks`) | The page body, in order |
+| `seo` | group | Optional overrides (see below) |
+| `slug` | text (required, unique) | URL — **must stay stable** |
+| `icon` | text (sidebar) | React Bootstrap icon name |
+| `order` | number (sidebar) | Grid ordering (lower first) |
 
 ## Collection: `articles`
 
-Replaces `src/data/articles.ts` + `src/app/articles/*`.
-
 | Field | Type | Notes |
 | --- | --- | --- |
 | `title` | text (required) | |
-| `slug` | text (required, unique) | |
-| `description` | textarea (required) | card + meta |
-| `tags` | array of text | powers filter chips |
+| `description` | textarea (required) | Cards + meta description |
 | `coverImage` | upload → `media` | |
-| `body` | richText (required) | full article — **every article must have a body** (fixes current 404s) |
-| `status` | select: draft \| published | |
-| `publishedAt` | date | for ordering/display |
-
-## Collection: `services`
-
-Replaces the 9 `src/app/services/*/page.tsx` files with one template.
-
-| Field | Type | Notes |
-| --- | --- | --- |
-| `title` | text (required) | e.g. "AI Systems & Model Deployment" |
+| `content` | **richText** (required) | The Medium-style canvas |
+| `tags` | array of { tag } | Powers search/filter chips |
+| `seo` | group | Optional overrides |
 | `slug` | text (required, unique) | |
-| `intro` | richText | hero paragraph |
-| `tags` | array of text | |
-| `outcomes` | array of text | |
-| `useCases` | array of { title, desc } | |
-| `process` | array of text | "How I work" steps |
-| `deliverables` | array of text | "What you get" |
-| `featuredProjects` | relationship → `projects` (hasMany) | replaces hard-coded `featuredSlugs` |
-| `ctaPrepare` | array of text | "What to prepare" |
-| `order` | number | |
+| `publishedAt` | date (sidebar) | Ordering; auto-stamped on first publish |
 
 ## Collection: `media`
 
-Payload upload collection. Handles image files (cover images, screenshots).
-Consider replacing `next/image` `unoptimized` with proper sizes here.
+Payload upload collection. `alt` is required. Files live in `public/media`
+(served at `/api/media/file/<filename>`) and persist on a Docker volume.
 
-| Field | Type | Notes |
-| --- | --- | --- |
-| `alt` | text (required) | accessibility + SEO |
-| (file) | upload | Payload-managed |
+> Payload auto-suffixes colliding filenames (`cover.png`, `cover-1.png`, …).
+> Never deduplicate uploads by filename — every project's cover is named
+> `cover.png`.
 
-## Global: `site-settings`
+## Shared fields — `src/fields`
 
-Single source of truth for site-wide values currently hard-coded/inconsistent.
+- `slugField(source)` — unique, indexed, auto-derived from the title when blank.
+- `tagsField()` — array of `{ tag }`.
+- `seoField()` — `metaTitle`, `metaDescription`, `ogImage`; blank falls back to
+  the document's title/description/cover (see `src/lib/metadata.ts`).
 
-| Field | Type | Notes |
-| --- | --- | --- |
-| `contactEmail` | email (required) | **consolidates** `yvnalv@` / `yvnalvworks@` |
-| `socials` | group | LinkedIn, GitHub, Instagram URLs |
-| `heroHeadline` | text | home hero |
-| `heroSubtext` | textarea | |
-| `resumeFile` | upload → `media` | CV PDF |
-| `metaDefaults` | group | default title/description/OG image |
+## Editors — `src/lib/editor.ts`
 
-## Draft/publish
+- `longFormEditor()` — articles. Headings h2–h4, quotes, alignment, inline
+  images with captions, horizontal rules, code blocks, fixed + inline toolbars.
+- `proseEditor()` — prose/callout blocks. Formatting only (h3/h4, quotes, lists)
+  so the template keeps control of the page design.
 
-Use Payload's `status` (draft/published) with `versions.drafts`. Public queries
-filter `status == published`. Admin previews can show drafts.
+## Draft / publish
 
-## Migration notes
+Both collections use `versions: { drafts: true }`. Public reads are restricted
+by `src/access/publishedOnly.ts`: anonymous requests only ever see
+`_status = published`; logged-in admins see everything. Verified — draft
+articles return 404 publicly.
 
-- Seed script imports current `projects.ts` / `articles.ts` values and the prose
-  currently living in `_content/*.tsx` into the DB (one-time).
-- Preserve existing slugs exactly to keep URLs and SEO stable.
-- Keep the `icon` string approach initially to minimize churn; revisit later.
+## Global: `site-settings` (M3, not yet built)
+
+Will consolidate the contact email (currently **two different addresses** are
+hard-coded), socials, hero copy and default SEO.

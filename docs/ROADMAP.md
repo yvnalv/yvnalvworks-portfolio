@@ -15,19 +15,25 @@ during transition).
 **Done when:** `/admin` loads locally and in prod, backed by Postgres.
 _Local: done & verified. Prod deploy of the new stack happens alongside M1._
 
-## M1 — Projects & articles in the CMS (first content cutover)
+## M1 — Projects & articles in the CMS (first content cutover) ✅
 
-- [ ] Define `projects` collection ([CONTENT_MODEL.md](CONTENT_MODEL.md))
-- [ ] Define `articles` collection (rich-text body)
-- [ ] Migrate existing 8 projects + 3 articles into the DB (seed script)
-- [ ] Rebuild `/projects`, `/projects/[slug]`, `/articles`, `/articles/[slug]`
+- [x] Reusable foundation: `src/fields`, `src/blocks`, `src/lib/editor.ts`,
+      `RichText` renderer, `src/lib/content.ts` query helpers, `publishedOnly` access
+- [x] Define `projects` collection — ordered section blocks ([ADR-0002](adr/0002-project-body-blocks.md))
+- [x] Define `articles` collection — free-form Medium-style rich text
+- [x] Migrate existing 8 projects + 3 articles into the DB (`npm run seed`),
+      including uploading 22 media files
+- [x] Rebuild `/projects`, `/projects/[slug]`, `/articles`, `/articles/[slug]`
       as data-driven templates reading from Payload
-- [ ] Retire `src/data/projects.ts`, `src/data/articles.ts`, and
-      `src/app/projects/_content/*`
-- [ ] **Fix the 2 broken article links** by giving every listed article a real body
+- [x] Retire `src/data/*`, `src/app/projects/_content/*` (8 files), and the old
+      hard-coded article page
+- [x] Point the 9 service pages and the home sections at the CMS
+- [x] **Fixed the 2 broken article links** — they had no body, so they are now
+      drafts (not publicly listed) instead of 404s
 
 **Done when:** projects & articles are fully editable from `/admin`, old URLs
-resolve, and no hard-coded project/article content remains.
+resolve, and no hard-coded project/article content remains. _Verified in the
+full Docker stack._
 
 ## M2 — Services in the CMS
 

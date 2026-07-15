@@ -1,17 +1,20 @@
+// Rendered per request from the CMS: content changes appear without a rebuild,
+// and the Docker image can be built without a database.
+export const dynamic = "force-dynamic";
+
 // app/services/consulting-training/page.tsx
-"use client";
 
 import Image from "next/image";
 import Link from "next/link";
-import { projects } from "@/data/projects";
+import { getFeaturedProjects } from "@/lib/projects";
 // import { GraphUp } from "react-bootstrap-icons";
 
 const EMAIL = "yvnalvworks@gmail.com";
 
-export default function ConsultingTrainingService() {
+export default async function ConsultingTrainingService() {
   // Proof for this service (use as supporting context)
   const featuredSlugs = ["genome-visualization", "vialvision", "volto"];
-  const featuredProjects = projects.filter((p) => featuredSlugs.includes(p.slug));
+  const featuredProjects = await getFeaturedProjects(featuredSlugs);
 
   const subject = "Consultation Request - Consulting & Training";
   const body =

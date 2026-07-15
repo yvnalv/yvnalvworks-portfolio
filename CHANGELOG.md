@@ -6,6 +6,38 @@ dates are `YYYY-MM-DD`.
 
 ## [Unreleased]
 
+### Added — M1: projects & articles are CMS-driven
+- `projects` collection with an **ordered section-block** body (prose, bullet
+  list, callout, diagram, showcase) and `articles` collection with a free-form
+  **Medium-style** rich-text body. See [ADR-0002](docs/adr/0002-project-body-blocks.md).
+- Reusable foundation: `src/fields` (slug/tags/SEO), `src/blocks` (section
+  library reused by services in M2), `src/lib/editor.ts`, `src/components/RichText.tsx`,
+  `src/lib/content.ts` query helpers, `src/lib/metadata.ts`, `publishedOnly` access.
+- Seed script (`npm run seed`) importing the original 8 projects + 3 articles and
+  uploading 22 media files, preserving every slug.
+- Draft/publish via Payload versions; drafts are not publicly readable.
+
+### Changed
+- `/projects`, `/projects/[slug]`, `/articles`, `/articles/[slug]`, the home
+  sections and the 9 service pages now read from the CMS.
+- CMS-backed routes use `force-dynamic` so the Docker image builds without a
+  database and content edits appear without a rebuild.
+- Payload dev schema `push` disabled — all environments migrate.
+- `metadataBase` set from `NEXT_PUBLIC_SERVER_URL` (fixes Open Graph URLs).
+- `docker-entrypoint.sh` runs `payload migrate --force-accept-warning` so it can
+  never hang on an interactive prompt.
+
+### Removed
+- `src/data/projects.ts`, `src/data/articles.ts`, the 8 `src/app/projects/_content/*.tsx`
+  components, and the hard-coded `articles/inventory-forecasting` page.
+
+### Fixed
+- The two article links that 404'd (`used-car-price-prediction`,
+  `energy-monitoring-system`) — they had no body and are now unpublished drafts.
+- Showcase carousels that pointed at image folders which don't exist
+  (`car-price/`, `price-tracker/`, 3 VialVision files) no longer render 404 images.
+- Genome Visualization's missing card icon (`Diagram3`).
+
 ### Added
 - `docs/` documentation set: project plan, roadmap, architecture, content model,
   security, deployment, and ADRs for the CMS migration.

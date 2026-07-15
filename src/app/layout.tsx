@@ -11,6 +11,11 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  // Relative image paths from the CMS are resolved against this. Without it
+  // Next falls back to http://localhost:3000 and social previews break.
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:3000",
+  ),
   title: "yvnalvworks",
   description: "Help people to make the right data-driven decision",
 };

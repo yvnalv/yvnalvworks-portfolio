@@ -1,19 +1,20 @@
+// Rendered per request from the CMS: content changes appear without a rebuild,
+// and the Docker image can be built without a database.
+export const dynamic = "force-dynamic";
+
 // app/services/digital-transformation/page.tsx
-"use client";
 
 import Image from "next/image";
 import Link from "next/link";
-import { projects } from "@/data/projects";
+import { getFeaturedProjects } from "@/lib/projects";
 // import { LightningCharge } from "react-bootstrap-icons";
 
 const EMAIL = "yvnalvworks@gmail.com";
 
-export default function DigitalTransformationService() {
+export default async function DigitalTransformationService() {
   // Strong proof for this service
   const featuredSlugs = ["prodigy", "volto", "sparesync"];
-  const featuredProjects = projects.filter((p) =>
-    featuredSlugs.includes(p.slug)
-  );
+  const featuredProjects = await getFeaturedProjects(featuredSlugs);
 
   const subject = "Consultation Request - Digital Transformation";
   const body =

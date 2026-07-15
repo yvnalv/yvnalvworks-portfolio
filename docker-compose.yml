@@ -13,6 +13,10 @@ services:
       - PORT=3000
       - DATABASE_URI=postgres://${POSTGRES_USER:-yvnalvworks}:${POSTGRES_PASSWORD:-yvnalvworks}@postgres:5432/${POSTGRES_DB:-yvnalvworks}
       - PAYLOAD_SECRET=${PAYLOAD_SECRET:-changeme}
+      # Public origin, used for absolute URLs (Open Graph images etc.).
+      # Uses SITE_URL (not NEXT_PUBLIC_SERVER_URL) so the host-dev value in
+      # .env — which points at :3000 — doesn't leak into the container.
+      - NEXT_PUBLIC_SERVER_URL=${SITE_URL:-http://localhost:8080}
     expose:
       - "3000"
     volumes:

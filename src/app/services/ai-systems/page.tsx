@@ -1,18 +1,19 @@
-"use client";
+// Rendered per request from the CMS: content changes appear without a rebuild,
+// and the Docker image can be built without a database.
+export const dynamic = "force-dynamic";
+
 
 import Image from "next/image";
 import Link from "next/link";
-import { projects } from "@/data/projects";
+import { getFeaturedProjects } from "@/lib/projects";
 // import { Database } from "react-bootstrap-icons";
 
 const EMAIL = "yvnalvworks@gmail.com";
 
-export default function AiSystemsService() {
+export default async function AiSystemsService() {
   // Strong proof for this service
   const featuredSlugs = ["car-price-prediction", "vialvision", "volto"];
-  const featuredProjects = projects.filter((p) =>
-    featuredSlugs.includes(p.slug)
-  );
+  const featuredProjects = await getFeaturedProjects(featuredSlugs);
 
   const subject = "Consultation Request - AI Systems & Deployment";
   const body =

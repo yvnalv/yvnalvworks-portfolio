@@ -32,12 +32,25 @@ or fed by the CMS during migration.
 | `sections/Services.tsx` | Home services section |
 | `sections/Articles.tsx` | Home articles section |
 
-## Data — `src/data` (static → CMS)
+## Reusable CMS foundation (added M1)
 
-| Module | Migration |
+| Module | Responsibility |
 | --- | --- |
-| `projects.ts` | → `projects` collection (M1), then delete |
-| `articles.ts` | → `articles` collection (M1), then delete |
+| `src/payload.config.ts` | Collections, Postgres adapter, migrations dir, serverURL |
+| `src/collections/*` | `Projects`, `Articles`, `Media`, `Users` |
+| `src/fields/*` | Shared field builders: `slugField`, `tagsField`, `seoField` |
+| `src/blocks/*` | Section library (`contentBlocks`) + `CodeBlock`; reused by services in M2 |
+| `src/access/publishedOnly.ts` | Public reads see published only; admins see all |
+| `src/lib/editor.ts` | `longFormEditor()` (articles), `proseEditor()` (blocks) |
+| `src/lib/content.ts` | `getPublished`, `getBySlug`, `getPublishedSlugs` |
+| `src/lib/metadata.ts` | `buildMetadata()` — SEO/OG with per-doc overrides |
+| `src/lib/projects.ts` | `toCardItem()`, `getFeaturedProjects()` |
+| `src/components/RichText.tsx` | Renders any rich-text field with site typography |
+| `src/components/blocks/RenderBlocks.tsx` | Renders ordered section blocks |
+| `src/components/blocks/Showcase.tsx` | Client carousel |
+| `src/seed/*` | One-time import of the original hard-coded content |
+
+`src/data/*` was **deleted** in M1 — content now lives in the CMS.
 
 ## Styles — `src/styles`
 

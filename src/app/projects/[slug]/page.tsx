@@ -1,74 +1,70 @@
-// app/projects/[slug]/page.tsx
+// Rendered per request from the CMS: content changes appear without a rebuild,
+// and the Docker image can be built without a database.
+export const dynamic = "force-dynamic";
+
 import { notFound } from "next/navigation";
-import SpareSync from "../_content/sparesync";
-import Volto from "../_content/volto";
-import Trashr from "../_content/trashr";
-import CarPricePrediction from "../_content/carprice";
-import { projects } from '@/data/projects';
+import Image from "next/image";
 import type { Metadata } from "next";
-import PriceTracker from "../_content/pricetracker";
-import GenomeVisualization from "../_content/genomeviz";
-import Prodigy from "../_content/prodigy";
-import VialVision from "../_content/vialvision";
 
-type Props = {
-  params: Promise<{ slug: string }>;
-};
+import { getBySlug } from "@/lib/content";
+import RenderBlocks from "@/components/blocks/RenderBlocks";
+import { buildMetadata } from "@/lib/metadata";
+import type { Project } from "@/payload-types";
 
-const components: Record<string, React.FC> = {
-  "sparesync": SpareSync,
-  "volto": Volto,
-  "trashr": Trashr,
-  "car-price-prediction": CarPricePrediction,
-  "price-tracker": PriceTracker,
-  "genome-visualization": GenomeVisualization,
-  "prodigy": Prodigy,
-  "vialvision": VialVision,
-};
+type Props = { params: Promise<{ slug: string }> };
 
-export async function generateStaticParams() {
-  return Object.keys(components).map((slug) => ({ slug }));
-}
-
-// SEO metadata generation
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
-
+  const project = await getBySlug<Project>("projects", slug);
   if (!project) return {};
 
-  return {
+  return buildMetadata({
     title: project.title,
     description: project.description,
-    openGraph: {
-      title: project.title,
-      description: project.description,
-      images: [
-        {
-          url: project.image,
-          width: 1200,
-          height: 630,
-          alt: project.title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: project.title,
-      description: project.description,
-      images: [project.image],
-    },
-  };
+    image: project.coverImage,
+    seo: project.seo,
+  });
 }
 
-// Must remain async
 export default async function ProjectDetailPage({ params }: Props) {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
+  const project = await getBySlug<Project>("projects", slug);
 
-  const Component = components[slug];
+  if (!project) return notFound();
 
-  if (!project || !Component) return notFound();
+  const cover =
+    project.coverImage && typeof project.coverImage !== "number"
+      ? project.coverImage
+      : null;
 
-  return <Component />;
+  return (
+    <div className="max-w-5xl mx-auto py-30 md:py-40 px-4">
+      <h1 className="text-3xl md:text-5xl font-bold mb-4">{project.title}</h1>
+
+      {project.tags && project.tags.length > 0 && (
+        <div className="flex flex-wrap gap-2 mb-6">
+          {project.tags.map((t) => (
+            <span
+              key={t.id ?? t.tag}
+              className="text-xs font-medium text-[#c1ff72] bg-zinc-800 px-3 py-1 rounded-sm"
+            >
+              {t.tag}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {cover?.url && (
+        <Image
+          src={cover.url}
+          alt={cover.alt || project.title}
+          width={1200}
+          height={600}
+          className="rounded object-cover w-full h-64 md:h-[400px] mb-10"
+        />
+      )}
+
+      <RenderBlocks blocks={project.sections} />
+    </div>
+  );
 }
