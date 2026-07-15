@@ -26,6 +26,21 @@ control, and migrations that warrant at least a light test safety net.
   `/admin` login load and render.
 - Run tests in CI on PRs.
 
+## HTTP 200 is not "it works"
+
+A page can return **200 and still be broken in the browser**. This happened for
+real: `/admin` returned 200 to `curl` while throwing a client-side hydration
+exception, because `curl` never executes JavaScript.
+
+**Any change touching the admin, layouts, or client components must be checked
+in a real browser** (console + page errors), not just with `curl`. A headless
+check via `playwright-core` driving the installed Edge/Chrome is enough:
+
+- load the page, capture `console` (type `error`) and `pageerror` events
+- log in and open an editor screen — the login page alone does not exercise
+  lexical/blocks
+- assert the expected widget mounted (e.g. `.rich-text-lexical`, `.blocks-field`)
+
 ## Manual verification checklist (per migrated page)
 
 - [ ] URL identical to before (SEO)

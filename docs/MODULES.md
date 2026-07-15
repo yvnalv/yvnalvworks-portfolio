@@ -66,3 +66,22 @@ or fed by the CMS during migration.
 | `src/app/(payload)/admin/*` | Payload admin route group | M0 |
 | `src/collections/*` | Collection definitions | M1+ |
 | `scripts/seed.ts` | One-time content import | M1 |
+
+## App structure (route groups)
+
+Payload requires the admin to own its own `<html>`/`<body>`, so there is **no
+root `src/app/layout.tsx`**. Both groups are siblings:
+
+```
+src/app/
+├── (frontend)/     public site — layout.tsx owns <html>/<body>, Navbar, Footer, globals.css
+│   ├── page.tsx  projects/  articles/  services/  contact/  resume/
+├── (payload)/      Payload admin + REST/GraphQL — RootLayout owns its own <html>/<body>
+│   ├── admin/[[...segments]]/   admin/importMap.js   api/[...slug]/
+└── favicon.ico
+```
+
+Adding a root layout back would nest a document inside a document and crash the
+admin with a hydration error. `admin/importMap.js` is **generated** — re-run
+`npm run generate:importmap` whenever editor features, blocks or custom admin
+components change.
