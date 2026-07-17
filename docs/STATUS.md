@@ -8,19 +8,45 @@ The site is **live** at https://www.yvnalvworks.com, still serving the old
 static build — **nothing has been deployed**. All CMS work is local-only until
 the owner says otherwise.
 
-**M0 and M1 are complete (locally).** Payload CMS 3 is embedded in the app with
-Postgres in the Docker stack, and **projects & articles are now fully
-CMS-driven** — all 8 projects and 3 articles live in the database, editable at
-`/admin`, with no hard-coded content pages left. Services still have hard-coded
-copy (M2) but now read their featured projects from the CMS.
+**M0, M1 and M2 are complete (locally).** Payload CMS 3 is embedded in the app
+with Postgres in the Docker stack, and **projects, articles and services are now
+fully CMS-driven** — all content lives in the database, editable at `/admin`,
+with no hard-coded content pages left. The admin account (`yvnalvworks@gmail.com`)
+has been created.
 
-Next up: **M2 — services into the CMS**, reusing the block library from M1.
+Next up: **M3 — `site-settings` global** (contact email, socials, hero copy) and
+driving the home/contact pages from it.
 
 ## Decisions locked (2026-07-14)
 
 - **CMS:** Payload CMS 3, embedded in the existing Next.js app (see [ADR-0001](adr/0001-cms-choice.md)).
 - **Database:** Postgres, self-hosted as a container in the existing Docker Compose stack.
 - **Rollout:** Phased — `projects` and `articles` first, then `services`, then home/contact.
+
+## M2 — Services in the CMS (complete, 2026-07-17)
+
+- `services` collection with fixed fields + a `featuredProjects` relationship to
+  the projects collection ([CONTENT_MODEL.md](CONTENT_MODEL.md)).
+- Seeded all 9 services (`npm run seed`), linking 24 featured-project relations.
+- One service detail template + a CMS-driven index replaced the 9 hard-coded
+  pages (~220 lines each). Deleted those pages and the now-unused
+  `getFeaturedProjects` helper.
+- **All 9 services now appear on the index** — the 4 that were reachable only by
+  direct URL (data-collection, data-preprocessing, deployment-apis,
+  digital-transformation) are surfaced.
+
+### Verified in a headless browser (Docker stack)
+
+- Index shows 9 service cards incl. the 4 rescued orphans; zero console errors.
+- A detail page renders all 6 sections, the correct featured projects, and the
+  per-service CTA/heading ("Related Projects" vs "Featured Projects").
+- Per-service `mailto:` subject/body preserved.
+
+### Still hard-coded (deferred to M3)
+
+- The contact **email address** (`yvnalvworks@gmail.com`) across services,
+  articles, contact. Only subjects/bodies are in the CMS.
+- The services index's "How projects typically run" / "What to prepare" copy.
 
 ## M1 — Projects & articles in the CMS (complete, 2026-07-15)
 

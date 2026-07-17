@@ -61,6 +61,36 @@ lives there, never in the content**.
 | `slug` | text (required, unique) | |
 | `publishedAt` | date (sidebar) | Ordering; auto-stamped on first publish |
 
+## Collection: `services` (M2)
+
+Every service page shares the **same** layout, so — unlike projects — services
+use **fixed fields**, not blocks. One template renders all 9.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `title` | text (required) | |
+| `summary` | textarea (required) | Grid card line + meta description |
+| `intro` | textarea (required) | Hero paragraph |
+| `tags` | array of { tag } | |
+| `outcomes` | array of { text } | "Outcomes" bullet list |
+| `useCases` | array of { title, description } | "Common use cases" cards |
+| `process` | array of { text } | "How I work" ordered steps |
+| `deliverables` | array of { text } | "What you get"; first 3 also shown on the index card |
+| `featuredProjects` | **relationship → `projects`** (hasMany) | Replaces the old hard-coded `featuredSlugs` |
+| `projectsHeading` | text | "Featured Projects" or "Related Projects" |
+| `cta` | group: heading, body, prepare[] | The "Ready to…?" box |
+| `inquirySubject` / `inquiryBody` | text / textarea | Prefills the contact `mailto:` (per-service prompts) |
+| `seo` | group | Optional overrides |
+| `slug` | text (required, unique) | URL — unchanged from before |
+| `heroCtaLabel` | text (sidebar) | e.g. "Discuss a project" / "Discuss a session" |
+| `icon` | text (sidebar) | React Bootstrap icon for the index card |
+| `order` | number (sidebar) | Index ordering |
+
+> The contact **email address** is still hard-coded (`TODO(M3)`); only the
+> subject/body are in the CMS. The index page's "How projects typically run" and
+> "What to prepare" blurbs are site-level copy kept in the template (candidates
+> for the M3 `site-settings` global).
+
 ## Collection: `media`
 
 Payload upload collection. `alt` is required. Files live in `public/media`

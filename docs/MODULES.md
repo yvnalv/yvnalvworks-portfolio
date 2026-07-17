@@ -14,8 +14,8 @@ or fed by the CMS during migration.
 | `projects/_content/*.tsx` | 8 hard-coded project bodies | **retire** (M1) |
 | `articles/page.tsx` | Articles listing + filter | static → CMS (M1) |
 | `articles/inventory-forecasting/page.tsx` | Only real article body | **replace** (M1) |
-| `services/page.tsx` | Services index | static → CMS (M2) |
-| `services/*/page.tsx` (9) | Duplicated service pages | **replace** with one template (M2) |
+| `services/page.tsx` | Services index | ✅ CMS-driven (M2) |
+| `services/[slug]/page.tsx` | One template for all services | ✅ CMS-driven (M2) |
 | `contact/page.tsx` | Contact + hard-coded email | static → CMS setting (M3) |
 | `resume/page.tsx` | Resume | keep / CMS link (M3) |
 

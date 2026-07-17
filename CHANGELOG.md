@@ -6,6 +6,19 @@ dates are `YYYY-MM-DD`.
 
 ## [Unreleased]
 
+### Added — M2: services are CMS-driven
+- `services` collection with fixed fields (summary, intro, outcomes, use cases,
+  process, deliverables, CTA, per-service inquiry email) and a
+  `featuredProjects` **relationship** to the projects collection.
+- One service detail template + a CMS-driven services index replace the 9
+  hard-coded pages. All 9 services are now listed on the index (the 4 that were
+  reachable only by direct URL are surfaced).
+- Seed extended to import all 9 services and resolve featured-project relations.
+
+### Changed
+- `/services` and `/services/[slug]` now read from the CMS. Deleted the 9
+  hard-coded service pages and the now-unused `getFeaturedProjects` helper.
+
 ### Added — M1: projects & articles are CMS-driven
 - `projects` collection with an **ordered section-block** body (prose, bullet
   list, callout, diagram, showcase) and `articles` collection with a free-form

@@ -35,14 +35,19 @@ _Local: done & verified. Prod deploy of the new stack happens alongside M1._
 resolve, and no hard-coded project/article content remains. _Verified in the
 full Docker stack._
 
-## M2 — Services in the CMS
+## M2 — Services in the CMS ✅
 
-- [ ] Define `services` collection (outcomes, use-cases, process, deliverables,
-      featured-project relationships)
-- [ ] Replace the 9 duplicated service pages with one data-driven template
-- [ ] Migrate all 9 services into the DB
+- [x] Define `services` collection (summary, intro, outcomes, use-cases,
+      process, deliverables, CTA, inquiry email, `featuredProjects` relationship)
+- [x] Replace the 9 duplicated service pages with one data-driven template +
+      a CMS-driven index
+- [x] Migrate all 9 services into the DB (`npm run seed`), linking 24
+      featured-project relationships
+- [x] Surface the 4 previously-orphaned services on the index (all 9 now listed)
 
-**Done when:** all services render from one template + CMS data.
+**Done when:** all services render from one template + CMS data. _Verified in a
+headless browser against the Docker stack: 9 cards on the index, all 6 sections
+per page, correct featured projects, zero console errors._
 
 ## M3 — Site settings & home
 

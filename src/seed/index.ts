@@ -6,6 +6,7 @@ import config from "@payload-config";
 import { richText, para, bullets, numbers } from "./lexical";
 import { projectSeed } from "./projects";
 import { articleSeed } from "./articles";
+import { serviceSeed } from "./services";
 
 /**
  * One-time migration of the original hard-coded content into the CMS.
@@ -129,6 +130,63 @@ async function main() {
       draft: a.status === "draft",
     });
     payload.logger.info(`  + article: ${a.slug} (${a.status})`);
+  }
+
+  // --- services ---------------------------------------------------------
+  // Map project slug -> id so `featuredProjects` can be stored as relations.
+  const { docs: allProjects } = await payload.find({
+    collection: "projects",
+    limit: 100,
+    depth: 0,
+  });
+  const projectIdBySlug = new Map<string, number>(
+    allProjects.map((p) => [p.slug as string, p.id as number]),
+  );
+
+  payload.logger.info("Seeding services...");
+  for (const s of serviceSeed) {
+    const existing = await payload.find({
+      collection: "services",
+      where: { slug: { equals: s.slug } },
+      limit: 1,
+    });
+    if (existing.docs.length > 0) {
+      payload.logger.info(`  = exists, skipped: ${s.slug}`);
+      continue;
+    }
+
+    const featuredProjects = s.featuredProjects
+      .map((slug) => projectIdBySlug.get(slug))
+      .filter((id): id is number => typeof id === "number");
+
+    await payload.create({
+      collection: "services",
+      data: {
+        title: s.title,
+        slug: s.slug,
+        summary: s.summary,
+        intro: s.intro,
+        tags: s.tags.map((tag) => ({ tag })),
+        icon: s.icon,
+        order: s.order,
+        heroCtaLabel: s.heroCtaLabel,
+        outcomes: s.outcomes.map((text) => ({ text })),
+        useCases: s.useCases,
+        process: s.process.map((text) => ({ text })),
+        deliverables: s.deliverables.map((text) => ({ text })),
+        featuredProjects,
+        projectsHeading: s.projectsHeading,
+        cta: {
+          heading: s.cta.heading,
+          body: s.cta.body,
+          prepare: s.cta.prepare.map((text) => ({ text })),
+        },
+        inquirySubject: s.inquirySubject,
+        inquiryBody: s.inquiryBody,
+        _status: "published",
+      } as never,
+    });
+    payload.logger.info(`  + service: ${s.slug} (${featuredProjects.length} projects)`);
   }
 
   payload.logger.info("Seed complete.");
