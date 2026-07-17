@@ -17,10 +17,8 @@ import {
 } from "react-bootstrap-icons";
 
 import { getPublished } from "@/lib/content";
+import { getSiteSettings } from "@/lib/settings";
 import type { Service } from "@/payload-types";
-
-// TODO(M3): move to the `site-settings` global.
-const EMAIL = "yvnalvworks@gmail.com";
 
 const iconMap: Record<string, JSX.Element> = {
   GraphUp: <GraphUp className="text-[#c1ff72] text-3xl" />,
@@ -36,6 +34,7 @@ const iconMap: Record<string, JSX.Element> = {
 
 export default async function ServicesIndexPage() {
   const services = await getPublished<Service>("services", { sort: "order" });
+  const { contactEmail } = await getSiteSettings();
 
   const subject = "Consultation Request - Services";
   const body =
@@ -64,7 +63,7 @@ export default async function ServicesIndexPage() {
 
         <div className="flex flex-wrap gap-4 mt-6">
           <a
-            href={`mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${body}`}
+            href={`mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${body}`}
             className="inline-block bg-[#c1ff72] text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
           >
             Email me
@@ -168,7 +167,7 @@ export default async function ServicesIndexPage() {
 
           <div className="mt-6">
             <a
-              href={`mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${body}`}
+              href={`mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${body}`}
               className="inline-block bg-[#c1ff72] text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
             >
               Email me

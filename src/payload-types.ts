@@ -93,8 +93,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'site-settings': SiteSetting;
+  };
+  globalsSelect: {
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -893,6 +897,83 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Contact email, social links and home hero — used across the whole site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  /**
+   * Used by every 'Email me' button and mailto link.
+   */
+  contactEmail: string;
+  socials?: {
+    /**
+     * Full URL.
+     */
+    github?: string | null;
+    /**
+     * Full URL.
+     */
+    linkedin?: string | null;
+    /**
+     * Full URL.
+     */
+    instagram?: string | null;
+  };
+  hero?: {
+    /**
+     * e.g. Yovan Alvianto.
+     */
+    name?: string | null;
+    /**
+     * Large heading. Use a newline for the line break.
+     */
+    headline?: string | null;
+    /**
+     * Short intro paragraph under the headline.
+     */
+    intro?: string | null;
+    /**
+     * Round avatar. Falls back to /profile2.png.
+     */
+    profileImage?: (number | null) | Media;
+    /**
+     * Resume/CV file for the Download Resume button. Falls back to the bundled PDF.
+     */
+    resume?: (number | null) | Media;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  contactEmail?: T;
+  socials?:
+    | T
+    | {
+        github?: T;
+        linkedin?: T;
+        instagram?: T;
+      };
+  hero?:
+    | T
+    | {
+        name?: T;
+        headline?: T;
+        intro?: T;
+        profileImage?: T;
+        resume?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

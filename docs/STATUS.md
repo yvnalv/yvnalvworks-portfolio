@@ -8,20 +8,34 @@ The site is **live** at https://www.yvnalvworks.com, still serving the old
 static build — **nothing has been deployed**. All CMS work is local-only until
 the owner says otherwise.
 
-**M0, M1 and M2 are complete (locally).** Payload CMS 3 is embedded in the app
-with Postgres in the Docker stack, and **projects, articles and services are now
-fully CMS-driven** — all content lives in the database, editable at `/admin`,
-with no hard-coded content pages left. The admin account (`yvnalvworks@gmail.com`)
-has been created.
+**M0–M3 are complete (locally).** Payload CMS 3 is embedded in the app with
+Postgres in the Docker stack. **Projects, articles and services are fully
+CMS-driven**, and a **`site-settings` global** now drives the contact email,
+social links and home hero. No hard-coded content pages remain (except the
+static `/resume` document). The admin account (`yvnalvworks@gmail.com`) exists.
 
-Next up: **M3 — `site-settings` global** (contact email, socials, hero copy) and
-driving the home/contact pages from it.
+Next up: **M4 — hardening & polish** (security headers, non-root container,
+Postgres backups, re-enable image optimization, basic tests). This is the last
+milestone before the CMS stack is ready to deploy to the droplet.
 
 ## Decisions locked (2026-07-14)
 
 - **CMS:** Payload CMS 3, embedded in the existing Next.js app (see [ADR-0001](adr/0001-cms-choice.md)).
 - **Database:** Postgres, self-hosted as a container in the existing Docker Compose stack.
 - **Rollout:** Phased — `projects` and `articles` first, then `services`, then home/contact.
+
+## M3 — Site settings & home (complete, 2026-07-17)
+
+- `site-settings` global: contact email, socials, hero copy, optional
+  profile-image and resume uploads. Read via `src/lib/settings.ts` (cached,
+  with fallbacks). Seeded with the current values.
+- Consolidated the contact email to **`yvnalvworks@gmail.com`** across Hero,
+  Footer, Contact, Services (index + detail) and Articles.
+- Fixed the Footer's **empty placeholder** social links and its broken
+  `/#services` / `/#contact` nav anchors.
+- `(frontend)` segment made `force-dynamic` (the Footer reads the CMS).
+- Verified in-browser (no errors) and confirmed a settings change propagates
+  live with no rebuild.
 
 ## M2 — Services in the CMS (complete, 2026-07-17)
 

@@ -189,6 +189,31 @@ async function main() {
     payload.logger.info(`  + service: ${s.slug} (${featuredProjects.length} projects)`);
   }
 
+  // --- site settings (global) ------------------------------------------
+  const settings = await payload.findGlobal({ slug: "site-settings" });
+  if (settings?.contactEmail) {
+    payload.logger.info("Site settings already set, skipped.");
+  } else {
+    await payload.updateGlobal({
+      slug: "site-settings",
+      data: {
+        contactEmail: "yvnalvworks@gmail.com",
+        socials: {
+          github: "https://github.com/yvnalv",
+          linkedin: "https://www.linkedin.com/in/yovan-alvianto/",
+          instagram: "https://www.instagram.com/yvnalvworks",
+        },
+        hero: {
+          name: "Yovan Alvianto",
+          headline: "Data Scientist\nand Software Engineer.",
+          intro:
+            "I’m Yovan Alvianto, a data scientist and software engineer based in Indonesia. I really love working with data and help people to make the right data-driven decisions.",
+        },
+      } as never,
+    });
+    payload.logger.info("  + site settings seeded");
+  }
+
   payload.logger.info("Seed complete.");
   process.exit(0);
 }

@@ -8,10 +8,8 @@ import type { Metadata } from "next";
 import { getBySlug } from "@/lib/content";
 import { buildMetadata } from "@/lib/metadata";
 import { toCardItem } from "@/lib/projects";
+import { getSiteSettings, buildMailto } from "@/lib/settings";
 import type { Service, Project } from "@/payload-types";
-
-// TODO(M3): move to the `site-settings` global.
-const EMAIL = "yvnalvworks@gmail.com";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -26,17 +24,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-const mailto = (subject?: string | null, body?: string | null) =>
-  `mailto:${EMAIL}?subject=${encodeURIComponent(subject ?? "")}&body=${encodeURIComponent(
-    body ?? "",
-  )}`;
-
 export default async function ServiceDetailPage({ params }: Props) {
   const { slug } = await params;
   const service = await getBySlug<Service>("services", slug);
   if (!service) return notFound();
 
-  const href = mailto(service.inquirySubject, service.inquiryBody);
+  const { contactEmail } = await getSiteSettings();
+  const href = buildMailto(
+    contactEmail,
+    service.inquirySubject ?? undefined,
+    service.inquiryBody ?? undefined,
+  );
 
   const featured = (service.featuredProjects ?? [])
     .filter((p): p is Project => typeof p === "object" && p !== null)

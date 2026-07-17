@@ -49,13 +49,17 @@ full Docker stack._
 headless browser against the Docker stack: 9 cards on the index, all 6 sections
 per page, correct featured projects, zero console errors._
 
-## M3 — Site settings & home
+## M3 — Site settings & home ✅
 
-- [ ] `site-settings` global: contact email, socials, hero copy, resume link
-- [ ] Consolidate the 3 hard-coded emails into one CMS setting
-- [ ] Drive home/hero/contact from CMS
+- [x] `site-settings` global: contact email, socials, hero copy, profile image,
+      resume (uploads optional, fall back to bundled files)
+- [x] Consolidate the inconsistent contact emails into one CMS setting
+      (`yvnalvworks@gmail.com`)
+- [x] Drive Hero, Footer, Contact, Services, Articles from the global
+- [x] Fixed the Footer's empty placeholder social links (went nowhere)
 
 **Done when:** contact email and hero copy are editable from `/admin`.
+_Verified: a settings change propagates to the live site with no rebuild._
 
 ## M4 — Hardening & polish
 

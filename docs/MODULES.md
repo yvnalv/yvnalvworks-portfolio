@@ -49,6 +49,8 @@ or fed by the CMS during migration.
 | `src/components/blocks/RenderBlocks.tsx` | Renders ordered section blocks |
 | `src/components/blocks/Showcase.tsx` | Client carousel |
 | `src/seed/*` | One-time import of the original hard-coded content |
+| `src/globals/SiteSettings.ts` | `site-settings` global (contact email, socials, hero) — M3 |
+| `src/lib/settings.ts` | `getSiteSettings` (cached, with fallbacks) + `buildMailto` — M3 |
 
 `src/data/*` was **deleted** in M1 — content now lives in the CMS.
 

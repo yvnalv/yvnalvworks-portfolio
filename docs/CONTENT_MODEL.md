@@ -121,7 +121,24 @@ by `src/access/publishedOnly.ts`: anonymous requests only ever see
 `_status = published`; logged-in admins see everything. Verified — draft
 articles return 404 publicly.
 
-## Global: `site-settings` (M3, not yet built)
+## Global: `site-settings` (M3)
 
-Will consolidate the contact email (currently **two different addresses** are
-hard-coded), socials, hero copy and default SEO.
+Single source of truth for site-wide values, editable at `/admin`. Read via
+`src/lib/settings.ts` (`getSiteSettings`, request-cached), which falls back to
+the previous hard-coded values so pages always render.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `contactEmail` | email (required) | Every "Email me" / `mailto:` link. Consolidated the two addresses to `yvnalvworks@gmail.com` |
+| `socials` | group: github, linkedin, instagram | Used by Hero, Footer, Contact (also fixed the Footer's dead placeholder links) |
+| `hero.name` / `hero.headline` / `hero.intro` | text / text / textarea | Home hero. `headline` splits on newline for the line break |
+| `hero.profileImage` | upload → `media` | Falls back to `/profile2.png` |
+| `hero.resume` | upload → `media` | "Download Resume". Falls back to the bundled CV PDF |
+
+Consumers: `Hero`, `Footer`, `contact`, `services` (index + detail), `articles`.
+Because the Footer is in the layout, the whole `(frontend)` segment is
+`force-dynamic`.
+
+Still hard-coded (out of M3 scope): the `/resume` page (a static personal
+document — its email was corrected to match) and the services index's
+"how projects run" / "what to prepare" blurbs.

@@ -6,6 +6,26 @@ dates are `YYYY-MM-DD`.
 
 ## [Unreleased]
 
+### Added — M3: site settings
+- `site-settings` global (contact email, social links, home hero copy, optional
+  profile-image and resume uploads) editable at `/admin`, read via
+  `src/lib/settings.ts` with fallbacks to the previous hard-coded values.
+
+### Changed
+- Hero, Footer, Contact, Services (index + detail) and Articles now read the
+  contact email and socials from the global. **Consolidated the two contact
+  addresses to `yvnalvworks@gmail.com`** (owner's choice).
+- Home hero copy (name, headline, intro, profile image, resume) is CMS-driven.
+- The whole `(frontend)` route segment is `force-dynamic` (the Footer reads the
+  CMS), keeping the Docker image buildable without a database.
+
+### Fixed
+- The Footer's social links were **empty placeholders** (`github.com/`, …) that
+  went nowhere — now point to the real profiles from the global.
+- Footer nav pointed at `/#services` / `/#contact` anchors that don't exist on
+  the home page; now link to `/services` and `/contact`.
+- `/resume` contact email corrected to match (`yvnalvworks@gmail.com`).
+
 ### Added — M2: services are CMS-driven
 - `services` collection with fixed fields (summary, intro, outcomes, use cases,
   process, deliverables, CTA, per-service inquiry email) and a
