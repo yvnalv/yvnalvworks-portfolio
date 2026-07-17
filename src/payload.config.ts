@@ -22,6 +22,9 @@ export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || "",
   admin: {
     user: Users.slug,
+    // Use Payload's built-in avatar instead of Gravatar so the admin makes no
+    // external image request (keeps the CSP tight — no gravatar.com needed).
+    avatar: "default",
   },
   collections: [Projects, Articles, Services, Media, Users],
   globals: [SiteSettings],

@@ -42,3 +42,6 @@ next-env.d.ts
 
 # payload (uploaded media is runtime data, not source)
 /public/media
+
+# database backups
+/backups

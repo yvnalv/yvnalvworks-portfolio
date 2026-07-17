@@ -43,21 +43,42 @@ Payload config and generate a migration.
 
 ## Backups
 
-Not yet implemented — tracked in [ROADMAP.md](ROADMAP.md) M4.
+Implemented in M4: **`scripts/backup-postgres.sh`** dumps the DB to a gzipped
+file under `backups/` (gitignored) and prunes dumps older than
+`RETENTION_DAYS` (default 14). It fails loudly if the dump is suspiciously small.
 
-Planned:
-
-- Daily `pg_dump` to a file on the droplet (and ideally off-box), via cron,
-  mirroring the existing Let's Encrypt renewal cron pattern.
-- Documented **restore** procedure (test it at least once).
-- Retention: keep N daily dumps; rotate.
-
-Example (to be scripted):
+Run manually:
 
 ```bash
-docker compose exec -T postgres pg_dump -U "$POSTGRES_USER" yvnalvworks \
-  | gzip > "backups/yvnalvworks-$(date +%F).sql.gz"
+ENV_FILE=.env.prod ./scripts/backup-postgres.sh
 ```
+
+Schedule daily on the droplet (mirrors the Let's Encrypt renewal cron):
+
+```cron
+30 3 * * * cd /root/app && ENV_FILE=.env.prod ./scripts/backup-postgres.sh >> /var/log/pg-backup.log 2>&1
+```
+
+### Restore (tested)
+
+```bash
+# 1. create a fresh database (or drop/recreate the existing one)
+docker compose --env-file .env.prod -f docker-compose.yml -f docker-compose.prod.yml \
+  exec -T postgres psql -U "$POSTGRES_USER" -d postgres -c "create database restore_test"
+
+# 2. pipe a dump into it
+gunzip -c backups/yvnalvworks_YYYYMMDD_HHMMSS.sql.gz | \
+  docker compose --env-file .env.prod -f docker-compose.yml -f docker-compose.prod.yml \
+  exec -T postgres psql -U "$POSTGRES_USER" -d restore_test
+```
+
+> Verified locally (M4): a full dump → restore into a scratch DB reproduced all
+> row counts (projects, articles, services, media, users). `DROP DATABASE` can't
+> run in a multi-statement `psql -c`; issue it as its own command.
+>
+> Uploaded **media files** live on the `media` Docker volume, not in Postgres —
+> back that up too (e.g. `docker run --rm -v <proj>_media:/m -v "$PWD/backups":/b
+> alpine tar czf /b/media_$(date +%F).tgz -C /m .`).
 
 ## Local development
 

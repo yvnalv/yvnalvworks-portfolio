@@ -8,21 +8,35 @@ The site is **live** at https://www.yvnalvworks.com, still serving the old
 static build — **nothing has been deployed**. All CMS work is local-only until
 the owner says otherwise.
 
-**M0–M3 are complete (locally).** Payload CMS 3 is embedded in the app with
-Postgres in the Docker stack. **Projects, articles and services are fully
-CMS-driven**, and a **`site-settings` global** now drives the contact email,
-social links and home hero. No hard-coded content pages remain (except the
-static `/resume` document). The admin account (`yvnalvworks@gmail.com`) exists.
+**M0–M4 are complete (locally). The CMS migration is functionally done.** Payload
+CMS 3 is embedded in the app with Postgres in the Docker stack; projects,
+articles, services and site settings are all CMS-driven; and the stack is
+production-hardened (non-root container, nginx security headers, Postgres
+backups, image optimization). No hard-coded content pages remain (except the
+static `/resume` document).
 
-Next up: **M4 — hardening & polish** (security headers, non-root container,
-Postgres backups, re-enable image optimization, basic tests). This is the last
-milestone before the CMS stack is ready to deploy to the droplet.
+**Next: deploy to the droplet** — the owner will schedule this. Follow the
+runbook in [DEPLOYMENT.md](DEPLOYMENT.md) / root README. Before cutover, set a
+strong `PAYLOAD_SECRET` and `POSTGRES_PASSWORD` in `.env.prod`, and create the
+admin user on the droplet's fresh DB (see the [SECURITY.md](SECURITY.md) checklist).
 
 ## Decisions locked (2026-07-14)
 
 - **CMS:** Payload CMS 3, embedded in the existing Next.js app (see [ADR-0001](adr/0001-cms-choice.md)).
 - **Database:** Postgres, self-hosted as a container in the existing Docker Compose stack.
 - **Rollout:** Phased — `projects` and `articles` first, then `services`, then home/contact.
+
+## M4 — Hardening & polish (complete, 2026-07-17)
+
+- nginx security headers (HSTS on HTTPS, nosniff, X-Frame-Options,
+  Referrer-Policy, Permissions-Policy, CSP). CSP verified in-browser against the
+  admin editor — no violations (admin avatar set to Payload's built-in default
+  to keep `img-src` tight).
+- App container runs **non-root** (`USER node`); media volume node-owned/writable.
+- Next image optimization re-enabled (serves avif/webp).
+- `scripts/backup-postgres.sh` (gzip + rotation) with a **tested** restore.
+- `npm run smoke` — 12 HTTP checks, all passing against the Docker stack.
+- Deferred `output: 'standalone'` (breaks the migrate CLI).
 
 ## M3 — Site settings & home (complete, 2026-07-17)
 

@@ -43,13 +43,29 @@ Post-deploy checks are in the README's "Post-Deploy Checklist".
 3. **Media volume** for CMS uploads (or `/public/media`), backed up alongside DB.
 4. **Backups** — daily `pg_dump` cron (see [DATABASE.md](DATABASE.md)).
 
-## Hardening (M4)
+## Hardening (M4 — done)
 
-- `Dockerfile`: switch to Next `output: 'standalone'` (smaller image, faster
-  build on small droplet); run as non-root `USER node`.
-- Add security headers in nginx (see [SECURITY.md](SECURITY.md)).
-- Re-enable Next image optimization (remove `images.unoptimized`).
-- Add a container `healthcheck` in Compose.
+- **Non-root:** the app container runs as `USER node` (uid 1000). A fresh `media`
+  volume inherits node ownership from the image; an existing root-owned volume
+  needs `docker run --rm -v <proj>_media:/m alpine chown -R 1000:1000 /m` once.
+- **Security headers** in nginx — see [SECURITY.md](SECURITY.md).
+- **Image optimization** re-enabled (serves avif/webp; `sharp` is installed).
+- **Backups:** `scripts/backup-postgres.sh` + cron — see [DATABASE.md](DATABASE.md).
+- **Smoke test:** `BASE_URL=https://www.yvnalvworks.com npm run smoke` after deploy.
+- Deferred: Next `output: 'standalone'` (omits the Payload migrate CLI); container
+  `healthcheck`; pinned base-image digests.
+
+## Post-deploy checks (M4)
+
+After the droplet is up with TLS:
+
+```bash
+BASE_URL=https://www.yvnalvworks.com npm run smoke   # routes + headers
+```
+
+Then confirm in a browser: `/admin` loads and the editor works (curl can't catch
+client-side errors — see [TESTING.md](TESTING.md)), and scan the headers
+(e.g. securityheaders.com) once HTTPS is live.
 
 ## Rollback
 

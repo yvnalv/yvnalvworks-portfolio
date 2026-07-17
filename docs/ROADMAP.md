@@ -61,15 +61,30 @@ per page, correct featured projects, zero console errors._
 **Done when:** contact email and hero copy are editable from `/admin`.
 _Verified: a settings change propagates to the live site with no rebuild._
 
-## M4 — Hardening & polish
+## M4 — Hardening & polish ✅
 
-- [ ] Security headers (HSTS/CSP/X-Frame-Options/etc.) in nginx or Next
-- [ ] Run Docker as non-root; switch to `output: 'standalone'` image
-- [ ] Re-enable Next image optimization (drop `unoptimized`)
-- [ ] Postgres backup cron + documented restore
-- [ ] Basic tests (see [TESTING.md](TESTING.md)) and optional CI
+- [x] Security headers in nginx: HSTS (HTTPS), `nosniff`, `X-Frame-Options`,
+      `Referrer-Policy`, `Permissions-Policy`, and a pragmatic CSP — verified in
+      a browser to not break the Payload admin/editor
+- [x] Run the app container as **non-root** (`USER node`) with a node-owned,
+      writable media volume
+- [x] Re-enable Next image optimization (drop `unoptimized`; serves avif/webp)
+- [x] Postgres backup script (`scripts/backup-postgres.sh`) + cron + documented,
+      **tested** restore ([DATABASE.md](DATABASE.md))
+- [x] Dependency-free smoke test (`npm run smoke`)
+- [ ] ~~`output: 'standalone'` image~~ — **deferred**: standalone ships a minimal
+      traced `node_modules` that omits the Payload CLI our entrypoint uses for
+      `payload migrate`. Would need a separate migration step; not worth the risk.
+- [ ] CI — optional, not set up yet.
 
-**Done when:** headers pass a scan, backups run automatically, image is slim.
+**Done when:** headers pass a scan, backups run automatically. _All verified in
+the Docker stack; standalone intentionally skipped (see above)._
+
+## Ready to deploy
+
+M1–M4 complete. The CMS stack (app + postgres + nginx) is production-hardened
+and verified locally. Deployment to the droplet follows the runbook in
+[DEPLOYMENT.md](DEPLOYMENT.md) / root README — to be done when the owner says so.
 
 ## Later / maybe
 

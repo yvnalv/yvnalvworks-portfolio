@@ -6,6 +6,26 @@ dates are `YYYY-MM-DD`.
 
 ## [Unreleased]
 
+### Added — M4: hardening & polish
+- Security headers in nginx (both configs): HSTS (HTTPS only), `X-Content-Type-Options`,
+  `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and a pragmatic CSP
+  verified not to break the Payload admin/editor.
+- App container now runs **non-root** (`USER node`, uid 1000) with a node-owned,
+  writable media volume.
+- `scripts/backup-postgres.sh` — gzipped `pg_dump` with rotation; restore
+  procedure documented and tested.
+- `npm run smoke` — dependency-free HTTP smoke test (routes, draft privacy,
+  security headers).
+
+### Changed
+- Re-enabled Next image optimization (dropped `images.unoptimized`; serves
+  avif/webp). Payload admin uses its built-in avatar (`admin.avatar: 'default'`)
+  so no external Gravatar request is needed and the CSP stays tight.
+
+### Deferred
+- Next `output: 'standalone'` image — it omits the Payload CLI the entrypoint
+  uses for `payload migrate`; would need a separate migration step.
+
 ### Added — M3: site settings
 - `site-settings` global (contact email, social links, home hero copy, optional
   profile-image and resume uploads) editable at `/admin`, read via
