@@ -6,6 +6,17 @@ dates are `YYYY-MM-DD`.
 
 ## [Unreleased]
 
+### Fixed (pre-deploy)
+- **Postgres would have been published to the public internet in prod.** Docker
+  Compose *concatenates* `ports` across files, so the prod override's `ports: []`
+  did nothing and the base `5432:5432` survived (and Docker publishing bypasses
+  `ufw`). Moved the dev-only host ports (Postgres 5432, nginx 8080) into an
+  auto-loaded `docker-compose.override.yml`; base/prod publish nothing extra, so
+  prod exposes only 80/443.
+- **`.env.prod.example` named the wrong variable** for the public origin
+  (`NEXT_PUBLIC_SERVER_URL` instead of `SITE_URL`, which is what compose reads) —
+  would have made sitemap/robots/OG URLs point at `localhost:8080` in prod.
+
 ### Fixed
 - **All content images were broken (400).** M3's Payload `serverURL` made media
   URLs absolute (`http://host/api/media/file/…`), and M4's image optimization

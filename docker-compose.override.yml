@@ -1,0 +1,17 @@
+# Local development overrides. Docker Compose auto-loads this file for
+# `docker compose up` (no -f flags), so it applies ONLY to local dev.
+#
+# Production invokes compose with explicit files that do NOT include it:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml ...
+# which keeps Postgres unpublished (reachable only inside the Compose network).
+services:
+  postgres:
+    # Publish to the host so you can inspect the DB and run `npm run dev`.
+    # Override the host port with POSTGRES_PORT if 5432 is taken.
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+
+  nginx:
+    # Serve the local stack on 8080 (prod publishes 80/443 instead).
+    ports:
+      - "${NGINX_PORT:-8080}:80"

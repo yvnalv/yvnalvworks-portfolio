@@ -21,9 +21,14 @@ the shape and the CMS-related changes.
 ```bash
 git pull origin main
 docker compose --env-file .env.prod \
-  -f docker-compose.yml -f docker-compose.prod.yml up -d app nginx
-# add --build only when deps or Dockerfile changed
+  -f docker-compose.yml -f docker-compose.prod.yml up -d app postgres nginx
+# add --build only when deps or the Dockerfile changed
 ```
+
+Always pass the explicit `-f docker-compose.yml -f docker-compose.prod.yml`
+flags in production. Bare `docker compose up` would also load
+`docker-compose.override.yml` (dev only), which publishes Postgres and port 8080
+to the host — Docker port publishing bypasses `ufw`.
 
 Post-deploy checks are in the README's "Post-Deploy Checklist".
 
@@ -53,8 +58,10 @@ CMS-specific steps.
    ```bash
    git pull origin main
    docker compose --env-file .env.prod \
-     -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+     -f docker-compose.yml -f docker-compose.prod.yml up -d --build app postgres nginx
    ```
+   (Name the services explicitly so the one-off `certbot` container isn't started
+   as a long-running service; issue certs with `run --rm certbot …` per the README.)
    The `app` entrypoint runs `payload migrate` automatically before serving, so
    the schema is created on the fresh DB. A fresh `media` volume is created
    node-owned (writable by the non-root container).
