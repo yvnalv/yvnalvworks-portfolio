@@ -32,6 +32,13 @@ A page can return **200 and still be broken in the browser**. This happened for
 real: `/admin` returned 200 to `curl` while throwing a client-side hydration
 exception, because `curl` never executes JavaScript.
 
+**Test the URL the page actually emits, not one you construct.** A real bug
+(all content images 400'd through `/_next/image`) was missed because the check
+hit a hand-typed *relative* URL while the page rendered *absolute* ones. Extract
+the real `src`/`href` from the rendered HTML, and assert images rendered
+(`img.naturalWidth > 0`) after **scrolling** — Next images are lazy-loaded, so an
+offscreen image reads as "not loaded" until it enters the viewport.
+
 **Any change touching the admin, layouts, or client components must be checked
 in a real browser** (console + page errors), not just with `curl`. A headless
 check via `playwright-core` driving the installed Edge/Chrome is enough:

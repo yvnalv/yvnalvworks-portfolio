@@ -6,6 +6,13 @@ dates are `YYYY-MM-DD`.
 
 ## [Unreleased]
 
+### Fixed
+- **All content images were broken (400).** M3's Payload `serverURL` made media
+  URLs absolute (`http://host/api/media/file/…`), and M4's image optimization
+  then routed them through `/_next/image`, which rejects absolute (remote) URLs
+  not in `remotePatterns`. Removed `serverURL` so media URLs are relative and
+  optimize as same-origin. Open Graph URLs stay absolute via Next `metadataBase`.
+
 ### Added — pre-deploy polish
 - `sitemap.xml` (from published projects/articles/services + static pages;
   drafts excluded) and `robots.txt` (disallows `/admin` and `/api/`, points to

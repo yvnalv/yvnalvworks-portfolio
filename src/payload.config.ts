@@ -17,9 +17,11 @@ const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 
 export default buildConfig({
-  // Used to build absolute URLs (e.g. Open Graph images). Must be set to the
-  // public origin in production, or social previews point at localhost.
-  serverURL: process.env.NEXT_PUBLIC_SERVER_URL || "",
+  // No serverURL on purpose: it would make media URLs absolute
+  // (http://host/api/media/file/...), which next/image treats as remote and
+  // rejects (400) unless allow-listed. Keeping them relative lets next/image
+  // optimize them as same-origin. Absolute Open Graph URLs come from Next's
+  // metadataBase (NEXT_PUBLIC_SERVER_URL), not from Payload.
   admin: {
     user: Users.slug,
     // Use Payload's built-in avatar instead of Gravatar so the admin makes no
