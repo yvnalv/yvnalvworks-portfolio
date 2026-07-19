@@ -14,8 +14,8 @@ or fed by the CMS during migration.
 | `projects/_content/*.tsx` | 8 hard-coded project bodies | **retire** (M1) |
 | `articles/page.tsx` | Articles listing + filter | static → CMS (M1) |
 | `articles/inventory-forecasting/page.tsx` | Only real article body | **replace** (M1) |
-| `services/page.tsx` | Services index | static → CMS (M2) |
-| `services/*/page.tsx` (9) | Duplicated service pages | **replace** with one template (M2) |
+| `services/page.tsx` | Services index | ✅ CMS-driven (M2) |
+| `services/[slug]/page.tsx` | One template for all services | ✅ CMS-driven (M2) |
 | `contact/page.tsx` | Contact + hard-coded email | static → CMS setting (M3) |
 | `resume/page.tsx` | Resume | keep / CMS link (M3) |
 
@@ -49,6 +49,8 @@ or fed by the CMS during migration.
 | `src/components/blocks/RenderBlocks.tsx` | Renders ordered section blocks |
 | `src/components/blocks/Showcase.tsx` | Client carousel |
 | `src/seed/*` | One-time import of the original hard-coded content |
+| `src/globals/SiteSettings.ts` | `site-settings` global (contact email, socials, hero) — M3 |
+| `src/lib/settings.ts` | `getSiteSettings` (cached, with fallbacks) + `buildMailto` — M3 |
 
 `src/data/*` was **deleted** in M1 — content now lives in the CMS.
 

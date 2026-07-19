@@ -41,6 +41,20 @@ check via `playwright-core` driving the installed Edge/Chrome is enough:
   lexical/blocks
 - assert the expected widget mounted (e.g. `.rich-text-lexical`, `.blocks-field`)
 
+## Smoke test (`npm run smoke`)
+
+`scripts/smoke.mjs` is a dependency-free HTTP check (M4): it verifies key routes
+return the right status, drafts stay private (404), a few content strings are
+present, and the nginx security headers are in front. Run it against any base URL:
+
+```bash
+BASE_URL=http://localhost:8080 npm run smoke          # local Docker stack
+BASE_URL=https://www.yvnalvworks.com npm run smoke    # after deploy
+```
+
+It does **not** exercise the admin's JavaScript — pair it with the browser check
+below for anything touching the admin, layouts, or client components.
+
 ## Manual verification checklist (per migrated page)
 
 - [ ] URL identical to before (SEO)

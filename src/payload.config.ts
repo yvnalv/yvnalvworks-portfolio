@@ -10,6 +10,8 @@ import { Users } from "./collections/Users";
 import { Media } from "./collections/Media";
 import { Projects } from "./collections/Projects";
 import { Articles } from "./collections/Articles";
+import { Services } from "./collections/Services";
+import { SiteSettings } from "./globals/SiteSettings";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -20,8 +22,12 @@ export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || "",
   admin: {
     user: Users.slug,
+    // Use Payload's built-in avatar instead of Gravatar so the admin makes no
+    // external image request (keeps the CSP tight — no gravatar.com needed).
+    avatar: "default",
   },
-  collections: [Projects, Articles, Media, Users],
+  collections: [Projects, Articles, Services, Media, Users],
+  globals: [SiteSettings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {

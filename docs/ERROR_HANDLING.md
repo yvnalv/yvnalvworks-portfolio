@@ -35,8 +35,11 @@ Conventions for handling and surfacing errors.
 - Server logs go to stdout (captured by `docker compose logs`).
 - Keep logs free of PII/secrets.
 
-## To add
+## Done / to add
 
-- [ ] `app/not-found.tsx`
-- [ ] `app/error.tsx`
-- [ ] Consistent JSON error helper for custom routes
+- [x] Branded 404 — `src/app/(frontend)/not-found.tsx`, with a catch-all
+      (`(frontend)/[...notFound]/page.tsx`) so **every** unmatched path renders it
+      with navbar + footer and a real 404 status. (`/admin` and `/api` live in the
+      `(payload)` group and are unaffected.)
+- [ ] `app/error.tsx` (runtime error boundary) — not yet added.
+- [ ] Consistent JSON error helper for custom routes.

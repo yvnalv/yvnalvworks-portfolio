@@ -1,21 +1,22 @@
 // app/contact/page.tsx
-"use client";
+export const dynamic = "force-dynamic";
 
 import Container from "@/components/layout/Container";
 import { Envelope, Linkedin, Github, Instagram } from "react-bootstrap-icons";
+import { getSiteSettings, buildMailto } from "@/lib/settings";
 
-const EMAIL = "yvnalv@gmail.com";
+export default async function ContactPage() {
+  const { contactEmail, socials } = await getSiteSettings();
 
-export default function ContactPage() {
   const subject = "Project Inquiry";
   const body =
-    "Hi Yovan,%0D%0A%0D%0A" +
-    "I’d like to discuss a potential project.%0D%0A%0D%0A" +
-    "Brief description of the problem:%0D%0A" +
-    "Type of service needed (Data, AI, CV, Software, Consulting):%0D%0A" +
-    "Current data or system (if any):%0D%0A" +
-    "Expected outcome:%0D%0A" +
-    "Timeline:%0D%0A%0D%0A" +
+    "Hi Yovan,\n\n" +
+    "I’d like to discuss a potential project.\n\n" +
+    "Brief description of the problem:\n" +
+    "Type of service needed (Data, AI, CV, Software, Consulting):\n" +
+    "Current data or system (if any):\n" +
+    "Expected outcome:\n" +
+    "Timeline:\n\n" +
     "Best regards,";
 
   return (
@@ -53,7 +54,7 @@ export default function ContactPage() {
           </p>
 
           <a
-            href={`mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${body}`}
+            href={buildMailto(contactEmail, subject, body)}
             className="inline-block bg-[#c1ff72] text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
           >
             Email me
@@ -90,7 +91,7 @@ export default function ContactPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             <a
-            href="https://www.linkedin.com/in/yovan-alvianto/"
+            href={socials.linkedin}
             target="_blank"
             className="bg-[#232325] border border-zinc-800 rounded-sm px-6 py-5 shadow hover:shadow-[#c1ff72] transition"
             >
@@ -104,7 +105,7 @@ export default function ContactPage() {
             </a>
 
             <a
-            href="https://github.com/yvnalv"
+            href={socials.github}
             target="_blank"
             className="bg-[#232325] border border-zinc-800 rounded-sm px-6 py-5 shadow hover:shadow-[#c1ff72] transition"
             >
@@ -118,7 +119,7 @@ export default function ContactPage() {
             </a>
 
             <a
-            href="https://www.instagram.com/yvnalvworks"
+            href={socials.instagram}
             target="_blank"
             className="bg-[#232325] border border-zinc-800 rounded-sm px-6 py-5 shadow hover:shadow-[#c1ff72] transition"
             >

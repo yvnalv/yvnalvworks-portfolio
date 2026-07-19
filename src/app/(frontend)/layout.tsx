@@ -4,6 +4,10 @@ import "@/styles/global.css";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 
+// The footer reads site-settings from the CMS, so every frontend route renders
+// per request. Keeps the Docker image buildable without a database.
+export const dynamic = "force-dynamic";
+
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",

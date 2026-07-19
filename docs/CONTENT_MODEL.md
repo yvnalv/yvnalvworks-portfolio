@@ -61,6 +61,36 @@ lives there, never in the content**.
 | `slug` | text (required, unique) | |
 | `publishedAt` | date (sidebar) | Ordering; auto-stamped on first publish |
 
+## Collection: `services` (M2)
+
+Every service page shares the **same** layout, so — unlike projects — services
+use **fixed fields**, not blocks. One template renders all 9.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `title` | text (required) | |
+| `summary` | textarea (required) | Grid card line + meta description |
+| `intro` | textarea (required) | Hero paragraph |
+| `tags` | array of { tag } | |
+| `outcomes` | array of { text } | "Outcomes" bullet list |
+| `useCases` | array of { title, description } | "Common use cases" cards |
+| `process` | array of { text } | "How I work" ordered steps |
+| `deliverables` | array of { text } | "What you get"; first 3 also shown on the index card |
+| `featuredProjects` | **relationship → `projects`** (hasMany) | Replaces the old hard-coded `featuredSlugs` |
+| `projectsHeading` | text | "Featured Projects" or "Related Projects" |
+| `cta` | group: heading, body, prepare[] | The "Ready to…?" box |
+| `inquirySubject` / `inquiryBody` | text / textarea | Prefills the contact `mailto:` (per-service prompts) |
+| `seo` | group | Optional overrides |
+| `slug` | text (required, unique) | URL — unchanged from before |
+| `heroCtaLabel` | text (sidebar) | e.g. "Discuss a project" / "Discuss a session" |
+| `icon` | text (sidebar) | React Bootstrap icon for the index card |
+| `order` | number (sidebar) | Index ordering |
+
+> The contact **email address** is still hard-coded (`TODO(M3)`); only the
+> subject/body are in the CMS. The index page's "How projects typically run" and
+> "What to prepare" blurbs are site-level copy kept in the template (candidates
+> for the M3 `site-settings` global).
+
 ## Collection: `media`
 
 Payload upload collection. `alt` is required. Files live in `public/media`
@@ -91,7 +121,24 @@ by `src/access/publishedOnly.ts`: anonymous requests only ever see
 `_status = published`; logged-in admins see everything. Verified — draft
 articles return 404 publicly.
 
-## Global: `site-settings` (M3, not yet built)
+## Global: `site-settings` (M3)
 
-Will consolidate the contact email (currently **two different addresses** are
-hard-coded), socials, hero copy and default SEO.
+Single source of truth for site-wide values, editable at `/admin`. Read via
+`src/lib/settings.ts` (`getSiteSettings`, request-cached), which falls back to
+the previous hard-coded values so pages always render.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `contactEmail` | email (required) | Every "Email me" / `mailto:` link. Consolidated the two addresses to `yvnalvworks@gmail.com` |
+| `socials` | group: github, linkedin, instagram | Used by Hero, Footer, Contact (also fixed the Footer's dead placeholder links) |
+| `hero.name` / `hero.headline` / `hero.intro` | text / text / textarea | Home hero. `headline` splits on newline for the line break |
+| `hero.profileImage` | upload → `media` | Falls back to `/profile2.png` |
+| `hero.resume` | upload → `media` | "Download Resume". Falls back to the bundled CV PDF |
+
+Consumers: `Hero`, `Footer`, `contact`, `services` (index + detail), `articles`.
+Because the Footer is in the layout, the whole `(frontend)` segment is
+`force-dynamic`.
+
+Still hard-coded (out of M3 scope): the `/resume` page (a static personal
+document — its email was corrected to match) and the services index's
+"how projects run" / "what to prepare" blurbs.

@@ -6,6 +6,67 @@ dates are `YYYY-MM-DD`.
 
 ## [Unreleased]
 
+### Added — pre-deploy polish
+- `sitemap.xml` (from published projects/articles/services + static pages;
+  drafts excluded) and `robots.txt` (disallows `/admin` and `/api/`, points to
+  the sitemap).
+- Branded 404 page for the `(frontend)` group, with a catch-all so every
+  unmatched path returns a proper 404 with navbar + footer.
+- First-deploy runbook for the CMS stack in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+### Added — M4: hardening & polish
+- Security headers in nginx (both configs): HSTS (HTTPS only), `X-Content-Type-Options`,
+  `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and a pragmatic CSP
+  verified not to break the Payload admin/editor.
+- App container now runs **non-root** (`USER node`, uid 1000) with a node-owned,
+  writable media volume.
+- `scripts/backup-postgres.sh` — gzipped `pg_dump` with rotation; restore
+  procedure documented and tested.
+- `npm run smoke` — dependency-free HTTP smoke test (routes, draft privacy,
+  security headers).
+
+### Changed
+- Re-enabled Next image optimization (dropped `images.unoptimized`; serves
+  avif/webp). Payload admin uses its built-in avatar (`admin.avatar: 'default'`)
+  so no external Gravatar request is needed and the CSP stays tight.
+
+### Deferred
+- Next `output: 'standalone'` image — it omits the Payload CLI the entrypoint
+  uses for `payload migrate`; would need a separate migration step.
+
+### Added — M3: site settings
+- `site-settings` global (contact email, social links, home hero copy, optional
+  profile-image and resume uploads) editable at `/admin`, read via
+  `src/lib/settings.ts` with fallbacks to the previous hard-coded values.
+
+### Changed
+- Hero, Footer, Contact, Services (index + detail) and Articles now read the
+  contact email and socials from the global. **Consolidated the two contact
+  addresses to `yvnalvworks@gmail.com`** (owner's choice).
+- Home hero copy (name, headline, intro, profile image, resume) is CMS-driven.
+- The whole `(frontend)` route segment is `force-dynamic` (the Footer reads the
+  CMS), keeping the Docker image buildable without a database.
+
+### Fixed
+- The Footer's social links were **empty placeholders** (`github.com/`, …) that
+  went nowhere — now point to the real profiles from the global.
+- Footer nav pointed at `/#services` / `/#contact` anchors that don't exist on
+  the home page; now link to `/services` and `/contact`.
+- `/resume` contact email corrected to match (`yvnalvworks@gmail.com`).
+
+### Added — M2: services are CMS-driven
+- `services` collection with fixed fields (summary, intro, outcomes, use cases,
+  process, deliverables, CTA, per-service inquiry email) and a
+  `featuredProjects` **relationship** to the projects collection.
+- One service detail template + a CMS-driven services index replace the 9
+  hard-coded pages. All 9 services are now listed on the index (the 4 that were
+  reachable only by direct URL are surfaced).
+- Seed extended to import all 9 services and resolve featured-project relations.
+
+### Changed
+- `/services` and `/services/[slug]` now read from the CMS. Deleted the 9
+  hard-coded service pages and the now-unused `getFeaturedProjects` helper.
+
 ### Added — M1: projects & articles are CMS-driven
 - `projects` collection with an **ordered section-block** body (prose, bullet
   list, callout, diagram, showcase) and `articles` collection with a free-form

@@ -8,16 +8,14 @@ import ArticlesBrowser, {
   type ArticleCardItem,
 } from "@/components/articles/ArticlesBrowser";
 import { getPublished } from "@/lib/content";
+import { getSiteSettings } from "@/lib/settings";
 import type { Article } from "@/payload-types";
-
-// TODO(M3): move to the `site-settings` global — the site currently has two
-// different contact addresses hard-coded across pages.
-const EMAIL = "yvnalvworks@gmail.com";
 
 export default async function ArticlesPage() {
   const articles = await getPublished<Article>("articles", {
     sort: "-publishedAt",
   });
+  const { contactEmail } = await getSiteSettings();
 
   const items: ArticleCardItem[] = articles.map((a) => {
     const cover =
@@ -62,7 +60,7 @@ export default async function ArticlesPage() {
             View Projects
           </Link>
           <a
-            href={`mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${body}`}
+            href={`mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${body}`}
             className="inline-block border border-[#c1ff72] text-[#c1ff72] hover:bg-[#c1ff72] hover:text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
           >
             Ask via Email
@@ -84,7 +82,7 @@ export default async function ArticlesPage() {
           </p>
 
           <a
-            href={`mailto:${EMAIL}?subject=${encodeURIComponent(
+            href={`mailto:${contactEmail}?subject=${encodeURIComponent(
               "Request - Technical Write-up",
             )}&body=${encodeURIComponent(
               "Hi Yovan,\n\nI’d like help writing a technical case study or documentation.\n\nTopic:\nAudience:\nExpected format:\nTimeline:\n\nThanks!",

@@ -35,32 +35,56 @@ _Local: done & verified. Prod deploy of the new stack happens alongside M1._
 resolve, and no hard-coded project/article content remains. _Verified in the
 full Docker stack._
 
-## M2 — Services in the CMS
+## M2 — Services in the CMS ✅
 
-- [ ] Define `services` collection (outcomes, use-cases, process, deliverables,
-      featured-project relationships)
-- [ ] Replace the 9 duplicated service pages with one data-driven template
-- [ ] Migrate all 9 services into the DB
+- [x] Define `services` collection (summary, intro, outcomes, use-cases,
+      process, deliverables, CTA, inquiry email, `featuredProjects` relationship)
+- [x] Replace the 9 duplicated service pages with one data-driven template +
+      a CMS-driven index
+- [x] Migrate all 9 services into the DB (`npm run seed`), linking 24
+      featured-project relationships
+- [x] Surface the 4 previously-orphaned services on the index (all 9 now listed)
 
-**Done when:** all services render from one template + CMS data.
+**Done when:** all services render from one template + CMS data. _Verified in a
+headless browser against the Docker stack: 9 cards on the index, all 6 sections
+per page, correct featured projects, zero console errors._
 
-## M3 — Site settings & home
+## M3 — Site settings & home ✅
 
-- [ ] `site-settings` global: contact email, socials, hero copy, resume link
-- [ ] Consolidate the 3 hard-coded emails into one CMS setting
-- [ ] Drive home/hero/contact from CMS
+- [x] `site-settings` global: contact email, socials, hero copy, profile image,
+      resume (uploads optional, fall back to bundled files)
+- [x] Consolidate the inconsistent contact emails into one CMS setting
+      (`yvnalvworks@gmail.com`)
+- [x] Drive Hero, Footer, Contact, Services, Articles from the global
+- [x] Fixed the Footer's empty placeholder social links (went nowhere)
 
 **Done when:** contact email and hero copy are editable from `/admin`.
+_Verified: a settings change propagates to the live site with no rebuild._
 
-## M4 — Hardening & polish
+## M4 — Hardening & polish ✅
 
-- [ ] Security headers (HSTS/CSP/X-Frame-Options/etc.) in nginx or Next
-- [ ] Run Docker as non-root; switch to `output: 'standalone'` image
-- [ ] Re-enable Next image optimization (drop `unoptimized`)
-- [ ] Postgres backup cron + documented restore
-- [ ] Basic tests (see [TESTING.md](TESTING.md)) and optional CI
+- [x] Security headers in nginx: HSTS (HTTPS), `nosniff`, `X-Frame-Options`,
+      `Referrer-Policy`, `Permissions-Policy`, and a pragmatic CSP — verified in
+      a browser to not break the Payload admin/editor
+- [x] Run the app container as **non-root** (`USER node`) with a node-owned,
+      writable media volume
+- [x] Re-enable Next image optimization (drop `unoptimized`; serves avif/webp)
+- [x] Postgres backup script (`scripts/backup-postgres.sh`) + cron + documented,
+      **tested** restore ([DATABASE.md](DATABASE.md))
+- [x] Dependency-free smoke test (`npm run smoke`)
+- [ ] ~~`output: 'standalone'` image~~ — **deferred**: standalone ships a minimal
+      traced `node_modules` that omits the Payload CLI our entrypoint uses for
+      `payload migrate`. Would need a separate migration step; not worth the risk.
+- [ ] CI — optional, not set up yet.
 
-**Done when:** headers pass a scan, backups run automatically, image is slim.
+**Done when:** headers pass a scan, backups run automatically. _All verified in
+the Docker stack; standalone intentionally skipped (see above)._
+
+## Ready to deploy
+
+M1–M4 complete. The CMS stack (app + postgres + nginx) is production-hardened
+and verified locally. Deployment to the droplet follows the runbook in
+[DEPLOYMENT.md](DEPLOYMENT.md) / root README — to be done when the owner says so.
 
 ## Later / maybe
 

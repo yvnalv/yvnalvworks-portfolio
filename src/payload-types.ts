@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     projects: Project;
     articles: Article;
+    services: Service;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -80,6 +81,7 @@ export interface Config {
   collectionsSelect: {
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
+    services: ServicesSelect<false> | ServicesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -91,8 +93,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'site-settings': SiteSetting;
+  };
+  globalsSelect: {
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -390,6 +396,118 @@ export interface Article {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services".
+ */
+export interface Service {
+  id: number;
+  title: string;
+  /**
+   * Short line for the services grid card + meta description.
+   */
+  summary: string;
+  /**
+   * The hero paragraph on the service page.
+   */
+  intro: string;
+  /**
+   * e.g. "Computer Vision", "IoT", "Web App".
+   */
+  tags?:
+    | {
+        tag: string;
+        id?: string | null;
+      }[]
+    | null;
+  outcomes?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  useCases?:
+    | {
+        title: string;
+        description: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Ordered steps.
+   */
+  process?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  deliverables?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Projects shown as proof for this service.
+   */
+  featuredProjects?: (number | Project)[] | null;
+  /**
+   * "Featured Projects" or "Related Projects".
+   */
+  projectsHeading?: string | null;
+  cta?: {
+    heading?: string | null;
+    body?: string | null;
+    prepare?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Subject line for the contact email.
+   */
+  inquirySubject?: string | null;
+  /**
+   * Prefilled contact email body (plain text; newlines preserved).
+   */
+  inquiryBody?: string | null;
+  /**
+   * Optional. Leave blank to use the title, description and cover image.
+   */
+  seo?: {
+    /**
+     * Overrides the <title> tag.
+     */
+    metaTitle?: string | null;
+    /**
+     * Overrides the meta description (~155 chars).
+     */
+    metaDescription?: string | null;
+    /**
+     * Overrides the social share image.
+     */
+    ogImage?: (number | null) | Media;
+  };
+  /**
+   * URL path segment. Changing this changes the public URL.
+   */
+  slug: string;
+  heroCtaLabel?: string | null;
+  /**
+   * React Bootstrap icon for the grid card, e.g. "GraphUp", "Eye", "Cpu".
+   */
+  icon?: string | null;
+  /**
+   * Lower numbers appear first.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -445,6 +563,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'articles';
         value: number | Article;
+      } | null)
+    | ({
+        relationTo: 'services';
+        value: number | Service;
       } | null)
     | ({
         relationTo: 'media';
@@ -627,6 +749,76 @@ export interface ArticlesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services_select".
+ */
+export interface ServicesSelect<T extends boolean = true> {
+  title?: T;
+  summary?: T;
+  intro?: T;
+  tags?:
+    | T
+    | {
+        tag?: T;
+        id?: T;
+      };
+  outcomes?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  useCases?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  process?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  deliverables?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  featuredProjects?: T;
+  projectsHeading?: T;
+  cta?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+        prepare?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+      };
+  inquirySubject?: T;
+  inquiryBody?: T;
+  seo?:
+    | T
+    | {
+        metaTitle?: T;
+        metaDescription?: T;
+        ogImage?: T;
+      };
+  slug?: T;
+  heroCtaLabel?: T;
+  icon?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -705,6 +897,83 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Contact email, social links and home hero — used across the whole site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  /**
+   * Used by every 'Email me' button and mailto link.
+   */
+  contactEmail: string;
+  socials?: {
+    /**
+     * Full URL.
+     */
+    github?: string | null;
+    /**
+     * Full URL.
+     */
+    linkedin?: string | null;
+    /**
+     * Full URL.
+     */
+    instagram?: string | null;
+  };
+  hero?: {
+    /**
+     * e.g. Yovan Alvianto.
+     */
+    name?: string | null;
+    /**
+     * Large heading. Use a newline for the line break.
+     */
+    headline?: string | null;
+    /**
+     * Short intro paragraph under the headline.
+     */
+    intro?: string | null;
+    /**
+     * Round avatar. Falls back to /profile2.png.
+     */
+    profileImage?: (number | null) | Media;
+    /**
+     * Resume/CV file for the Download Resume button. Falls back to the bundled PDF.
+     */
+    resume?: (number | null) | Media;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  contactEmail?: T;
+  socials?:
+    | T
+    | {
+        github?: T;
+        linkedin?: T;
+        instagram?: T;
+      };
+  hero?:
+    | T
+    | {
+        name?: T;
+        headline?: T;
+        intro?: T;
+        profileImage?: T;
+        resume?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

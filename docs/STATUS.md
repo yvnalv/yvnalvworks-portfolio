@@ -8,19 +8,79 @@ The site is **live** at https://www.yvnalvworks.com, still serving the old
 static build — **nothing has been deployed**. All CMS work is local-only until
 the owner says otherwise.
 
-**M0 and M1 are complete (locally).** Payload CMS 3 is embedded in the app with
-Postgres in the Docker stack, and **projects & articles are now fully
-CMS-driven** — all 8 projects and 3 articles live in the database, editable at
-`/admin`, with no hard-coded content pages left. Services still have hard-coded
-copy (M2) but now read their featured projects from the CMS.
+**M0–M4 are complete (locally). The CMS migration is functionally done.** Payload
+CMS 3 is embedded in the app with Postgres in the Docker stack; projects,
+articles, services and site settings are all CMS-driven; and the stack is
+production-hardened (non-root container, nginx security headers, Postgres
+backups, image optimization). No hard-coded content pages remain (except the
+static `/resume` document).
 
-Next up: **M2 — services into the CMS**, reusing the block library from M1.
+Also added pre-deploy polish: **`sitemap.xml` + `robots.txt`** (robots hides
+`/admin`), a **branded 404** page, and a **first-deploy runbook** in
+[DEPLOYMENT.md](DEPLOYMENT.md).
+
+**Next: deploy to the droplet** — the owner will schedule this. Follow the
+runbook in [DEPLOYMENT.md](DEPLOYMENT.md). The one thing to do in git first:
+**merge `docs/cms-migration-plan` → `main`** (the droplet deploys from `main`).
+Before cutover, set a strong `PAYLOAD_SECRET` and `POSTGRES_PASSWORD` in
+`.env.prod`, and create the admin user on the droplet's fresh DB (see the
+[SECURITY.md](SECURITY.md) checklist).
 
 ## Decisions locked (2026-07-14)
 
 - **CMS:** Payload CMS 3, embedded in the existing Next.js app (see [ADR-0001](adr/0001-cms-choice.md)).
 - **Database:** Postgres, self-hosted as a container in the existing Docker Compose stack.
 - **Rollout:** Phased — `projects` and `articles` first, then `services`, then home/contact.
+
+## M4 — Hardening & polish (complete, 2026-07-17)
+
+- nginx security headers (HSTS on HTTPS, nosniff, X-Frame-Options,
+  Referrer-Policy, Permissions-Policy, CSP). CSP verified in-browser against the
+  admin editor — no violations (admin avatar set to Payload's built-in default
+  to keep `img-src` tight).
+- App container runs **non-root** (`USER node`); media volume node-owned/writable.
+- Next image optimization re-enabled (serves avif/webp).
+- `scripts/backup-postgres.sh` (gzip + rotation) with a **tested** restore.
+- `npm run smoke` — 12 HTTP checks, all passing against the Docker stack.
+- Deferred `output: 'standalone'` (breaks the migrate CLI).
+
+## M3 — Site settings & home (complete, 2026-07-17)
+
+- `site-settings` global: contact email, socials, hero copy, optional
+  profile-image and resume uploads. Read via `src/lib/settings.ts` (cached,
+  with fallbacks). Seeded with the current values.
+- Consolidated the contact email to **`yvnalvworks@gmail.com`** across Hero,
+  Footer, Contact, Services (index + detail) and Articles.
+- Fixed the Footer's **empty placeholder** social links and its broken
+  `/#services` / `/#contact` nav anchors.
+- `(frontend)` segment made `force-dynamic` (the Footer reads the CMS).
+- Verified in-browser (no errors) and confirmed a settings change propagates
+  live with no rebuild.
+
+## M2 — Services in the CMS (complete, 2026-07-17)
+
+- `services` collection with fixed fields + a `featuredProjects` relationship to
+  the projects collection ([CONTENT_MODEL.md](CONTENT_MODEL.md)).
+- Seeded all 9 services (`npm run seed`), linking 24 featured-project relations.
+- One service detail template + a CMS-driven index replaced the 9 hard-coded
+  pages (~220 lines each). Deleted those pages and the now-unused
+  `getFeaturedProjects` helper.
+- **All 9 services now appear on the index** — the 4 that were reachable only by
+  direct URL (data-collection, data-preprocessing, deployment-apis,
+  digital-transformation) are surfaced.
+
+### Verified in a headless browser (Docker stack)
+
+- Index shows 9 service cards incl. the 4 rescued orphans; zero console errors.
+- A detail page renders all 6 sections, the correct featured projects, and the
+  per-service CTA/heading ("Related Projects" vs "Featured Projects").
+- Per-service `mailto:` subject/body preserved.
+
+### Still hard-coded (deferred to M3)
+
+- The contact **email address** (`yvnalvworks@gmail.com`) across services,
+  articles, contact. Only subjects/bodies are in the CMS.
+- The services index's "How projects typically run" / "What to prepare" copy.
 
 ## M1 — Projects & articles in the CMS (complete, 2026-07-15)
 

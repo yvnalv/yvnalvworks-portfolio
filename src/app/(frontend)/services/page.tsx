@@ -1,6 +1,6 @@
-// app/services/page.tsx
-"use client";
+export const dynamic = "force-dynamic";
 
+import type { JSX } from "react";
 import Link from "next/link";
 import Container from "@/components/layout/Container";
 import {
@@ -9,121 +9,33 @@ import {
   Eye,
   CodeSlash,
   PersonLinesFill,
+  Diagram3,
+  Cpu,
+  HddNetwork,
+  LightningCharge,
   ArrowRight,
 } from "react-bootstrap-icons";
 
-const EMAIL = "yvnalvworks@gmail.com";
+import { getPublished } from "@/lib/content";
+import { getSiteSettings } from "@/lib/settings";
+import type { Service } from "@/payload-types";
 
-type Service = {
-  title: string;
-  slug: string;
-  description: string;
-  icon: JSX.Element;
-  highlights: string[];
-  bestFor: string[];
+const iconMap: Record<string, JSX.Element> = {
+  GraphUp: <GraphUp className="text-[#c1ff72] text-3xl" />,
+  Database: <Database className="text-[#c1ff72] text-3xl" />,
+  Eye: <Eye className="text-[#c1ff72] text-3xl" />,
+  CodeSlash: <CodeSlash className="text-[#c1ff72] text-3xl" />,
+  PersonLinesFill: <PersonLinesFill className="text-[#c1ff72] text-3xl" />,
+  Diagram3: <Diagram3 className="text-[#c1ff72] text-3xl" />,
+  Cpu: <Cpu className="text-[#c1ff72] text-3xl" />,
+  HddNetwork: <HddNetwork className="text-[#c1ff72] text-3xl" />,
+  LightningCharge: <LightningCharge className="text-[#c1ff72] text-3xl" />,
 };
 
-import type { JSX } from "react";
+export default async function ServicesIndexPage() {
+  const services = await getPublished<Service>("services", { sort: "order" });
+  const { contactEmail } = await getSiteSettings();
 
-const services: Service[] = [
-  {
-    title: "Data & Analytics",
-    slug: "data-analytics",
-    description:
-      "Turn raw data into clean datasets, dashboards, and decision-ready insights.",
-    icon: <GraphUp className="text-[#c1ff72] text-3xl" />,
-    highlights: [
-      "Data cleaning and structuring",
-      "Exploratory analysis and KPI definition",
-      "Dashboards and reporting",
-      "Reusable notebooks or scripts",
-    ],
-    bestFor: [
-      "Operations reporting",
-      "Market and pricing analysis",
-      "Research visualization",
-      "Monitoring metrics",
-    ],
-  },
-  {
-    title: "AI Systems & Model Deployment",
-    slug: "ai-systems",
-    description:
-      "Build machine learning systems that run in production via APIs, apps, or edge devices.",
-    icon: <Database className="text-[#c1ff72] text-3xl" />,
-    highlights: [
-      "Model training and evaluation",
-      "Model serving via API",
-      "Deployment and integration",
-      "Documentation and handover",
-    ],
-    bestFor: [
-      "Prediction services",
-      "Automation and decision support",
-      "Forecasting and scoring",
-      "Internal ML tools",
-    ],
-  },
-  {
-    title: "Computer Vision",
-    slug: "computer-vision",
-    description:
-      "Detection, classification, and measurement from images or video for real-world use cases.",
-    icon: <Eye className="text-[#c1ff72] text-3xl" />,
-    highlights: [
-      "Object detection and classification",
-      "Measurement and counting",
-      "Edge inference on Raspberry Pi",
-      "Demo UI and API integration",
-    ],
-    bestFor: [
-      "Visual inspection and QC",
-      "Lab automation",
-      "Counting and measurement",
-      "On-device inference needs",
-    ],
-  },
-  {
-    title: "Custom Software & Digital Transformation",
-    slug: "custom-software",
-    description:
-      "Digitize workflows with dashboards and operational systems that improve visibility and efficiency.",
-    icon: <CodeSlash className="text-[#c1ff72] text-3xl" />,
-    highlights: [
-      "Internal tools and admin panels",
-      "Real-time monitoring dashboards",
-      "Role-based workflows",
-      "Database and API integrations",
-    ],
-    bestFor: [
-      "Manufacturing operations",
-      "Inventory and traceability systems",
-      "Process automation",
-      "Team dashboards",
-    ],
-  },
-  {
-    title: "Consulting & Training",
-    slug: "consulting-training",
-    description:
-      "Practical consulting, architecture reviews, and hands-on training for teams and individuals.",
-    icon: <PersonLinesFill className="text-[#c1ff72] text-3xl" />,
-    highlights: [
-      "System or model review",
-      "Technical direction and roadmap",
-      "Workshops and mentoring",
-      "Reusable learning materials",
-    ],
-    bestFor: [
-      "Teams building data products",
-      "Project scoping and feasibility",
-      "Skill up for ML and deployment",
-      "Architecture cleanup",
-    ],
-  },
-];
-
-export default function ServicesIndexPage() {
   const subject = "Consultation Request - Services";
   const body =
     "Hi Yovan,%0D%0A%0D%0AI’d like to discuss a project.%0D%0A%0D%0A" +
@@ -149,10 +61,9 @@ export default function ServicesIndexPage() {
           process, deliverables, and real projects.
         </p>
 
-        {/* CTA */}
         <div className="flex flex-wrap gap-4 mt-6">
           <a
-            href={`mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${body}`}
+            href={`mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${body}`}
             className="inline-block bg-[#c1ff72] text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
           >
             Email me
@@ -177,22 +88,24 @@ export default function ServicesIndexPage() {
               aria-label={`View service ${service.title}`}
             >
               <div className="flex items-center gap-4">
-                <div>{service.icon}</div>
+                {service.icon ? iconMap[service.icon] : null}
                 <h2 className="font-semibold text-lg">{service.title}</h2>
               </div>
 
-              <p className="text-sm text-gray-400">{service.description}</p>
+              <p className="text-sm text-gray-400">{service.summary}</p>
 
-              <div className="mt-2">
-                <p className="text-xs uppercase tracking-widest text-gray-500 mb-2">
-                  What you get
-                </p>
-                <ul className="text-sm text-gray-300 list-disc list-inside space-y-1">
-                  {service.highlights.slice(0, 3).map((h) => (
-                    <li key={h}>{h}</li>
-                  ))}
-                </ul>
-              </div>
+              {service.deliverables && service.deliverables.length > 0 && (
+                <div className="mt-2">
+                  <p className="text-xs uppercase tracking-widest text-gray-500 mb-2">
+                    What you get
+                  </p>
+                  <ul className="text-sm text-gray-300 list-disc list-inside space-y-1">
+                    {service.deliverables.slice(0, 3).map((d) => (
+                      <li key={d.id ?? d.text}>{d.text}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               <div className="mt-auto pt-4 flex items-center gap-2 text-[#c1ff72] font-medium">
                 <span>View details</span>
@@ -203,7 +116,7 @@ export default function ServicesIndexPage() {
         </div>
       </section>
 
-      {/* How it works */}
+      {/* How it works (site-level copy) */}
       <section className="mt-14">
         <h2 className="text-2xl font-semibold mb-4">How projects typically run</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -236,7 +149,7 @@ export default function ServicesIndexPage() {
         </div>
       </section>
 
-      {/* What to prepare */}
+      {/* What to prepare (site-level copy) */}
       <section className="mt-14">
         <div className="bg-[#232325] border border-zinc-800 rounded-sm px-6 py-6 shadow">
           <h2 className="text-2xl font-semibold mb-2">What to prepare for a consultation</h2>
@@ -254,7 +167,7 @@ export default function ServicesIndexPage() {
 
           <div className="mt-6">
             <a
-              href={`mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${body}`}
+              href={`mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${body}`}
               className="inline-block bg-[#c1ff72] text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
             >
               Email me

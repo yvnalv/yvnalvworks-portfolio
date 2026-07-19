@@ -57,7 +57,7 @@ export default function ResumePage() {
             {/* Contact */}
             <Section title="Contact">
               <InfoList items={[
-                "Email: yvnalv@gmail.com",
+                "Email: yvnalvworks@gmail.com",
                 // "Phone: +62-812-3456-7890",
                 "Location: Jakarta, Indonesia",
                 "Website: yvnalvworks.com",

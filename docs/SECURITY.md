@@ -34,22 +34,30 @@ Required secrets:
 - Postgres is **not** exposed to the host/public — internal Compose network only.
 - Only nginx publishes ports (80/443).
 
-## HTTP security headers (to add — M4)
+## HTTP security headers ✅ (M4)
 
-Add in nginx (or Next `headers()`):
+Set in nginx — `nginx/default.conf` (local) and `nginx/prod-https.conf` (prod):
 
-- `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`
+- `Strict-Transport-Security: max-age=63072000; includeSubDomains` — **HTTPS only**
 - `X-Content-Type-Options: nosniff`
-- `X-Frame-Options: DENY` (or `frame-ancestors` via CSP)
+- `X-Frame-Options: SAMEORIGIN`
 - `Referrer-Policy: strict-origin-when-cross-origin`
-- `Content-Security-Policy` — scope carefully so Payload admin still works.
-- `Permissions-Policy` — disable unused features.
+- `Permissions-Policy: camera=(), microphone=(), geolocation=()`
+- `Content-Security-Policy` — pragmatic (allows `'unsafe-inline'`/`'unsafe-eval'`
+  for scripts and `'unsafe-inline'` styles + `blob:` workers so the Payload admin
+  and Next hydration work). **Verified in a browser** against the admin editor:
+  no CSP violations. Tighten with per-request nonces later.
 
-## Container hardening (M4)
+> To keep `img-src` tight (no external hosts), the admin uses Payload's built-in
+> avatar (`admin.avatar: 'default'`) instead of Gravatar.
 
-- Run app as non-root (`USER node`).
-- Use `output: 'standalone'` to ship a minimal image (less surface).
-- Pin base image digests; keep `postgres`/`nginx`/`node` patched.
+## Container hardening ✅ (M4)
+
+- App container runs **non-root** as `USER node` (uid 1000); the media volume is
+  node-owned and writable.
+- `output: 'standalone'` **deferred** — it omits the Payload CLI our entrypoint
+  needs for `payload migrate` (see [ROADMAP.md](ROADMAP.md)).
+- TODO: pin base image digests; keep `postgres`/`nginx`/`node` patched.
 
 ## Input & access control
 
@@ -65,9 +73,12 @@ Add in nginx (or Next `headers()`):
 
 ## Checklist before CMS goes to prod
 
-- [ ] `PAYLOAD_SECRET` set to a strong random value in prod
-- [ ] Postgres not published to host
-- [ ] Admin behind HTTPS with secure cookies
-- [ ] Security headers live and verified by a scan
-- [ ] App container runs as non-root
-- [ ] Backup + restore tested
+- [ ] **Set a strong `PAYLOAD_SECRET`** in `.env.prod` (`openssl rand -hex 32`) —
+      the local default is a placeholder
+- [ ] **Set strong `POSTGRES_PASSWORD`** in `.env.prod`
+- [x] Postgres not published to host (prod compose overrides `ports: []`)
+- [ ] Admin behind HTTPS with secure cookies (verify after the droplet has TLS)
+- [x] Security headers live (verify with a scanner once HTTPS is up)
+- [x] App container runs as non-root (`USER node`)
+- [x] Backup + restore tested; schedule the backup cron on the droplet
+- [ ] Create the real admin user on the droplet's fresh DB via `/admin`
