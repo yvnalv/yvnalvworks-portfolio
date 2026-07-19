@@ -76,7 +76,11 @@ Set in nginx — `nginx/default.conf` (local) and `nginx/prod-https.conf` (prod)
 - [ ] **Set a strong `PAYLOAD_SECRET`** in `.env.prod` (`openssl rand -hex 32`) —
       the local default is a placeholder
 - [ ] **Set strong `POSTGRES_PASSWORD`** in `.env.prod`
-- [x] Postgres not published to host (prod compose overrides `ports: []`)
+- [x] Postgres not published to host in prod — the dev host port lives in
+      `docker-compose.override.yml` (auto-loaded only by bare `docker compose up`);
+      prod uses explicit `-f` files that exclude it. **Always deploy with the
+      `-f docker-compose.yml -f docker-compose.prod.yml` flags** so the override
+      isn't loaded (Docker port publishing bypasses `ufw`).
 - [ ] Admin behind HTTPS with secure cookies (verify after the droplet has TLS)
 - [x] Security headers live (verify with a scanner once HTTPS is up)
 - [x] App container runs as non-root (`USER node`)

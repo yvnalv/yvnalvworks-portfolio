@@ -31,10 +31,10 @@ services:
       - POSTGRES_USER=${POSTGRES_USER:-yvnalvworks}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-yvnalvworks}
       - POSTGRES_DB=${POSTGRES_DB:-yvnalvworks}
-    # Dev convenience: expose to host so you can inspect with a client.
-    # In production this port is NOT published (see docker-compose.prod.yml).
-    ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+    # Postgres is intentionally NOT published to the host here. Local dev adds a
+    # host port via docker-compose.override.yml (auto-loaded by `docker compose
+    # up`). Production uses explicit -f files that exclude the override, so the
+    # database stays reachable only inside the Compose network.
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -49,9 +49,8 @@ services:
     restart: unless-stopped
     depends_on:
       - app
-    ports:
-      - "${NGINX_PORT:-8080}:80"
-      # - "${NGINX_SSL_PORT:-8443}:443"
+    # Host ports are set per-environment: docker-compose.override.yml (dev, 8080)
+    # and docker-compose.prod.yml (80/443). None here, so they don't concatenate.
     volumes:
       - ./nginx/${NGINX_CONF:-default.conf}:/etc/nginx/conf.d/default.conf:ro
       - ./nginx/ssl:/etc/nginx/ssl:ro
