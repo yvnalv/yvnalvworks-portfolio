@@ -7,10 +7,11 @@ name: Build & push portfolio image
 on:
   push:
     branches: [main]
+    # Skip docs-only pushes. (Do NOT ignore .github/** — that would stop the
+    # workflow from running on the very commit that adds/edits it.)
     paths-ignore:
       - "docs/**"
       - "**/*.md"
-      - ".github/**"
   workflow_dispatch: {}
 
 concurrency:
