@@ -15,10 +15,16 @@ production-hardened (non-root container, nginx security headers, Postgres
 backups, image optimization). No hard-coded content pages remain (except the
 static `/resume` document).
 
+Also added pre-deploy polish: **`sitemap.xml` + `robots.txt`** (robots hides
+`/admin`), a **branded 404** page, and a **first-deploy runbook** in
+[DEPLOYMENT.md](DEPLOYMENT.md).
+
 **Next: deploy to the droplet** — the owner will schedule this. Follow the
-runbook in [DEPLOYMENT.md](DEPLOYMENT.md) / root README. Before cutover, set a
-strong `PAYLOAD_SECRET` and `POSTGRES_PASSWORD` in `.env.prod`, and create the
-admin user on the droplet's fresh DB (see the [SECURITY.md](SECURITY.md) checklist).
+runbook in [DEPLOYMENT.md](DEPLOYMENT.md). The one thing to do in git first:
+**merge `docs/cms-migration-plan` → `main`** (the droplet deploys from `main`).
+Before cutover, set a strong `PAYLOAD_SECRET` and `POSTGRES_PASSWORD` in
+`.env.prod`, and create the admin user on the droplet's fresh DB (see the
+[SECURITY.md](SECURITY.md) checklist).
 
 ## Decisions locked (2026-07-14)
 

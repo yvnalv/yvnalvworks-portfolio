@@ -6,6 +6,14 @@ dates are `YYYY-MM-DD`.
 
 ## [Unreleased]
 
+### Added — pre-deploy polish
+- `sitemap.xml` (from published projects/articles/services + static pages;
+  drafts excluded) and `robots.txt` (disallows `/admin` and `/api/`, points to
+  the sitemap).
+- Branded 404 page for the `(frontend)` group, with a catch-all so every
+  unmatched path returns a proper 404 with navbar + footer.
+- First-deploy runbook for the CMS stack in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
 ### Added — M4: hardening & polish
 - Security headers in nginx (both configs): HSTS (HTTPS only), `X-Content-Type-Options`,
   `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and a pragmatic CSP
