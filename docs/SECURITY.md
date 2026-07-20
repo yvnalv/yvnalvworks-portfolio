@@ -71,6 +71,20 @@ Set in nginx — `nginx/default.conf` (local) and `nginx/prod-https.conf` (prod)
   and centralizes them.
 - Regular Postgres backups (see [DATABASE.md](DATABASE.md)); protect backup files.
 
+## Production reality (deployed)
+
+Headers are set in the droplet's shared **`~/app/nginx/default.conf`**, inside the
+`yvnalvworks.com / www` server block only — the n8n and accountrack blocks are
+untouched (accountrack ships its own stricter CSP). The repo's `nginx/prod-*.conf`
+are **not** used in production. HSTS deliberately omits `includeSubDomains` so it
+doesn't impose policy on sibling subdomains.
+
+Verified live: all six headers present; **no CSP violations** in a browser on
+home, projects, an article, and `/admin`; drafts 404 publicly.
+
+Postgres is shared with the other apps and is **not** published to the host —
+only nginx exposes 80/443.
+
 ## Checklist before CMS goes to prod
 
 - [ ] **Set a strong `PAYLOAD_SECRET`** in `.env.prod` (`openssl rand -hex 32`) —

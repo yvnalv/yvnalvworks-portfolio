@@ -41,11 +41,29 @@ Payload config and generate a migration.
 > Note: the Payload CLI requires the project to be an ES module
 > (`"type": "module"`), otherwise it fails on Node ≥20.19/24. This is already set.
 
+## Production note (shared Postgres)
+
+In production the portfolio does **not** run its own Postgres. It shares the
+droplet's `postgres` container with n8n and accountrack, using its own database
+**`portfolio`** (`DATABASE_URI=postgres://<user>:<pass>@postgres:5432/portfolio`).
+The repo's compose Postgres is for local development only —
+see [DEPLOYMENT.md](DEPLOYMENT.md).
+
+Backing up in production therefore targets that database directly:
+
+```bash
+docker exec postgres pg_dump -U <user> portfolio | gzip > ~/backups/portfolio_$(date +%F).sql.gz
+```
+
 ## Backups
 
 Implemented in M4: **`scripts/backup-postgres.sh`** dumps the DB to a gzipped
 file under `backups/` (gitignored) and prunes dumps older than
 `RETENTION_DAYS` (default 14). It fails loudly if the dump is suspiciously small.
+
+> The script assumes the **standalone** compose files, so it is used for
+> local/standalone setups. On the shared droplet use the `docker exec postgres
+> pg_dump …` form above.
 
 Run manually:
 

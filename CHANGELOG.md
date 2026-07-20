@@ -6,6 +6,19 @@ dates are `YYYY-MM-DD`.
 
 ## [Unreleased]
 
+### Deployed
+- **The CMS is live at https://www.yvnalvworks.com.** Deployed onto the existing
+  shared droplet (alongside n8n + accountrack) using a **CI-built GHCR image**
+  rather than building on the box — the 1 GB droplet can't run `next build`.
+  Uses the **shared Postgres** with its own `portfolio` database, a
+  `portfolio_media` volume, and the shared multi-domain `nginx/default.conf`.
+- Security headers + `client_max_body_size 25m` added to the portfolio nginx
+  block only (the 1 MB default would have blocked media uploads).
+- Verified in production: smoke 12/12, no CSP violations, no broken images,
+  drafts private, n8n/accountrack unaffected.
+- `docs/DEPLOYMENT.md` rewritten to document the real shared-stack setup and the
+  routine update flow (merge → CI builds → `pull` + `up -d app` + nginx reload).
+
 ### Fixed (pre-deploy)
 - **Postgres would have been published to the public internet in prod.** Docker
   Compose *concatenates* `ports` across files, so the prod override's `ports: []`

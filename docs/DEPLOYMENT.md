@@ -1,146 +1,166 @@
 # Deployment
 
-Authoritative deployment reference. The step-by-step droplet bootstrap
-(Docker install, firewall, Let's Encrypt issuance, DNS cutover, renewal cron)
-lives in the root [README.md](../README.md) and remains valid; this doc captures
-the shape and the CMS-related changes.
+**Status: deployed.** The CMS stack is live at https://www.yvnalvworks.com.
 
-## Stack
+There are two very different environments. Read the right one.
 
-- **Host:** DigitalOcean droplet (Ubuntu), Docker + Compose.
-- **Services:** `app` (Next+Payload), `nginx` (TLS/proxy), `certbot`
-  (cert renewal), and — added in M0 — `postgres`.
-- **TLS:** Let's Encrypt via certbot webroot; auto-renew cron
-  (`scripts/renew-letsencrypt.sh`, daily 03:15).
-- **Config precedence:** `docker-compose.yml` + `docker-compose.prod.yml`,
-  `.env.prod` (gitignored). nginx conf selected via `NGINX_CONF`
-  (`prod-http.conf` for bootstrap, `prod-https.conf` after cert issuance).
+| | Local dev | Production |
+| --- | --- | --- |
+| Compose files | this repo's `docker-compose.yml` (+ auto-loaded `docker-compose.override.yml`) | a **hand-maintained** `~/app/docker-compose.yml` on the droplet (not from this repo) |
+| App | built from source (`build:`) | **pulled image** `ghcr.io/yvnalv/yvnalvworks-portfolio:latest` |
+| Postgres | own container, DB `yvnalvworks` | **shared** `postgres` container, DB **`portfolio`** |
+| nginx | `nginx/default.conf`, port 8080 | shared multi-domain `~/app/nginx/default.conf`, ports 80/443 |
 
-## Current routine deploy
+## Production topology (shared droplet)
 
-```bash
-git pull origin main
-docker compose --env-file .env.prod \
-  -f docker-compose.yml -f docker-compose.prod.yml up -d app postgres nginx
-# add --build only when deps or the Dockerfile changed
+The droplet hosts **several apps behind one nginx**: the portfolio, `n8n`, and
+`accountrack` — plus one **shared Postgres** container serving all of them.
+
+```
+Internet ──443──> nginx (shared, ~/app/nginx/default.conf)
+                   ├── yvnalvworks.com / www  -> app:3000        (this project)
+                   ├── n8n.yvnalvworks.com    -> n8n:5678
+                   └── accountrack…           -> accountrack-web:80
+                                   │
+   app (ghcr.io image, non-root) ──┼──> postgres:5432  db "portfolio"
+   media uploads -> volume portfolio_media
 ```
 
-Always pass the explicit `-f docker-compose.yml -f docker-compose.prod.yml`
-flags in production. Bare `docker compose up` would also load
-`docker-compose.override.yml` (dev only), which publishes Postgres and port 8080
-to the host — Docker port publishing bypasses `ufw`.
+Key differences from this repo's own compose files: production does **not** use
+`docker-compose.prod.yml`, `nginx/prod-*.conf`, or a dedicated Postgres. Those
+remain for local/standalone use.
 
-Post-deploy checks are in the README's "Post-Deploy Checklist".
+## The image is built by CI, never on the droplet
 
-## First deploy of the CMS stack (runbook)
+The droplet has **1 GB RAM and is already swapping**. `next build` (Next +
+Payload) needs ~1–2 GB, so building there would OOM and could take the other
+apps down with it.
 
-The droplet currently serves the old **static** image. This is the one-time
-cutover to the CMS stack. The base droplet setup (Docker, firewall, DNS, TLS
-issuance) in the root [README.md](../README.md) still applies — this adds the
-CMS-specific steps.
+`.github/workflows/build-image.yml` builds on GitHub runners and pushes
+`ghcr.io/<owner>/yvnalvworks-portfolio:latest` (+ a short-sha tag) on every push
+to `main`. The droplet only pulls. **Never run `docker compose build` on the droplet.**
 
-1. **Merge to `main`.** The droplet deploys from `main`; the CMS work is on the
-   `docs/cms-migration-plan` branch. Merge it (PR or fast-forward) first.
+## Routine update (the normal flow)
 
-2. **Secrets in `.env.prod`** (never committed). In addition to the existing
-   `LETSENCRYPT_EMAIL` / domains / `NGINX_CONF`:
-   ```
-   POSTGRES_USER=yvnalvworks
-   POSTGRES_PASSWORD=<openssl rand -hex 24>
-   POSTGRES_DB=yvnalvworks
-   PAYLOAD_SECRET=<openssl rand -hex 32>
-   SITE_URL=https://www.yvnalvworks.com
-   ```
-   `SITE_URL` feeds `NEXT_PUBLIC_SERVER_URL` in the container (Open Graph,
-   sitemap, robots host).
-
-3. **Build & start** (Postgres is included; not published to the host):
+1. Merge to `main` → the Action builds and pushes `:latest`. Wait for it to go green.
+2. On the droplet:
    ```bash
-   git pull origin main
-   docker compose --env-file .env.prod \
-     -f docker-compose.yml -f docker-compose.prod.yml up -d --build app postgres nginx
+   cd ~/app
+   docker compose pull app
+   docker compose up -d app
+   docker exec yvnalvworks-nginx nginx -s reload   # re-resolve the new container IP
    ```
-   (Name the services explicitly so the one-off `certbot` container isn't started
-   as a long-running service; issue certs with `run --rm certbot …` per the README.)
-   The `app` entrypoint runs `payload migrate` automatically before serving, so
-   the schema is created on the fresh DB. A fresh `media` volume is created
-   node-owned (writable by the non-root container).
+3. Verify: `BASE_URL=https://www.yvnalvworks.com npm run smoke`
 
-4. **Create the admin user:** open `https://<domain>/admin` → "Create first
-   user". (The DB starts empty — there is no user yet.)
+> **Always reload nginx after recreating `app`.** nginx resolves `proxy_pass
+> http://app:3000` once and caches the IP; a recreated container gets a new IP,
+> so without a reload you get 502s.
 
-5. **Seed the content** (imports the 8 projects, 3 articles, 9 services, site
-   settings, and uploads media from `public/images`):
-   ```bash
-   docker compose --env-file .env.prod \
-     -f docker-compose.yml -f docker-compose.prod.yml exec app \
-     node_modules/.bin/payload run src/seed/index.ts
-   ```
-   Idempotent (skips anything already present). Then edit anything in `/admin`.
+> **Only ever build/deploy from `main`.** `workflow_dispatch` lets you run the
+> build from any branch — doing so publishes `:latest` from un-merged code, and
+> the next push to `main` silently reverts it.
 
-6. **Schedule the DB backup cron** (see [DATABASE.md](DATABASE.md)):
-   ```cron
-   30 3 * * * cd /root/app && ENV_FILE=.env.prod ./scripts/backup-postgres.sh >> /var/log/pg-backup.log 2>&1
-   ```
+## Production app service (reference)
 
-7. **Verify:**
-   ```bash
-   BASE_URL=https://www.yvnalvworks.com npm run smoke
-   ```
-   Then in a browser: `/admin` loads and the editor works, `/sitemap.xml` and
-   `/robots.txt` resolve, and scan headers at securityheaders.com.
+In the droplet's hand-maintained `~/app/docker-compose.yml`:
 
-**Rollback:** the previous static image/commit still works — redeploy the prior
-`main` commit. The CMS DB is independent, so a rollback of the app doesn't lose
-content.
+```yaml
+  app:
+    image: ghcr.io/yvnalv/yvnalvworks-portfolio:latest
+    container_name: yvnalvworks-app
+    restart: unless-stopped
+    mem_limit: 512m
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATABASE_URI=postgres://<user>:<pass>@postgres:5432/portfolio
+      - PAYLOAD_SECRET=<openssl rand -hex 32>
+      - NEXT_PUBLIC_SERVER_URL=https://www.yvnalvworks.com
+    expose:
+      - "3000"
+    volumes:
+      - portfolio_media:/app/public/media
+```
+Plus `portfolio_media:` in the top-level `volumes:`.
 
-## Changes introduced by the CMS (M0+)
+Migrations run automatically at container start (`docker-entrypoint.sh` →
+`payload migrate`), so a deploy applies pending schema changes before serving.
 
-1. **Postgres service** added to Compose (dev + prod), with a data volume; not
-   published to host. New secrets: `POSTGRES_*`, `DATABASE_URI`, `PAYLOAD_SECRET`
-   in `.env.prod` and `.env.prod.example`.
-2. **Migrations run before serving — automatically.** The `app` image's
-   `docker-entrypoint.sh` runs `payload migrate` before `next start`, so pending
-   migrations apply on every container start (idempotent). No manual step needed.
-   - To create a new migration after changing collections:
-     `npm run payload -- migrate:create <name>` (works on the host now that the
-     project is `"type": "module"`), then commit `src/migrations/*`.
-   - The runner image includes `src/` + `tsconfig.json` so the CLI can load the
-     config at startup.
-3. **Media volume** for CMS uploads (or `/public/media`), backed up alongside DB.
-4. **Backups** — daily `pg_dump` cron (see [DATABASE.md](DATABASE.md)).
+## nginx (shared config)
 
-## Hardening (M4 — done)
+The live config is **`~/app/nginx/default.conf`** — confirmed via
+`docker inspect yvnalvworks-nginx` (it's what's mounted) and because it's the
+only file containing the n8n/accountrack blocks.
 
-- **Non-root:** the app container runs as `USER node` (uid 1000). A fresh `media`
-  volume inherits node ownership from the image; an existing root-owned volume
-  needs `docker run --rm -v <proj>_media:/m alpine chown -R 1000:1000 /m` once.
-- **Security headers** in nginx — see [SECURITY.md](SECURITY.md).
-- **Image optimization** re-enabled (serves avif/webp; `sharp` is installed).
-- **Backups:** `scripts/backup-postgres.sh` + cron — see [DATABASE.md](DATABASE.md).
-- **Smoke test:** `BASE_URL=https://www.yvnalvworks.com npm run smoke` after deploy.
-- Deferred: Next `output: 'standalone'` (omits the Payload migrate CLI); container
-  `healthcheck`; pinned base-image digests.
+The portfolio's `server { … server_name yvnalvworks.com www.yvnalvworks.com; }`
+block carries `client_max_body_size 25m` (media uploads; the 1 MB default would
+413) and the security headers (HSTS, nosniff, X-Frame-Options, Referrer-Policy,
+Permissions-Policy, CSP). The n8n/accountrack blocks are deliberately untouched —
+accountrack ships its own stricter CSP.
 
-## Post-deploy checks (M4)
+> ⚠️ **`NGINX_CONF` landmine.** `.env.prod` may set `NGINX_CONF=prod-https.conf`,
+> but nginx actually runs `default.conf` (compose's fallback, because production
+> commands don't pass `--env-file`). If anyone ever runs compose **with**
+> `--env-file .env.prod`, nginx would switch to the repo template that knows
+> nothing about n8n/accountrack and take them offline. Keep `.env.prod` set to
+> `NGINX_CONF=default.conf`.
 
-After the droplet is up with TLS:
+> nginx runs in a container — use `docker exec yvnalvworks-nginx nginx -t`, not
+> `nginx -t` on the host (it isn't installed there).
+
+## Backups (shared Postgres)
+
+`scripts/backup-postgres.sh` assumes the **standalone** compose. On the shared
+droplet, dump the `portfolio` database directly:
 
 ```bash
-BASE_URL=https://www.yvnalvworks.com npm run smoke   # routes + headers
+mkdir -p ~/backups
+docker exec postgres pg_dump -U <user> portfolio | gzip > ~/backups/portfolio_$(date +%F).sql.gz
 ```
+Nightly cron:
+```cron
+30 3 * * * docker exec postgres pg_dump -U <user> portfolio | gzip > ~/backups/portfolio_$(date +\%F).sql.gz
+```
+Restore procedure (tested): see [DATABASE.md](DATABASE.md). Uploaded **media**
+lives on the `portfolio_media` volume, not in Postgres — back it up separately.
 
-Then confirm in a browser: `/admin` loads and the editor works (curl can't catch
-client-side errors — see [TESTING.md](TESTING.md)), and scan the headers
-(e.g. securityheaders.com) once HTTPS is live.
+## First deploy (historical record)
+
+Done once, on the existing droplet that previously served the static site:
+
+1. CI built and pushed the image; droplet `docker pull`ed it.
+2. `CREATE DATABASE portfolio` on the shared Postgres.
+3. `app` service switched from `build:` to `image:` + CMS env + media volume.
+4. `docker compose up -d app` → migrations applied to the fresh DB → `Ready`.
+5. Admin user created via `/admin`; content seeded with
+   `docker exec yvnalvworks-app node_modules/.bin/payload run src/seed/index.ts`.
+6. Security headers + upload limit added to the portfolio nginx block; reloaded.
+
+## Verification after any deploy
+
+```bash
+BASE_URL=https://www.yvnalvworks.com npm run smoke
+```
+Then in a browser (curl can't catch client-side errors — see [TESTING.md](TESTING.md)):
+`/admin` loads and the editor works, images render, `/sitemap.xml` + `/robots.txt`
+resolve, and n8n/accountrack still respond.
 
 ## Rollback
 
-- DNS: point A records back to previous target if a cutover breaks (README notes).
-- App: redeploy previous git commit; run down-migrations only if safe.
-- DB: restore from latest `pg_dump` (test the procedure before relying on it).
+- **App:** re-deploy a previous image tag —
+  `docker compose pull app` after pointing `image:` at `…:sha-<short>`, or revert
+  the commit on `main` and let CI rebuild `:latest`.
+- **nginx:** `cp nginx/default.conf.bak nginx/default.conf && docker exec yvnalvworks-nginx nginx -s reload`.
+- **DB:** restore the latest `pg_dump` (see [DATABASE.md](DATABASE.md)).
+- App rollbacks don't touch the database, so content survives.
 
-## CI/CD (future)
+## Known constraints
 
-Currently manual (`git pull` + `compose up`). Consider a GitHub Actions workflow
-to build, run lint/tests, and deploy on push to `main`.
+- **Memory.** 1 GB droplet, already swapping with n8n + accountrack + Postgres.
+  The portfolio adds ~250–400 MB at runtime. It works, but a **2 GB upgrade**
+  would give real headroom.
+- Deferred: Next `output: 'standalone'` (it omits the Payload CLI the entrypoint
+  needs for migrations), container healthchecks, pinned base-image digests.

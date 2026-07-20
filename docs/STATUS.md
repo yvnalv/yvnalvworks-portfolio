@@ -8,23 +8,42 @@ The site is **live** at https://www.yvnalvworks.com, still serving the old
 static build — **nothing has been deployed**. All CMS work is local-only until
 the owner says otherwise.
 
-**M0–M4 are complete (locally). The CMS migration is functionally done.** Payload
-CMS 3 is embedded in the app with Postgres in the Docker stack; projects,
-articles, services and site settings are all CMS-driven; and the stack is
-production-hardened (non-root container, nginx security headers, Postgres
-backups, image optimization). No hard-coded content pages remain (except the
-static `/resume` document).
+**🚀 DEPLOYED — the CMS is live at https://www.yvnalvworks.com.**
 
-Also added pre-deploy polish: **`sitemap.xml` + `robots.txt`** (robots hides
-`/admin`), a **branded 404** page, and a **first-deploy runbook** in
-[DEPLOYMENT.md](DEPLOYMENT.md).
+M0–M4 are complete and the site now runs Payload CMS 3 in production. Projects,
+articles, services and site settings are all editable at `/admin`; no hard-coded
+content pages remain (except the static `/resume` document).
 
-**Next: deploy to the droplet** — the owner will schedule this. Follow the
-runbook in [DEPLOYMENT.md](DEPLOYMENT.md). The one thing to do in git first:
-**merge `docs/cms-migration-plan` → `main`** (the droplet deploys from `main`).
-Before cutover, set a strong `PAYLOAD_SECRET` and `POSTGRES_PASSWORD` in
-`.env.prod`, and create the admin user on the droplet's fresh DB (see the
-[SECURITY.md](SECURITY.md) checklist).
+**Production runs differently from this repo's compose files** — it's a shared
+droplet (portfolio + n8n + accountrack + one shared Postgres), the app runs from
+a **CI-built GHCR image** (the 1 GB droplet can't build Next+Payload), and nginx
+uses a hand-maintained multi-domain `default.conf`. See
+[DEPLOYMENT.md](DEPLOYMENT.md) — it is the source of truth for the real setup.
+
+### Verified in production
+
+- `npm run smoke` against the live domain: **12/12 pass**.
+- Browser check: **no CSP violations**, **0 broken images** on home, projects,
+  article and `/admin`.
+- All six security headers live; draft articles 404 publicly.
+- n8n and accountrack unaffected (accountrack keeps its own stricter CSP).
+
+### Deploy-time issues found and fixed
+
+- Postgres would have been **published to the public internet** (Compose
+  concatenates `ports`, so `ports: []` did nothing; Docker bypasses `ufw`).
+- `.env.prod.example` named the wrong public-origin variable
+  (`NEXT_PUBLIC_SERVER_URL` vs the `SITE_URL` compose reads).
+- All content **images 400'd** (absolute media URLs + image optimization).
+- Rich text rendered **unstyled** (`disableContainer` dropped the typography
+  classes).
+- nginx default `client_max_body_size` (1 MB) would have blocked media uploads.
+
+### Next / optional
+
+- **Memory:** droplet is 1 GB and already swapping — a 2 GB upgrade is advisable.
+- Deferred: `output: 'standalone'`, container healthchecks, pinned image digests,
+  `metaDefaults` in site-settings, JSON-LD.
 
 ## Decisions locked (2026-07-14)
 
