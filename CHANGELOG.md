@@ -18,6 +18,13 @@ dates are `YYYY-MM-DD`.
   drafts private, n8n/accountrack unaffected.
 - `docs/DEPLOYMENT.md` rewritten to document the real shared-stack setup and the
   routine update flow (merge → CI builds → `pull` + `up -d app` + nginx reload).
+### Fixed
+- **Article/rich-text bodies rendered unstyled** (headings, lists and quotes
+  looked like plain text). `RichText` passed both `className` and
+  `disableContainer` to Payload's renderer — `disableContainer` removes the
+  container div, so the typography classes were silently dropped and never
+  reached the DOM. The wrapper `<div>` is now rendered by us. Verified via
+  computed styles (h2 24px/600/white vs p 16px, `ul` list-style disc).
 
 ### Fixed (pre-deploy)
 - **Postgres would have been published to the public internet in prod.** Docker
