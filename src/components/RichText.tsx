@@ -40,10 +40,10 @@ export default function RichText({
   className?: string;
 }) {
   return (
-    <PayloadRichText
-      data={data}
-      converters={converters}
-      disableContainer
+    // The wrapper is ours: `disableContainer` removes Payload's own container,
+    // so the typography classes must live on a div we render — passing both
+    // `className` and `disableContainer` to Payload silently drops the classes.
+    <div
       className={[
         // Long-form typography tuned for the site's dark theme.
         "max-w-none text-gray-300 leading-relaxed",
@@ -62,6 +62,8 @@ export default function RichText({
         "[&_code]:text-[#c1ff72]",
         className,
       ].join(" ")}
-    />
+    >
+      <PayloadRichText data={data} converters={converters} disableContainer />
+    </div>
   );
 }
