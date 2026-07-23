@@ -134,11 +134,37 @@ the previous hard-coded values so pages always render.
 | `hero.name` / `hero.headline` / `hero.intro` | text / text / textarea | Home hero. `headline` splits on newline for the line break |
 | `hero.profileImage` | upload → `media` | Falls back to `/profile2.png` |
 | `hero.resume` | upload → `media` | "Download Resume". Falls back to the bundled CV PDF |
+| `contactPage` | group | `/contact` microcopy: intro, primaryNote, mailto subject/body, `include[]`, includeNote, `channels` (linkedin/github/instagram blurbs), availability |
+| `servicesPage` | group | `/services` site-level copy: intro, mailto subject/body, `howItWorks[]` (title+desc), prepareIntro, `prepareItems[]` |
 
-Consumers: `Hero`, `Footer`, `contact`, `services` (index + detail), `articles`.
-Because the Footer is in the layout, the whole `(frontend)` segment is
-`force-dynamic`.
+Consumers: `Hero`, `Footer`, `contact` (email, socials + `contactPage` copy),
+`services` (index cards, detail + `servicesPage` copy), `articles`, `resume`
+(email + socials), and the home `Services` teaser (top 5 by `order`, read from
+the `services` collection). Because the Footer is in the layout, the whole
+`(frontend)` segment is `force-dynamic`.
 
-Still hard-coded (out of M3 scope): the `/resume` page (a static personal
-document — its email was corrected to match) and the services index's
-"how projects run" / "what to prepare" blurbs.
+## Global: `resume` (M5)
+
+Content of the `/resume` page, editable at `/admin`. Read via `src/lib/resume.ts`
+(`getResume`, request-cached), which falls back to the previous hard-coded values
+so the page always renders. Contact email and GitHub/LinkedIn are intentionally
+NOT duplicated here — the page reads those from `site-settings`; only resume-only
+contact bits (`location`, `website`) live on this global.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `contact` | group: location, website | The two contact lines not covered by `site-settings` |
+| `skills` / `tools` / `languages` / `awards` | array of `{ text }` | The sidebar lists |
+| `summary` | textarea | Summary paragraph |
+| `experience` | array: title, time, `bullets[]` | Professional experience |
+| `education` | array: degree, institution, note | Education entries |
+| `skillProficiency` | array: name, level (0–100) | The animated skill bars |
+| `certificates` | array: title, issuedBy, year, description | Certificate cards |
+
+The page is a server component (`page.tsx`) that fetches `getResume()` +
+`getSiteSettings()` and passes plain props to a client `ResumeView.tsx` (which
+keeps the framer-motion animations).
+
+No hard-coded page content remains. What stays in code is layout chrome only:
+the navbar links, footer structure, and section eyebrow/heading labels
+(e.g. "What I Offer", "Featured Projects").

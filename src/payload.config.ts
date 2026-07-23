@@ -12,6 +12,7 @@ import { Projects } from "./collections/Projects";
 import { Articles } from "./collections/Articles";
 import { Services } from "./collections/Services";
 import { SiteSettings } from "./globals/SiteSettings";
+import { Resume } from "./globals/Resume";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -29,7 +30,7 @@ export default buildConfig({
     avatar: "default",
   },
   collections: [Projects, Articles, Services, Media, Users],
-  globals: [SiteSettings],
+  globals: [SiteSettings, Resume],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {
