@@ -10,9 +10,10 @@ the owner says otherwise.
 
 **🚀 DEPLOYED — the CMS is live at https://www.yvnalvworks.com.**
 
-M0–M5 are complete and the site now runs Payload CMS 3 in production. Projects,
-articles, services, site settings and the résumé are all editable at `/admin`;
-no hard-coded content pages remain.
+M0–M6 are complete and the site now runs Payload CMS 3 in production. Projects,
+articles, services, site settings, the résumé, and the Contact / Services page
+microcopy are all editable at `/admin`; no hard-coded page content remains (only
+layout chrome — nav, footer, section labels).
 
 **Production runs differently from this repo's compose files** — it's a shared
 droplet (portfolio + n8n + accountrack + one shared Postgres), the app runs from
@@ -50,6 +51,28 @@ uses a hand-maintained multi-domain `default.conf`. See
 - **CMS:** Payload CMS 3, embedded in the existing Next.js app (see [ADR-0001](adr/0001-cms-choice.md)).
 - **Database:** Postgres, self-hosted as a container in the existing Docker Compose stack.
 - **Rollout:** Phased — `projects` and `articles` first, then `services`, then home/contact.
+
+## M6 — Last static copy in the CMS (complete, 2026-07-23)
+
+- **Home Services teaser** no longer hard-codes a 5-service array — it reads the
+  top 5 services by `order` from the `services` collection (`Services.tsx` is now
+  a server component; the mobile show-more toggle moved to a client
+  `ServicesGrid.tsx`). Fixes the duplication that could drift from the CMS.
+- **Contact page** microcopy (intro, primary-contact note, mailto subject/body,
+  "what to include" list, channel blurbs, availability) is now editable via a
+  new `contactPage` group on `site-settings`.
+- **Services index** site-level copy ("how projects typically run" steps, "what
+  to prepare" list, intro, mailto) is now editable via a new `servicesPage`
+  group on `site-settings`.
+- Reader (`getSiteSettings`) + fallbacks extended; migration
+  `20260723_..._site_page_copy` + seed updated (idempotent, and backfills the
+  new groups on an existing prod settings row).
+
+### Verified
+
+- `tsc --noEmit` clean; `next build` succeeds.
+- Built server against a seeded DB: home shows the 5 CMS service cards; `/contact`
+  and `/services` render their CMS copy; no error overlays.
 
 ## M5 — Résumé in the CMS (complete, 2026-07-23)
 

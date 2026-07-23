@@ -134,9 +134,13 @@ the previous hard-coded values so pages always render.
 | `hero.name` / `hero.headline` / `hero.intro` | text / text / textarea | Home hero. `headline` splits on newline for the line break |
 | `hero.profileImage` | upload → `media` | Falls back to `/profile2.png` |
 | `hero.resume` | upload → `media` | "Download Resume". Falls back to the bundled CV PDF |
+| `contactPage` | group | `/contact` microcopy: intro, primaryNote, mailto subject/body, `include[]`, includeNote, `channels` (linkedin/github/instagram blurbs), availability |
+| `servicesPage` | group | `/services` site-level copy: intro, mailto subject/body, `howItWorks[]` (title+desc), prepareIntro, `prepareItems[]` |
 
-Consumers: `Hero`, `Footer`, `contact`, `services` (index + detail), `articles`,
-`resume` (email + socials). Because the Footer is in the layout, the whole
+Consumers: `Hero`, `Footer`, `contact` (email, socials + `contactPage` copy),
+`services` (index cards, detail + `servicesPage` copy), `articles`, `resume`
+(email + socials), and the home `Services` teaser (top 5 by `order`, read from
+the `services` collection). Because the Footer is in the layout, the whole
 `(frontend)` segment is `force-dynamic`.
 
 ## Global: `resume` (M5)
@@ -161,5 +165,6 @@ The page is a server component (`page.tsx`) that fetches `getResume()` +
 `getSiteSettings()` and passes plain props to a client `ResumeView.tsx` (which
 keeps the framer-motion animations).
 
-Still hard-coded: the services index's "how projects run" / "what to prepare"
-blurbs.
+No hard-coded page content remains. What stays in code is layout chrome only:
+the navbar links, footer structure, and section eyebrow/heading labels
+(e.g. "What I Offer", "Featured Projects").

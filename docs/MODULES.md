@@ -14,9 +14,9 @@ or fed by the CMS during migration.
 | `projects/_content/*.tsx` | 8 hard-coded project bodies | **retire** (M1) |
 | `articles/page.tsx` | Articles listing + filter | static → CMS (M1) |
 | `articles/inventory-forecasting/page.tsx` | Only real article body | **replace** (M1) |
-| `services/page.tsx` | Services index | ✅ CMS-driven (M2) |
+| `services/page.tsx` | Services index (cards + `servicesPage` copy) | ✅ CMS-driven (M2, copy M6) |
 | `services/[slug]/page.tsx` | One template for all services | ✅ CMS-driven (M2) |
-| `contact/page.tsx` | Contact + hard-coded email | static → CMS setting (M3) |
+| `contact/page.tsx` | Contact (email, socials + `contactPage` copy) | ✅ CMS-driven (M3, copy M6) |
 | `resume/page.tsx` + `resume/ResumeView.tsx` | Resume (server fetch + client view) | ✅ CMS-driven (M5) |
 
 ## Components — `src/components`
@@ -29,7 +29,7 @@ or fed by the CMS during migration.
 | `cards/ProjectCard.tsx` | Project card |
 | `sections/Hero.tsx` | Home hero |
 | `sections/Projects.tsx` | Home projects section |
-| `sections/Services.tsx` | Home services section |
+| `sections/Services.tsx` + `sections/ServicesGrid.tsx` | Home services teaser (server fetch + client grid), reads the `services` collection |
 | `sections/Articles.tsx` | Home articles section |
 
 ## Reusable CMS foundation (added M1)

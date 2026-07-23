@@ -8,6 +8,7 @@ import { projectSeed } from "./projects";
 import { articleSeed } from "./articles";
 import { serviceSeed } from "./services";
 import { RESUME_DEFAULTS } from "@/lib/resume";
+import { SETTINGS_DEFAULTS } from "@/lib/settings";
 
 /**
  * One-time migration of the original hard-coded content into the CMS.
@@ -191,9 +192,41 @@ async function main() {
   }
 
   // --- site settings (global) ------------------------------------------
+  const cp = SETTINGS_DEFAULTS.contactPage;
+  const sp = SETTINGS_DEFAULTS.servicesPage;
+  // The Contact / Services page copy groups, in the shape Payload stores.
+  const contactPageData = {
+    intro: cp.intro,
+    primaryNote: cp.primaryNote,
+    mailtoSubject: cp.mailtoSubject,
+    mailtoBody: cp.mailtoBody,
+    include: cp.include.map((text) => ({ text })),
+    includeNote: cp.includeNote,
+    channels: cp.channels,
+    availability: cp.availability,
+  };
+  const servicesPageData = {
+    intro: sp.intro,
+    mailtoSubject: sp.mailtoSubject,
+    mailtoBody: sp.mailtoBody,
+    howItWorks: sp.howItWorks,
+    prepareIntro: sp.prepareIntro,
+    prepareItems: sp.prepareItems.map((text) => ({ text })),
+  };
+
   const settings = await payload.findGlobal({ slug: "site-settings" });
   if (settings?.contactEmail) {
-    payload.logger.info("Site settings already set, skipped.");
+    // Base settings exist (e.g. production). Backfill only the newer page-copy
+    // groups if they were never set, without touching the rest.
+    if (!settings?.contactPage?.intro && !settings?.servicesPage?.intro) {
+      await payload.updateGlobal({
+        slug: "site-settings",
+        data: { contactPage: contactPageData, servicesPage: servicesPageData } as never,
+      });
+      payload.logger.info("  + site settings: page copy backfilled");
+    } else {
+      payload.logger.info("Site settings already set, skipped.");
+    }
   } else {
     await payload.updateGlobal({
       slug: "site-settings",
@@ -210,6 +243,8 @@ async function main() {
           intro:
             "I’m Yovan Alvianto, a data scientist and software engineer based in Indonesia. I really love working with data and help people to make the right data-driven decisions.",
         },
+        contactPage: contactPageData,
+        servicesPage: servicesPageData,
       } as never,
     });
     payload.logger.info("  + site settings seeded");

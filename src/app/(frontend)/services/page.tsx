@@ -17,7 +17,7 @@ import {
 } from "react-bootstrap-icons";
 
 import { getPublished } from "@/lib/content";
-import { getSiteSettings } from "@/lib/settings";
+import { getSiteSettings, buildMailto } from "@/lib/settings";
 import type { Service } from "@/payload-types";
 
 const iconMap: Record<string, JSX.Element> = {
@@ -34,16 +34,9 @@ const iconMap: Record<string, JSX.Element> = {
 
 export default async function ServicesIndexPage() {
   const services = await getPublished<Service>("services", { sort: "order" });
-  const { contactEmail } = await getSiteSettings();
+  const { contactEmail, servicesPage } = await getSiteSettings();
 
-  const subject = "Consultation Request - Services";
-  const body =
-    "Hi Yovan,%0D%0A%0D%0AI’d like to discuss a project.%0D%0A%0D%0A" +
-    "Service I’m interested in:%0D%0A" +
-    "Problem to solve:%0D%0A" +
-    "Timeline:%0D%0A" +
-    "Any links or sample data:%0D%0A%0D%0A" +
-    "Thanks!";
+  const mailto = buildMailto(contactEmail, servicesPage.mailtoSubject, servicesPage.mailtoBody);
 
   return (
     <Container className="py-30 md:py-40">
@@ -55,15 +48,13 @@ export default async function ServicesIndexPage() {
         <h1 className="text-3xl md:text-5xl font-bold mt-2 mb-4">
           What I Can Help You Build
         </h1>
-        <p className="text-gray-300 leading-relaxed">
-          I help teams turn ideas into working systems, from data and AI to
-          production-ready software. Pick a service below to see the full
-          process, deliverables, and real projects.
+        <p className="text-gray-300 leading-relaxed whitespace-pre-line">
+          {servicesPage.intro}
         </p>
 
         <div className="flex flex-wrap gap-4 mt-6">
           <a
-            href={`mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${body}`}
+            href={mailto}
             className="inline-block bg-[#c1ff72] text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
           >
             Email me
@@ -120,30 +111,13 @@ export default async function ServicesIndexPage() {
       <section className="mt-14">
         <h2 className="text-2xl font-semibold mb-4">How projects typically run</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {[
-            {
-              title: "1) Scope and success criteria",
-              desc: "Clarify the goal, users, constraints, and what success looks like.",
-            },
-            {
-              title: "2) Feasibility and plan",
-              desc: "Review available data or systems, identify risks, and propose a practical approach.",
-            },
-            {
-              title: "3) Build and iterate",
-              desc: "Deliver an MVP quickly, then improve based on feedback and real usage.",
-            },
-            {
-              title: "4) Deploy and hand over",
-              desc: "Deployment guide, documentation, and a clean handover so it is maintainable.",
-            },
-          ].map((step) => (
+          {servicesPage.howItWorks.map((step) => (
             <div
               key={step.title}
               className="bg-[#232325] rounded-sm px-6 py-5 shadow border border-zinc-800"
             >
               <h3 className="font-semibold text-lg mb-2">{step.title}</h3>
-              <p className="text-sm text-gray-400">{step.desc}</p>
+              <p className="text-sm text-gray-400 whitespace-pre-line">{step.desc}</p>
             </div>
           ))}
         </div>
@@ -153,21 +127,19 @@ export default async function ServicesIndexPage() {
       <section className="mt-14">
         <div className="bg-[#232325] border border-zinc-800 rounded-sm px-6 py-6 shadow">
           <h2 className="text-2xl font-semibold mb-2">What to prepare for a consultation</h2>
-          <p className="text-gray-300 leading-relaxed mb-4">
-            If you want faster progress, send these in your first email. Even a rough outline is fine.
+          <p className="text-gray-300 leading-relaxed mb-4 whitespace-pre-line">
+            {servicesPage.prepareIntro}
           </p>
 
           <ul className="list-disc list-inside space-y-2 text-gray-400">
-            <li>Problem statement and who the users are</li>
-            <li>Any sample data, screenshots, or current workflow</li>
-            <li>Constraints (timeline, device, environment, privacy)</li>
-            <li>Expected output (dashboard, API, automation, report)</li>
-            <li>Definition of success (accuracy, latency, cost, adoption)</li>
+            {servicesPage.prepareItems.map((item, i) => (
+              <li key={i}>{item}</li>
+            ))}
           </ul>
 
           <div className="mt-6">
             <a
-              href={`mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${body}`}
+              href={mailto}
               className="inline-block bg-[#c1ff72] text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
             >
               Email me

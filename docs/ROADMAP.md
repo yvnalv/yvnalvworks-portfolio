@@ -95,9 +95,22 @@ the Docker stack; standalone intentionally skipped (see above)._
 `/admin`. _Verified: build clean, page renders CMS content with no errors._
 This was the last hard-coded content page.
 
+## M6 — Last static copy in the CMS ✅
+
+- [x] Home Services teaser reads the `services` collection (top 5 by `order`)
+      instead of a hard-coded array — server component + client `ServicesGrid`
+- [x] Contact page microcopy → new `contactPage` group on `site-settings`
+- [x] Services index "how it works" / "what to prepare" copy → new
+      `servicesPage` group on `site-settings`
+- [x] Migration + idempotent seed (backfills the new groups on existing rows)
+
+**Done when:** no page hard-codes content that belongs in the CMS. _Verified:
+build clean; home + contact + services render CMS copy._ Only layout chrome
+(nav, footer, section labels) stays in code.
+
 ## Ready to deploy
 
-M1–M5 complete. The CMS stack (app + postgres + nginx) is production-hardened
+M1–M6 complete. The CMS stack (app + postgres + nginx) is production-hardened
 and verified locally. Deployment to the droplet follows the runbook in
 [DEPLOYMENT.md](DEPLOYMENT.md) / root README — to be done when the owner says so.
 

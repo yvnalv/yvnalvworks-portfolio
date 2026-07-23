@@ -948,6 +948,95 @@ export interface SiteSetting {
      */
     resume?: (number | null) | Media;
   };
+  /**
+   * Microcopy for the /contact page (email + socials come from above).
+   */
+  contactPage?: {
+    /**
+     * Paragraph under the 'Let's Talk' heading.
+     */
+    intro?: string | null;
+    /**
+     * Text above the 'Email me' button.
+     */
+    primaryNote?: string | null;
+    /**
+     * Subject of the prefilled email.
+     */
+    mailtoSubject?: string | null;
+    /**
+     * Prefilled email body (plain text; newlines preserved).
+     */
+    mailtoBody?: string | null;
+    /**
+     * Bullet list of what to send in a first message.
+     */
+    include?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Small note under the 'what to include' list.
+     */
+    includeNote?: string | null;
+    channels?: {
+      /**
+       * Blurb under the LinkedIn card.
+       */
+      linkedin?: string | null;
+      /**
+       * Blurb under the GitHub card.
+       */
+      github?: string | null;
+      /**
+       * Blurb under the Instagram card.
+       */
+      instagram?: string | null;
+    };
+    /**
+     * Text in the Availability box.
+     */
+    availability?: string | null;
+  };
+  /**
+   * Site-level copy on the /services index (the cards come from the Services collection).
+   */
+  servicesPage?: {
+    /**
+     * Paragraph under the services heading.
+     */
+    intro?: string | null;
+    /**
+     * Subject of the 'Email me' links.
+     */
+    mailtoSubject?: string | null;
+    /**
+     * Prefilled email body (plain text; newlines preserved).
+     */
+    mailtoBody?: string | null;
+    howItWorks?:
+      | {
+          title: string;
+          desc: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Intro line for 'What to prepare'.
+     */
+    prepareIntro?: string | null;
+    /**
+     * Bullet list for a consultation.
+     */
+    prepareItems?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1076,6 +1165,50 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         intro?: T;
         profileImage?: T;
         resume?: T;
+      };
+  contactPage?:
+    | T
+    | {
+        intro?: T;
+        primaryNote?: T;
+        mailtoSubject?: T;
+        mailtoBody?: T;
+        include?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        includeNote?: T;
+        channels?:
+          | T
+          | {
+              linkedin?: T;
+              github?: T;
+              instagram?: T;
+            };
+        availability?: T;
+      };
+  servicesPage?:
+    | T
+    | {
+        intro?: T;
+        mailtoSubject?: T;
+        mailtoBody?: T;
+        howItWorks?:
+          | T
+          | {
+              title?: T;
+              desc?: T;
+              id?: T;
+            };
+        prepareIntro?: T;
+        prepareItems?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;

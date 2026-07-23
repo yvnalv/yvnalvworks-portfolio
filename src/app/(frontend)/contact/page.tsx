@@ -6,18 +6,7 @@ import { Envelope, Linkedin, Github, Instagram } from "react-bootstrap-icons";
 import { getSiteSettings, buildMailto } from "@/lib/settings";
 
 export default async function ContactPage() {
-  const { contactEmail, socials } = await getSiteSettings();
-
-  const subject = "Project Inquiry";
-  const body =
-    "Hi Yovan,\n\n" +
-    "I’d like to discuss a potential project.\n\n" +
-    "Brief description of the problem:\n" +
-    "Type of service needed (Data, AI, CV, Software, Consulting):\n" +
-    "Current data or system (if any):\n" +
-    "Expected outcome:\n" +
-    "Timeline:\n\n" +
-    "Best regards,";
+  const { contactEmail, socials, contactPage } = await getSiteSettings();
 
   return (
     <Container className="py-30 md:py-40">
@@ -29,10 +18,8 @@ export default async function ContactPage() {
         <h1 className="text-3xl md:text-5xl font-bold mt-2 mb-4">
           Let’s Talk
         </h1>
-        <p className="text-gray-300 leading-relaxed">
-          If you’re working on a data, AI, computer vision, or software project
-          and need a reliable technical partner, feel free to reach out.
-          I work best with clear problems and practical goals.
+        <p className="text-gray-300 leading-relaxed whitespace-pre-line">
+          {contactPage.intro}
         </p>
       </div>
 
@@ -48,13 +35,12 @@ export default async function ContactPage() {
             <span className="font-medium">Email</span>
           </div>
 
-          <p className="text-gray-300 mb-6">
-            The best way to contact me is by email. This allows me to understand
-            your context properly and respond with useful feedback.
+          <p className="text-gray-300 mb-6 whitespace-pre-line">
+            {contactPage.primaryNote}
           </p>
 
           <a
-            href={buildMailto(contactEmail, subject, body)}
+            href={buildMailto(contactEmail, contactPage.mailtoSubject, contactPage.mailtoBody)}
             className="inline-block bg-[#c1ff72] text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
           >
             Email me
@@ -70,16 +56,12 @@ export default async function ContactPage() {
 
         <div className="bg-[#232325] border border-zinc-800 rounded-sm px-6 py-6 shadow">
           <ul className="list-disc list-inside space-y-3 text-gray-300">
-            <li>Short description of the problem you want to solve</li>
-            <li>Type of service you are looking for</li>
-            <li>Any existing data, system, or workflow</li>
-            <li>Expected output (dashboard, API, model, automation, etc.)</li>
-            <li>Timeline or deadline, if any</li>
+            {contactPage.include.map((item, i) => (
+              <li key={i}>{item}</li>
+            ))}
           </ul>
 
-          <p className="text-sm text-gray-400 mt-4">
-            Even rough or incomplete information is fine. Clarity improves after the first discussion.
-          </p>
+          <p className="text-sm text-gray-400 mt-4">{contactPage.includeNote}</p>
         </div>
       </section>
 
@@ -100,7 +82,7 @@ export default async function ContactPage() {
                 <span className="font-medium">LinkedIn</span>
             </div>
             <p className="text-sm text-gray-400">
-                Professional background, experience, and project discussions.
+                {contactPage.channels.linkedin}
             </p>
             </a>
 
@@ -114,7 +96,7 @@ export default async function ContactPage() {
                 <span className="font-medium">GitHub</span>
             </div>
             <p className="text-sm text-gray-400">
-                Code samples, experiments, and technical projects.
+                {contactPage.channels.github}
             </p>
             </a>
 
@@ -128,7 +110,7 @@ export default async function ContactPage() {
                 <span className="font-medium">Instagram</span>
             </div>
             <p className="text-sm text-gray-400">
-                Behind-the-scenes work, experiments, and project insights.
+                {contactPage.channels.instagram}
             </p>
             </a>
         </div>
@@ -141,10 +123,8 @@ export default async function ContactPage() {
           <h2 className="text-2xl font-semibold mb-2">
             Availability
           </h2>
-          <p className="text-gray-300 leading-relaxed">
-            I typically respond within 1–2 business days.
-            For well-scoped inquiries, I can usually provide an initial direction
-            or next steps in the first reply.
+          <p className="text-gray-300 leading-relaxed whitespace-pre-line">
+            {contactPage.availability}
           </p>
         </div>
       </section>
