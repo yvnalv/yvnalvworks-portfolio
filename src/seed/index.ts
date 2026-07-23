@@ -7,6 +7,7 @@ import { richText, para, bullets, numbers } from "./lexical";
 import { projectSeed } from "./projects";
 import { articleSeed } from "./articles";
 import { serviceSeed } from "./services";
+import { RESUME_DEFAULTS } from "@/lib/resume";
 
 /**
  * One-time migration of the original hard-coded content into the CMS.
@@ -212,6 +213,34 @@ async function main() {
       } as never,
     });
     payload.logger.info("  + site settings seeded");
+  }
+
+  // --- resume (global) --------------------------------------------------
+  const resume = await payload.findGlobal({ slug: "resume" });
+  if (resume?.summary) {
+    payload.logger.info("Resume already set, skipped.");
+  } else {
+    const d = RESUME_DEFAULTS;
+    await payload.updateGlobal({
+      slug: "resume",
+      data: {
+        contact: d.contact,
+        skills: d.skills.map((text) => ({ text })),
+        tools: d.tools.map((text) => ({ text })),
+        languages: d.languages.map((text) => ({ text })),
+        awards: d.awards.map((text) => ({ text })),
+        summary: d.summary,
+        experience: d.experience.map((e) => ({
+          title: e.title,
+          time: e.time,
+          bullets: e.bullets.map((text) => ({ text })),
+        })),
+        education: d.education,
+        skillProficiency: d.skillProficiency,
+        certificates: d.certificates,
+      } as never,
+    });
+    payload.logger.info("  + resume seeded");
   }
 
   payload.logger.info("Seed complete.");

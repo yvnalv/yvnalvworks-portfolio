@@ -10,9 +10,9 @@ the owner says otherwise.
 
 **🚀 DEPLOYED — the CMS is live at https://www.yvnalvworks.com.**
 
-M0–M4 are complete and the site now runs Payload CMS 3 in production. Projects,
-articles, services and site settings are all editable at `/admin`; no hard-coded
-content pages remain (except the static `/resume` document).
+M0–M5 are complete and the site now runs Payload CMS 3 in production. Projects,
+articles, services, site settings and the résumé are all editable at `/admin`;
+no hard-coded content pages remain.
 
 **Production runs differently from this repo's compose files** — it's a shared
 droplet (portfolio + n8n + accountrack + one shared Postgres), the app runs from
@@ -50,6 +50,28 @@ uses a hand-maintained multi-domain `default.conf`. See
 - **CMS:** Payload CMS 3, embedded in the existing Next.js app (see [ADR-0001](adr/0001-cms-choice.md)).
 - **Database:** Postgres, self-hosted as a container in the existing Docker Compose stack.
 - **Rollout:** Phased — `projects` and `articles` first, then `services`, then home/contact.
+
+## M5 — Résumé in the CMS (complete, 2026-07-23)
+
+- New `resume` global (`src/globals/Resume.ts`): summary, sidebar lists (skills,
+  tools, languages, awards), experience (with bullets), education, skill
+  proficiency bars, and certificates — all editable at `/admin`.
+- Contact email + GitHub/LinkedIn are **not** duplicated: the page reads those
+  from `site-settings`; only `location`/`website` live on the resume global.
+- `src/lib/resume.ts` (`getResume`, request-cached) resolves the global with
+  fallbacks to the old hard-coded values, so the page renders even if unfilled.
+- The page is now a server component that fetches the data and hands plain props
+  to a client `ResumeView.tsx` (framer-motion preserved). Migration
+  `20260723_..._resume` + seed block added.
+- **`/resume` was the last hard-coded content page** — no static content pages
+  remain.
+
+### Verified
+
+- `npx tsc --noEmit` clean; `next build` succeeds (`/resume` is `ƒ` dynamic).
+- Built server against a seeded DB: `/resume` renders summary, contact email
+  (from site-settings), location (from resume global), all skill bars and
+  certificates, with no error overlay.
 
 ## M4 — Hardening & polish (complete, 2026-07-17)
 

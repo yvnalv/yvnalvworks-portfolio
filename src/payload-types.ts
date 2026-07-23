@@ -95,9 +95,11 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     'site-settings': SiteSetting;
+    resume: Resume;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    resume: ResumeSelect<false> | ResumeSelect<true>;
   };
   locale: null;
   widgets: {
@@ -950,6 +952,110 @@ export interface SiteSetting {
   createdAt?: string | null;
 }
 /**
+ * Content of the /resume page. Editable without a code change.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "resume".
+ */
+export interface Resume {
+  id: number;
+  /**
+   * Email and GitHub/LinkedIn come from Site Settings; add only the extras here.
+   */
+  contact?: {
+    /**
+     * e.g. Jakarta, Indonesia.
+     */
+    location?: string | null;
+    /**
+     * e.g. yvnalvworks.com.
+     */
+    website?: string | null;
+  };
+  skills?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  tools?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * e.g. "English – Professional Working Proficiency".
+   */
+  languages?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  awards?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The summary paragraph at the top of the main column.
+   */
+  summary?: string | null;
+  experience?:
+    | {
+        title: string;
+        /**
+         * e.g. 2020 – Present.
+         */
+        time: string;
+        bullets?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  education?:
+    | {
+        degree: string;
+        /**
+         * Incl. years, e.g. "Universitas X, 2011 – 2015".
+         */
+        institution?: string | null;
+        /**
+         * Optional, e.g. "GPA: 3.25 / 4.0".
+         */
+        note?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  skillProficiency?:
+    | {
+        name: string;
+        /**
+         * Percentage 0–100.
+         */
+        level: number;
+        id?: string | null;
+      }[]
+    | null;
+  certificates?:
+    | {
+        title: string;
+        issuedBy: string;
+        year?: number | null;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings_select".
  */
@@ -970,6 +1076,83 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         intro?: T;
         profileImage?: T;
         resume?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "resume_select".
+ */
+export interface ResumeSelect<T extends boolean = true> {
+  contact?:
+    | T
+    | {
+        location?: T;
+        website?: T;
+      };
+  skills?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  tools?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  languages?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  awards?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  summary?: T;
+  experience?:
+    | T
+    | {
+        title?: T;
+        time?: T;
+        bullets?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  education?:
+    | T
+    | {
+        degree?: T;
+        institution?: T;
+        note?: T;
+        id?: T;
+      };
+  skillProficiency?:
+    | T
+    | {
+        name?: T;
+        level?: T;
+        id?: T;
+      };
+  certificates?:
+    | T
+    | {
+        title?: T;
+        issuedBy?: T;
+        year?: T;
+        description?: T;
+        id?: T;
       };
   updatedAt?: T;
   createdAt?: T;

@@ -80,9 +80,24 @@ _Verified: a settings change propagates to the live site with no rebuild._
 **Done when:** headers pass a scan, backups run automatically. _All verified in
 the Docker stack; standalone intentionally skipped (see above)._
 
+## M5 — Résumé in the CMS ✅
+
+- [x] New `resume` global: summary, sidebar lists (skills, tools, languages,
+      awards), experience + bullets, education, skill-proficiency bars,
+      certificates
+- [x] Reuse `site-settings` for the résumé's contact email + GitHub/LinkedIn
+      (only `location`/`website` are resume-specific)
+- [x] `src/lib/resume.ts` reader with fallbacks; page split into a server
+      component + client `ResumeView` (framer-motion preserved)
+- [x] Migration + idempotent seed block
+
+**Done when:** the `/resume` page renders from the CMS and is editable at
+`/admin`. _Verified: build clean, page renders CMS content with no errors._
+This was the last hard-coded content page.
+
 ## Ready to deploy
 
-M1–M4 complete. The CMS stack (app + postgres + nginx) is production-hardened
+M1–M5 complete. The CMS stack (app + postgres + nginx) is production-hardened
 and verified locally. Deployment to the droplet follows the runbook in
 [DEPLOYMENT.md](DEPLOYMENT.md) / root README — to be done when the owner says so.
 

@@ -17,7 +17,7 @@ or fed by the CMS during migration.
 | `services/page.tsx` | Services index | ✅ CMS-driven (M2) |
 | `services/[slug]/page.tsx` | One template for all services | ✅ CMS-driven (M2) |
 | `contact/page.tsx` | Contact + hard-coded email | static → CMS setting (M3) |
-| `resume/page.tsx` | Resume | keep / CMS link (M3) |
+| `resume/page.tsx` + `resume/ResumeView.tsx` | Resume (server fetch + client view) | ✅ CMS-driven (M5) |
 
 ## Components — `src/components`
 
