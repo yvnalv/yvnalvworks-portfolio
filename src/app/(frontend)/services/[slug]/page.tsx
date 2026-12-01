@@ -1,10 +1,10 @@
 export const dynamic = "force-dynamic";
 
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 
+import ProjectCard from "@/components/cards/ProjectCard";
 import { getBySlug } from "@/lib/content";
 import { buildMetadata } from "@/lib/metadata";
 import { toCardItem } from "@/lib/projects";
@@ -139,43 +139,9 @@ export default async function ServiceDetailPage({ params }: Props) {
         {featured.length === 0 ? (
           <p className="text-gray-400">No related projects yet.</p>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {featured.map((project) => (
-              <Link key={project.slug} href={`/projects/${project.slug}`}>
-                <div className="group bg-surface border border-border-subtle rounded-sm overflow-hidden shadow hover:shadow-[#c1ff72] hover:scale-[1.02] transition duration-200 flex flex-col h-full">
-                  {project.image && (
-                    <div className="relative w-full h-44">
-                      <Image
-                        src={project.image}
-                        alt={project.title}
-                        fill
-                        className="object-cover group-hover:opacity-95 transition"
-                      />
-                    </div>
-                  )}
-                  <div className="p-5 flex flex-col gap-2 flex-grow">
-                    <h3 className="text-white font-semibold text-lg group-hover:text-[#c1ff72] transition">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm text-gray-400">{project.description}</p>
-                    <div className="flex flex-wrap gap-2 mt-2">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-xs font-medium text-[#c1ff72] bg-surface-subtle px-2 py-1 rounded-sm"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="mt-auto pt-3">
-                      <span className="inline-block text-sm text-[#c1ff72] hover:text-white font-medium">
-                        View Project →
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </Link>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {featured.map((project, idx) => (
+              <ProjectCard key={project.slug} project={project} index={idx} />
             ))}
           </div>
         )}

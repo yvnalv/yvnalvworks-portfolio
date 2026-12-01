@@ -72,58 +72,62 @@ export default function ArticlesBrowser({ items }: { items: ArticleCardItem[] })
       {/* Grid */}
       <section>
         {filtered.length === 0 ? (
-          <div className="bg-surface border border-border-subtle rounded-sm px-6 py-8">
+          <div className="vercel-card rounded-2xl px-6 py-8">
             <p className="text-foreground-secondary">
               No articles found. Try a different keyword or tag.
             </p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filtered.map((article) => (
-              <div
-                key={article.slug}
-                className="group bg-surface border border-border-subtle rounded-sm overflow-hidden shadow hover:shadow-[#c1ff72] hover:scale-[1.02] transition duration-200 flex flex-col"
-              >
-                {article.image && (
-                  <div className="relative w-full h-48">
-                    <Image
-                      src={article.image}
-                      alt={article.title}
-                      fill
-                      className="object-cover group-hover:opacity-90 transition"
-                    />
+            {filtered.map((article, idx) => {
+              const tints = [
+                "vercel-bezel-silver",
+                "vercel-bezel-lime",
+                "vercel-bezel-cyan",
+              ];
+              const tint = tints[idx % tints.length];
+
+              return (
+                <Link
+                  key={article.slug}
+                  href={`/articles/${article.slug}`}
+                  className={`group vercel-bezel ${tint} p-2.5 pb-4 rounded-[20px] overflow-hidden flex flex-col`}
+                >
+                  {article.image && (
+                    <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-surface border border-white/[0.08]">
+                      <Image
+                        src={article.image}
+                        alt={article.title}
+                        width={800}
+                        height={450}
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  )}
+
+                  <div className="pt-3.5 px-2 flex flex-col gap-2 flex-grow">
+                    <h3 className="text-white font-semibold text-base tracking-[-0.015em] group-hover:text-[#c1ff72] transition-colors leading-snug">
+                      {article.title}
+                    </h3>
+
+                    <p className="text-sm text-foreground-secondary leading-relaxed">
+                      {article.description}
+                    </p>
+
+                    <div className="flex flex-wrap gap-1.5 mt-auto pt-3">
+                      {article.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-xs font-medium text-[#c1ff72] bg-surface-subtle border border-white/[0.07] px-2 py-0.5 rounded-md"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                )}
-
-                <div className="p-5 flex flex-col gap-2 flex-grow">
-                  <h3 className="text-white font-semibold text-lg group-hover:text-[#c1ff72] transition">
-                    {article.title}
-                  </h3>
-
-                  <p className="text-sm text-foreground-secondary">{article.description}</p>
-
-                  <div className="flex flex-wrap gap-2 mt-2">
-                    {article.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-xs font-medium text-[#c1ff72] bg-surface-subtle px-2 py-1 rounded-sm"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="mt-auto pt-3">
-                    <Link
-                      href={`/articles/${article.slug}`}
-                      className="inline-block text-sm text-[#c1ff72] hover:text-white font-medium"
-                    >
-                      Read More →
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            ))}
+                </Link>
+              );
+            })}
           </div>
         )}
       </section>

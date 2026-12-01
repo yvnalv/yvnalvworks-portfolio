@@ -66,13 +66,18 @@ export default async function ArticleDetailPage({ params }: Props) {
         </header>
 
         {cover?.url && (
-          <Image
-            src={cover.url}
-            alt={cover.alt || article.title}
-            width={1200}
-            height={600}
-            className="rounded object-cover w-full h-64 md:h-[400px] mb-10"
-          />
+          <div className="vercel-bezel-static vercel-bezel-silver p-2.5 rounded-[20px] mb-10">
+            <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-surface border border-white/[0.08]">
+              <Image
+                src={cover.url}
+                alt={cover.alt || article.title}
+                width={1200}
+                height={675}
+                priority
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
         )}
 
         <RichText data={article.content} />

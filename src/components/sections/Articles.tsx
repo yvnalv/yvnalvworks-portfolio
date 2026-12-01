@@ -27,52 +27,54 @@ export default async function ArticlesSection() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {articles.map((article) => {
+        {articles.map((article, idx) => {
           const cover =
             article.coverImage && typeof article.coverImage !== "number"
               ? article.coverImage
               : null;
+          const tints = [
+            "vercel-bezel-silver",
+            "vercel-bezel-lime",
+            "vercel-bezel-cyan",
+          ];
+          const tint = tints[idx % tints.length];
 
           return (
-            <div
+            <Link
               key={article.slug}
-              className="group bg-surface border border-border-subtle rounded-sm overflow-hidden shadow hover:shadow-[#c1ff72] hover:scale-[1.02] transition duration-200 flex flex-col"
+              href={`/articles/${article.slug}`}
+              className={`group vercel-bezel ${tint} p-2.5 pb-4 rounded-[20px] overflow-hidden flex flex-col`}
             >
               {cover?.url && (
-                <div className="relative w-full h-48">
+                <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-surface border border-white/[0.08]">
                   <Image
                     src={cover.url}
                     alt={cover.alt || article.title}
-                    fill
-                    className="object-cover group-hover:opacity-90 transition"
+                    width={800}
+                    height={450}
+                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
               )}
-              <div className="p-5 flex flex-col gap-2 flex-grow">
-                <h3 className="text-white font-semibold text-lg group-hover:text-[#c1ff72] transition">
+              <div className="pt-3.5 px-2 flex flex-col gap-2 flex-grow">
+                <h3 className="text-white font-semibold text-base tracking-[-0.015em] group-hover:text-[#c1ff72] transition-colors leading-snug">
                   {article.title}
                 </h3>
-                <p className="text-sm text-gray-400">{article.description}</p>
-                <div className="flex flex-wrap gap-2 mt-2">
+                <p className="text-sm text-foreground-secondary leading-relaxed">
+                  {article.description}
+                </p>
+                <div className="flex flex-wrap gap-1.5 mt-auto pt-3">
                   {(article.tags ?? []).map((t) => (
                     <span
                       key={t.id ?? t.tag}
-                      className="text-xs font-medium text-[#c1ff72] bg-surface-subtle px-2 py-1 rounded-sm"
+                      className="text-xs font-medium text-[#c1ff72] bg-surface-subtle border border-white/[0.07] px-2 py-0.5 rounded-md"
                     >
                       {t.tag}
                     </span>
                   ))}
                 </div>
-                <div className="mt-auto pt-3">
-                  <Link
-                    href={`/articles/${article.slug}`}
-                    className="inline-block text-sm text-[#c1ff72] hover:text-white font-medium"
-                  >
-                    Read More →
-                  </Link>
-                </div>
               </div>
-            </div>
+            </Link>
           );
         })}
       </div>

@@ -35,32 +35,34 @@ export default function Showcase({
     <section className="mt-14">
       {heading && <h2 className="text-2xl font-semibold mb-6">{heading}</h2>}
 
-      <div className="relative w-full max-w-6xl h-[230px] md:h-[500px] mx-auto overflow-hidden rounded shadow-lg border border-border-subtle bg-surface">
-        <Image
-          src={images[index].url}
-          alt={images[index].alt}
-          fill
-          className="object-cover transition-opacity duration-300"
-        />
+      <div className="vercel-bezel-static vercel-bezel-silver p-2.5 rounded-[20px] max-w-6xl mx-auto">
+        <div className="relative w-full aspect-[16/9] overflow-hidden rounded-xl border border-white/[0.08] bg-surface">
+          <Image
+            src={images[index].url}
+            alt={images[index].alt}
+            fill
+            className="object-cover transition-opacity duration-300"
+          />
 
-        {images.length > 1 && (
-          <>
-            <button
-              onClick={prevImage}
-              aria-label="Previous screenshot"
-              className="absolute left-3 top-1/2 -translate-y-1/2 bg-surface/80 hover:bg-surface-hover border border-border-subtle text-white p-2 rounded-full"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              onClick={nextImage}
-              aria-label="Next screenshot"
-              className="absolute right-3 top-1/2 -translate-y-1/2 bg-surface/80 hover:bg-surface-hover border border-border-subtle text-white p-2 rounded-full"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </>
-        )}
+          {images.length > 1 && (
+            <>
+              <button
+                onClick={prevImage}
+                aria-label="Previous screenshot"
+                className="absolute left-3 top-1/2 -translate-y-1/2 bg-surface/80 hover:bg-surface-hover border border-border-subtle text-white p-2 rounded-full"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                onClick={nextImage}
+                aria-label="Next screenshot"
+                className="absolute right-3 top-1/2 -translate-y-1/2 bg-surface/80 hover:bg-surface-hover border border-border-subtle text-white p-2 rounded-full"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </>
+          )}
+        </div>
       </div>
 
       {note && (
