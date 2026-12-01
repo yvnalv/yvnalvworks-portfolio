@@ -18,7 +18,7 @@ export default async function Hero() {
           height={80}
           className="rounded-full mb-6 border border-border-subtle"
         />
-        <h1 className="text-4xl md:text-5xl font-extrabold mb-3 text-left">
+        <h1 className="text-4xl md:text-5xl font-bold tracking-[-0.03em] leading-[1.12] mb-3 text-left">
           {headlineLines.map((line, i) => (
             <span key={i}>
               {line}

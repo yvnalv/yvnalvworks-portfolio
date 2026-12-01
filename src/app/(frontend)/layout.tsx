@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "@/styles/global.css";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
@@ -9,9 +9,14 @@ import SplashScreen from "@/components/layout/SplashScreen";
 // per request. Keeps the Docker image buildable without a database.
 export const dynamic = "force-dynamic";
 
-const inter = Inter({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-plus-jakarta-sans",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
 });
 
 export const metadata: Metadata = {
@@ -30,10 +35,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body
-        className={`bg-background text-foreground ${inter.variable} font-sans`}
-      >
+    <html
+      lang="en"
+      className={`dark ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="bg-background text-foreground font-sans antialiased">
         <SplashScreen />
 
         <div className="page-stage">

@@ -28,12 +28,26 @@
   --color-foreground: var(--ds-gray-1000);
   --color-foreground-secondary: var(--ds-gray-900);
   --color-foreground-muted: var(--ds-gray-800);
+
+  --font-sans: var(--font-plus-jakarta-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-html,
-body {
-  background-color: var(--background);
-  color: var(--foreground);
+@layer base {
+  html,
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.025em;
+  }
 }
 
 /* ==========================================================================
