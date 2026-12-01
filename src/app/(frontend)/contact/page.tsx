@@ -29,7 +29,7 @@ export default async function ContactPage() {
           Primary contact
         </h2>
 
-        <div className="bg-surface border border-border-subtle rounded-sm px-6 py-6 shadow">
+        <div className="vercel-card rounded-2xl p-6 sm:p-7">
           <div className="flex items-center gap-3 mb-4 text-[#c1ff72]">
             <Envelope className="text-2xl" />
             <span className="font-medium">Email</span>
@@ -54,7 +54,7 @@ export default async function ContactPage() {
           What to include in your message
         </h2>
 
-        <div className="bg-surface border border-border-subtle rounded-sm px-6 py-6 shadow">
+        <div className="vercel-card rounded-2xl p-6 sm:p-7">
           <ul className="list-disc list-inside space-y-3 text-gray-300">
             {contactPage.include.map((item, i) => (
               <li key={i}>{item}</li>
@@ -75,7 +75,7 @@ export default async function ContactPage() {
             <a
             href={socials.linkedin}
             target="_blank"
-            className="bg-surface border border-border-subtle rounded-sm px-6 py-5 shadow hover:shadow-[#c1ff72] transition"
+            className="vercel-card-interactive rounded-2xl p-6"
             >
             <div className="flex items-center gap-3 mb-2">
                 <Linkedin className="text-[#c1ff72] text-2xl" />
@@ -89,7 +89,7 @@ export default async function ContactPage() {
             <a
             href={socials.github}
             target="_blank"
-            className="bg-surface border border-border-subtle rounded-sm px-6 py-5 shadow hover:shadow-[#c1ff72] transition"
+            className="vercel-card-interactive rounded-2xl p-6"
             >
             <div className="flex items-center gap-3 mb-2">
                 <Github className="text-[#c1ff72] text-2xl" />
@@ -103,7 +103,7 @@ export default async function ContactPage() {
             <a
             href={socials.instagram}
             target="_blank"
-            className="bg-surface border border-border-subtle rounded-sm px-6 py-5 shadow hover:shadow-[#c1ff72] transition"
+            className="vercel-card-interactive rounded-2xl p-6"
             >
             <div className="flex items-center gap-3 mb-2">
                 <Instagram className="text-[#c1ff72] text-2xl" />
@@ -119,7 +119,7 @@ export default async function ContactPage() {
 
       {/* Availability */}
       <section>
-        <div className="bg-surface border border-border-subtle rounded-sm px-6 py-6 shadow">
+        <div className="vercel-card rounded-2xl p-6 sm:p-7">
           <h2 className="text-2xl font-semibold mb-2">
             Availability
           </h2>

@@ -96,7 +96,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             {service.useCases.map((item) => (
               <div
                 key={item.id ?? item.title}
-                className="bg-surface rounded-sm px-6 py-5 shadow border border-border-subtle"
+                className="vercel-card rounded-2xl p-6"
               >
                 <h3 className="font-semibold text-lg mb-2">{item.title}</h3>
                 <p className="text-sm text-gray-400">{item.description}</p>
@@ -158,7 +158,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
       {/* Final CTA */}
       <section className="mt-14">
-        <div className="bg-surface border border-border-subtle rounded-sm px-6 py-6 shadow">
+        <div className="vercel-card rounded-2xl p-6 sm:p-7">
           <h2 className="text-2xl font-semibold mb-2">
             {service.cta?.heading || "Ready to talk?"}
           </h2>

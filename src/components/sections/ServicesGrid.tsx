@@ -67,13 +67,21 @@ export default function ServicesGrid({ items }: { items: ServiceCard[] }) {
             key={service.slug}
             href={`/services/${service.slug}`}
             aria-label={`View service: ${service.title}`}
-            className="flex flex-col gap-2 bg-surface border border-border-subtle rounded-sm px-6 py-5 shadow hover:shadow-[#c1ff72] transition-shadow hover:scale-[1.02] duration-200"
+            className="group vercel-card-interactive flex flex-col gap-3 rounded-2xl p-6"
           >
-            <div className="flex items-center gap-4">
-              {service.icon && iconMap[service.icon] ? <div>{iconMap[service.icon]}</div> : null}
-              <span className="font-medium text-lg">{service.title}</span>
+            <div className="flex items-center gap-3.5">
+              {service.icon && iconMap[service.icon] ? (
+                <div className="w-11 h-11 shrink-0 rounded-xl border border-white/[0.1] bg-surface-subtle vercel-art-grid grid place-items-center [&>svg]:text-xl">
+                  {iconMap[service.icon]}
+                </div>
+              ) : null}
+              <span className="font-semibold text-base text-white tracking-[-0.015em] group-hover:text-[#c1ff72] transition-colors">
+                {service.title}
+              </span>
             </div>
-            <p className="text-sm text-gray-400">{service.description}</p>
+            <p className="text-sm text-foreground-secondary leading-relaxed">
+              {service.description}
+            </p>
           </Link>
         ))}
       </div>

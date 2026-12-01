@@ -113,7 +113,7 @@ export default function ResumeView({ resume, contact }: ResumeViewProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
                 viewport={{ once: true }}
-                className="bg-surface rounded-md p-4 border border-border-subtle"
+                className="vercel-card rounded-2xl p-5"
               >
                 <div className="flex items-center gap-2 mb-2 text-[#c1ff72]">
                   <CheckCircleFill className="w-4 h-4" />
