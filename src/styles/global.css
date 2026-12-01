@@ -143,8 +143,44 @@ body.splash-running .page-stage {
 }
 
 /* ==========================================================================
-   vercel.com/design Hero Orbital Rings & Interactive Typography
+   vercel.com/design Hero Grainy Atmosphere, Orbital Rings & Typography
    ========================================================================== */
+.hero-atmosphere {
+  background:
+    radial-gradient(
+      ellipse 52% 58% at 50% 44%,
+      rgba(255, 255, 255, 0.115) 0%,
+      rgba(255, 255, 255, 0.055) 36%,
+      rgba(255, 255, 255, 0.018) 64%,
+      transparent 84%
+    ),
+    radial-gradient(
+      ellipse 88% 70% at 50% 38%,
+      rgba(255, 255, 255, 0.035) 0%,
+      transparent 76%
+    );
+}
+
+.hero-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+  opacity: 0.34;
+  mix-blend-mode: overlay;
+  mask-image: radial-gradient(
+    ellipse 82% 80% at 50% 44%,
+    #000 28%,
+    rgba(0, 0, 0, 0.55) 62%,
+    transparent 94%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 82% 80% at 50% 44%,
+    #000 28%,
+    rgba(0, 0, 0, 0.55) 62%,
+    transparent 94%
+  );
+}
+
 @keyframes orbitSpin {
   from {
     transform: rotate(0deg);

@@ -6,23 +6,33 @@ export default async function Hero() {
   const { hero } = await getSiteSettings();
 
   return (
-    <section className="relative py-20 md:py-28 px-4 sm:px-6 overflow-hidden text-center">
+    <section className="relative -mt-[84px] pt-[156px] md:pt-[192px] pb-24 md:pb-32 px-4 sm:px-6 overflow-hidden text-center">
+      {/* Vercel-style velvety radial spotlight + tactile film grain */}
+      <div
+        className="hero-atmosphere pointer-events-none absolute inset-0"
+        aria-hidden="true"
+      />
+      <div
+        className="hero-grain pointer-events-none absolute inset-0"
+        aria-hidden="true"
+      />
+
       {/* Concentric orbital hairlines centered behind the hero headline */}
       <div
-        className="pointer-events-none absolute inset-0 grid place-items-center overflow-hidden"
+        className="pointer-events-none absolute inset-0 pt-10 grid place-items-center overflow-hidden"
         aria-hidden="true"
       >
-        <div className="absolute rounded-full border border-white/[0.035] w-[min(780px,150vw)] h-[min(780px,150vw)]" />
-        <div className="orbit-ring-spin-reverse absolute rounded-full border border-white/[0.055] w-[min(560px,118vw)] h-[min(560px,118vw)]">
+        <div className="absolute rounded-full border border-white/[0.045] w-[min(820px,154vw)] h-[min(820px,154vw)]" />
+        <div className="orbit-ring-spin-reverse absolute rounded-full border border-white/[0.07] w-[min(580px,120vw)] h-[min(580px,120vw)]">
           <svg
-            className="absolute top-[24%] left-[7%] w-[9px] h-[9px] text-white/55"
+            className="absolute top-[24%] left-[7%] w-[9px] h-[9px] text-white/60"
             viewBox="0 0 12 12"
             fill="currentColor"
           >
             <path d="M6 0L7.2 4.8L12 6L7.2 7.2L6 12L4.8 7.2L0 6L4.8 4.8Z" />
           </svg>
         </div>
-        <div className="orbit-ring-spin absolute rounded-full border border-white/[0.09] w-[min(360px,84vw)] h-[min(360px,84vw)]">
+        <div className="orbit-ring-spin absolute rounded-full border border-white/[0.11] w-[min(370px,84vw)] h-[min(370px,84vw)]">
           <svg
             className="absolute -top-[5px] left-1/2 -translate-x-1/2 w-[9px] h-[9px] text-accent"
             viewBox="0 0 12 12"
@@ -31,7 +41,7 @@ export default async function Hero() {
             <path d="M6 0L7.2 4.8L12 6L7.2 7.2L6 12L4.8 7.2L0 6L4.8 4.8Z" />
           </svg>
           <svg
-            className="absolute bottom-[18%] right-[8%] w-[9px] h-[9px] text-white/55"
+            className="absolute bottom-[18%] right-[8%] w-[9px] h-[9px] text-white/60"
             viewBox="0 0 12 12"
             fill="currentColor"
           >
