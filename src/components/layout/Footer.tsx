@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
+import ReplayIntroButton from "@/components/layout/ReplayIntroButton";
 import { getSiteSettings } from "@/lib/settings";
 
 export default async function Footer() {
@@ -14,11 +15,12 @@ export default async function Footer() {
         </div>
 
         {/* Center: Navigation */}
-        <nav className="flex gap-6 text-sm">
+        <nav className="flex flex-wrap items-center justify-center gap-6 text-sm">
           <Link href="/" className="hover:text-[#c1ff72] transition">Home</Link>
           <Link href="/projects" className="hover:text-[#c1ff72] transition">Projects</Link>
           <Link href="/services" className="hover:text-[#c1ff72] transition">Services</Link>
           <Link href="/contact" className="hover:text-[#c1ff72] transition">Contact</Link>
+          <ReplayIntroButton />
         </nav>
 
         {/* Right: Social Icons */}

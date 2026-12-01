@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "@/styles/global.css";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
+import SplashScreen from "@/components/layout/SplashScreen";
 
 // The footer reads site-settings from the CMS, so every frontend route renders
 // per request. Keeps the Docker image buildable without a database.
@@ -33,13 +34,17 @@ export default function RootLayout({
       <body
         className={`bg-background text-foreground ${inter.variable} font-sans`}
       >
-        <Navbar />
+        <SplashScreen />
 
-        <main className="min-h-screen px-8">
+        <div className="page-stage">
+          <Navbar />
+
+          <main className="min-h-screen px-8">
             {children}
-        </main>
+          </main>
 
-        <Footer />
+          <Footer />
+        </div>
       </body>
     </html>
   );

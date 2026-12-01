@@ -15,6 +15,7 @@
   --background: var(--ds-background-100);
   --foreground: var(--ds-gray-1000);
   --ease-vercel: cubic-bezier(0.2, 0, 0, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 @theme inline {
@@ -33,6 +34,51 @@ html,
 body {
   background-color: var(--background);
   color: var(--foreground);
+}
+
+/* ==========================================================================
+   Multilingual Curved-Dome Splash Screen & Synced Page Stage
+   ========================================================================== */
+.page-stage {
+  transition: transform 780ms var(--ease-curtain);
+}
+
+body.splash-running .page-stage {
+  transform: translateY(30px);
+}
+
+.splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  background: #0a0a0b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(0%);
+  cursor: pointer;
+}
+
+.splash-overlay.exiting {
+  transition: transform 780ms var(--ease-curtain);
+  transform: translateY(-116%);
+  pointer-events: none;
+}
+
+.splash-dome {
+  position: absolute;
+  left: -10%;
+  top: calc(100% - 1px);
+  width: 120%;
+  height: 14vh;
+  background: #0a0a0b;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  transition: height 760ms var(--ease-curtain);
+}
+
+.splash-overlay.exiting .splash-dome {
+  height: 0vh;
 }
 
 /* ==========================================================================
