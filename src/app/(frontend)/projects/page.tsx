@@ -15,18 +15,16 @@ export default async function ProjectsPage() {
   const items: ProjectCardItem[] = projects.map(toCardItem);
 
   return (
-    <Container className="py-30 md:pt-40 pb-20">
-      <div className="mb-10 max-w-12xl">
-        <span className="text-gray-400 uppercase tracking-widest text-sm font-semibold">
-          Portfolio
+    <Container className="py-16 md:py-24">
+      <div className="mb-10 max-w-3xl">
+        <span className="font-mono text-xs text-ink-muted">
+          Portfolio / Selected Work
         </span>
-        <h2 className="text-3xl md:text-4xl font-bold mt-2 mb-4">
-          Solutions We have Built for Real-World Impact
-        </h2>
-        <p className="text-gray-400 leading-relaxed">
-          These projects reflect our commitment to solving real business challenges using data, technology, and design.
-          From predictive analytics and IoT systems to AI-driven automation, each solution was crafted with care and collaboration.
-          Explore how we turn ideas into scalable products that drive measurable value.
+        <h1 className="text-[clamp(2rem,4.6vw,3.2rem)] font-semibold tracking-[-0.04em] leading-[1.1] text-white mt-2 mb-4">
+          Solutions built for real-world impact.
+        </h1>
+        <p className="text-ink-secondary leading-relaxed text-[0.98rem]">
+          Projects spanning predictive analytics, edge computer vision, IoT monitoring, and full-stack software built for reliability and measurable outcomes.
         </p>
       </div>
 

@@ -41,88 +41,107 @@ export default function ArticlesBrowser({ items }: { items: ArticleCardItem[] })
 
   return (
     <>
-      {/* Controls */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-8">
         <div className="w-full sm:max-w-md">
+          <label htmlFor="article-search" className="sr-only">
+            Search articles
+          </label>
           <input
+            id="article-search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search articles..."
-            className="w-full bg-[#232325] border border-zinc-800 text-gray-200 placeholder:text-gray-500 rounded-sm px-4 py-3 outline-none focus:border-[#c1ff72] transition"
+            className="w-full min-h-[44px] bg-surface border border-line text-ink placeholder:text-ink-muted rounded-xl px-4 py-2.5 text-sm focus:border-accent transition-colors"
           />
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          {allTags.slice(0, 10).map((tag) => (
-            <button
-              key={tag}
-              onClick={() => setActiveTag(tag)}
-              className={`text-xs font-medium px-3 py-2 rounded-sm border transition ${
-                activeTag === tag
-                  ? "bg-[#c1ff72] text-black border-[#c1ff72]"
-                  : "bg-[#232325] text-gray-300 border-zinc-800 hover:border-[#c1ff72]"
-              }`}
-            >
-              {tag}
-            </button>
-          ))}
+        <div
+          role="group"
+          aria-label="Filter articles by tag"
+          className="inline-flex flex-wrap gap-1 p-1 rounded-full border border-line bg-surface max-w-full"
+        >
+          {allTags.slice(0, 10).map((tag) => {
+            const active = activeTag === tag;
+            return (
+              <button
+                key={tag}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setActiveTag(tag)}
+                className={`min-h-[34px] px-3.5 rounded-full text-xs transition-colors ${
+                  active
+                    ? "bg-accent text-accent-ink font-semibold"
+                    : "text-ink-secondary hover:text-white"
+                }`}
+              >
+                {tag}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Grid */}
       <section>
         {filtered.length === 0 ? (
-          <div className="bg-[#232325] border border-zinc-800 rounded-sm px-6 py-8">
-            <p className="text-gray-300">
-              No articles found. Try a different keyword or tag.
+          <div
+            role="status"
+            className="rounded-2xl border border-line bg-surface p-8 text-center flex flex-col items-center gap-3"
+          >
+            <p className="text-ink-secondary text-sm">
+              No articles matched your search or tag filter.
             </p>
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setActiveTag("All");
+              }}
+              className="min-h-[44px] px-5 rounded-lg bg-elevated hover:bg-surface-hover border border-line text-sm text-ink font-medium"
+            >
+              Reset Filters
+            </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {filtered.map((article) => (
-              <div
+              <Link
                 key={article.slug}
-                className="group bg-[#232325] rounded-sm overflow-hidden shadow hover:shadow-[#c1ff72] hover:scale-[1.02] transition duration-200 flex flex-col"
+                href={`/articles/${article.slug}`}
+                className="group rounded-2xl border border-line hover:border-line-strong bg-surface overflow-hidden flex flex-col transition-colors"
               >
                 {article.image && (
-                  <div className="relative w-full h-48">
+                  <div className="relative w-full aspect-[16/9] bg-elevated overflow-hidden">
                     <Image
                       src={article.image}
                       alt={article.title}
-                      fill
-                      className="object-cover group-hover:opacity-90 transition"
+                      width={800}
+                      height={450}
+                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                   </div>
                 )}
 
-                <div className="p-5 flex flex-col gap-2 flex-grow">
-                  <h3 className="text-white font-semibold text-lg group-hover:text-[#c1ff72] transition">
+                <div className="p-5 flex flex-col gap-2.5 flex-grow">
+                  <h2 className="text-white font-semibold text-lg group-hover:text-accent transition-colors leading-snug">
                     {article.title}
-                  </h3>
+                  </h2>
 
-                  <p className="text-sm text-gray-400">{article.description}</p>
+                  <p className="text-sm text-ink-secondary leading-relaxed">
+                    {article.description}
+                  </p>
 
-                  <div className="flex flex-wrap gap-2 mt-2">
+                  <div className="flex flex-wrap gap-1.5 mt-auto pt-3">
                     {article.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-xs font-medium text-[#c1ff72] bg-zinc-800 px-2 py-1 rounded-sm"
+                        className="font-mono text-xs px-2 py-1 rounded-[5px] border border-line bg-elevated text-ink-secondary"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
-
-                  <div className="mt-auto pt-3">
-                    <Link
-                      href={`/articles/${article.slug}`}
-                      className="inline-block text-sm text-[#c1ff72] hover:text-white font-medium"
-                    >
-                      Read More →
-                    </Link>
-                  </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         )}

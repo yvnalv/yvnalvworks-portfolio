@@ -33,29 +33,43 @@ export default function Showcase({
 
   return (
     <section className="mt-14">
-      {heading && <h2 className="text-2xl font-semibold mb-6">{heading}</h2>}
+      {heading && (
+        <div className="mb-5 flex items-baseline justify-between gap-4">
+          <h2 className="text-[22px] md:text-[24px] font-semibold tracking-[-0.025em] text-ink">
+            {heading}
+          </h2>
+          {images.length > 1 && (
+            <span className="font-mono text-[12px] text-ink-muted tabular-nums">
+              {index + 1} / {images.length}
+            </span>
+          )}
+        </div>
+      )}
 
-      <div className="relative w-full max-w-6xl h-[230px] md:h-[500px] mx-auto overflow-hidden rounded shadow-lg border border-zinc-700">
+      <div className="relative w-full aspect-[16/9] overflow-hidden rounded-2xl border border-line bg-surface">
         <Image
           src={images[index].url}
           alt={images[index].alt}
           fill
+          sizes="(max-width: 768px) 100vw, 960px"
           className="object-cover transition-opacity duration-300"
         />
 
         {images.length > 1 && (
           <>
             <button
+              type="button"
               onClick={prevImage}
               aria-label="Previous screenshot"
-              className="absolute left-3 top-1/2 -translate-y-1/2 bg-zinc-800/70 hover:bg-zinc-700 text-white p-2 rounded-full"
+              className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full border border-line-strong bg-canvas/80 backdrop-blur-md text-ink hover:border-ink/40 hover:bg-canvas transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
+              type="button"
               onClick={nextImage}
               aria-label="Next screenshot"
-              className="absolute right-3 top-1/2 -translate-y-1/2 bg-zinc-800/70 hover:bg-zinc-700 text-white p-2 rounded-full"
+              className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full border border-line-strong bg-canvas/80 backdrop-blur-md text-ink hover:border-ink/40 hover:bg-canvas transition-colors cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -64,7 +78,9 @@ export default function Showcase({
       </div>
 
       {note && (
-        <p className="text-sm text-gray-400 text-center mt-3 mb-4">{note}</p>
+        <p className="text-[13px] text-ink-muted text-center mt-3 mb-4 leading-relaxed">
+          {note}
+        </p>
       )}
     </section>
   );
