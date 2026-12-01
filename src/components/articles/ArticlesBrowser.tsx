@@ -85,7 +85,7 @@ export default function ArticlesBrowser({ items }: { items: ArticleCardItem[] })
         {filtered.length === 0 ? (
           <div
             role="status"
-            className="rounded-2xl border border-line bg-surface p-8 text-center flex flex-col items-center gap-3"
+            className="ui-card rounded-[20px] p-8 text-center flex flex-col items-center gap-3"
           >
             <p className="text-ink-secondary text-sm">
               No articles matched your search or tag filter.
@@ -103,46 +103,55 @@ export default function ArticlesBrowser({ items }: { items: ArticleCardItem[] })
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filtered.map((article) => (
-              <Link
-                key={article.slug}
-                href={`/articles/${article.slug}`}
-                className="group rounded-2xl border border-line hover:border-line-strong bg-surface overflow-hidden flex flex-col transition-colors"
-              >
-                {article.image && (
-                  <div className="relative w-full aspect-[16/9] bg-elevated overflow-hidden">
-                    <Image
-                      src={article.image}
-                      alt={article.title}
-                      width={800}
-                      height={450}
-                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                    />
+            {filtered.map((article, idx) => {
+              const tints = ["bezel-tint-silver", "bezel-tint-lime", "bezel-tint-cyan"];
+              const tint = tints[idx % tints.length];
+
+              return (
+                <Link
+                  key={article.slug}
+                  href={`/articles/${article.slug}`}
+                  className={`group bezel-card ${tint} p-2.5 pb-4 rounded-[20px] overflow-hidden flex flex-col`}
+                >
+                  {article.image && (
+                    <div className="relative w-full aspect-[16/9] rounded-xl bg-surface border border-white/[0.08] overflow-hidden">
+                      <Image
+                        src={article.image}
+                        alt={article.title}
+                        width={800}
+                        height={450}
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                      />
+                    </div>
+                  )}
+
+                  <div className="pt-3.5 px-2 flex flex-col gap-2.5 flex-grow">
+                    <span className="font-mono text-[0.72rem] text-ink-muted truncate">
+                      /articles/{article.slug}
+                    </span>
+
+                    <h2 className="text-white font-semibold text-base group-hover:text-accent transition-colors tracking-[-0.015em] leading-snug">
+                      {article.title}
+                    </h2>
+
+                    <p className="text-sm text-ink-secondary leading-relaxed">
+                      {article.description}
+                    </p>
+
+                    <div className="flex flex-wrap gap-1.5 mt-auto pt-2">
+                      {article.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="font-mono text-xs px-2 py-1 rounded-[5px] border border-line bg-elevated text-ink-secondary"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                )}
-
-                <div className="p-5 flex flex-col gap-2.5 flex-grow">
-                  <h2 className="text-white font-semibold text-lg group-hover:text-accent transition-colors leading-snug">
-                    {article.title}
-                  </h2>
-
-                  <p className="text-sm text-ink-secondary leading-relaxed">
-                    {article.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5 mt-auto pt-3">
-                    {article.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="font-mono text-xs px-2 py-1 rounded-[5px] border border-line bg-elevated text-ink-secondary"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              );
+            })}
           </div>
         )}
       </section>

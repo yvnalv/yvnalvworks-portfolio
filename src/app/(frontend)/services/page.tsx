@@ -53,12 +53,17 @@ export default async function ServicesIndexPage() {
             <Link
               key={service.slug}
               href={`/services/${service.slug}`}
-              className="group flex flex-col gap-3 rounded-2xl border border-line hover:border-line-strong bg-surface hover:bg-[#09090b] p-6 transition-colors"
+              className="group ui-card-interactive flex flex-col gap-3 rounded-[20px] p-6"
               aria-label={`View service ${service.title}`}
             >
-              <span className="font-mono text-xs text-ink-muted">
-                {String(idx + 1).padStart(2, "0")}
-              </span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-xs text-ink-muted">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span className="font-mono text-[11px] text-ink-muted truncate">
+                  /{service.slug}
+                </span>
+              </div>
 
               <h2 className="font-semibold text-lg text-white tracking-[-0.015em] group-hover:text-accent transition-colors">
                 {service.title}
@@ -98,7 +103,7 @@ export default async function ServicesIndexPage() {
           {servicesPage.howItWorks.map((step, idx) => (
             <div
               key={step.title}
-              className="rounded-2xl border border-line bg-surface p-6"
+              className="ui-card rounded-[20px] p-6"
             >
               <span className="font-mono text-xs text-ink-muted">
                 Step {String(idx + 1).padStart(2, "0")}
@@ -116,7 +121,7 @@ export default async function ServicesIndexPage() {
 
       {/* What to prepare */}
       <section className="mt-14">
-        <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
+        <div className="ui-card ui-card-accent rounded-[20px] p-6 sm:p-8">
           <h2 className="text-2xl font-semibold tracking-[-0.025em] text-white mb-2">
             What to prepare for a consultation
           </h2>

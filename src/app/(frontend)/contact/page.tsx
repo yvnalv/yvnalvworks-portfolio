@@ -28,7 +28,7 @@ export default async function ContactPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
         {/* Primary contact */}
-        <section className="rounded-2xl border border-line bg-surface p-6 sm:p-8 flex flex-col justify-between gap-6">
+        <section className="ui-card ui-card-accent rounded-[20px] p-6 sm:p-8 flex flex-col justify-between gap-6">
           <div>
             <span className="font-mono text-xs text-accent">Primary Contact</span>
             <h2 className="text-xl font-semibold text-white mt-1.5 mb-3">
@@ -51,7 +51,7 @@ export default async function ContactPage() {
         </section>
 
         {/* What to include */}
-        <section className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
+        <section className="ui-card rounded-[20px] p-6 sm:p-8">
           <span className="font-mono text-xs text-ink-muted">Brief Checklist</span>
           <h2 className="text-xl font-semibold text-white mt-1.5 mb-3">
             What to include in your message
@@ -76,7 +76,7 @@ export default async function ContactPage() {
               href={socials.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="rounded-2xl border border-line hover:border-line-strong bg-surface p-6 transition-colors"
+              className="group ui-card-interactive rounded-[20px] p-6"
             >
               <span className="font-mono text-xs text-accent">LinkedIn</span>
               <p className="text-sm text-ink-secondary mt-2 leading-relaxed">
@@ -89,7 +89,7 @@ export default async function ContactPage() {
               href={socials.github}
               target="_blank"
               rel="noreferrer"
-              className="rounded-2xl border border-line hover:border-line-strong bg-surface p-6 transition-colors"
+              className="group ui-card-interactive rounded-[20px] p-6"
             >
               <span className="font-mono text-xs text-accent">GitHub</span>
               <p className="text-sm text-ink-secondary mt-2 leading-relaxed">
@@ -102,7 +102,7 @@ export default async function ContactPage() {
               href={socials.instagram}
               target="_blank"
               rel="noreferrer"
-              className="rounded-2xl border border-line hover:border-line-strong bg-surface p-6 transition-colors"
+              className="group ui-card-interactive rounded-[20px] p-6"
             >
               <span className="font-mono text-xs text-accent">Instagram</span>
               <p className="text-sm text-ink-secondary mt-2 leading-relaxed">
@@ -114,7 +114,7 @@ export default async function ContactPage() {
       </section>
 
       {/* Availability */}
-      <section className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
+      <section className="ui-card rounded-[20px] p-6 sm:p-8">
         <h2 className="text-xl font-semibold text-white mb-2">Availability</h2>
         <p className="text-ink-secondary text-sm leading-relaxed whitespace-pre-line">
           {contactPage.availability}

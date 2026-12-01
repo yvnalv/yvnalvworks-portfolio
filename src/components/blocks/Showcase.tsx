@@ -46,35 +46,37 @@ export default function Showcase({
         </div>
       )}
 
-      <div className="relative w-full aspect-[16/9] overflow-hidden rounded-2xl border border-line bg-surface">
-        <Image
-          src={images[index].url}
-          alt={images[index].alt}
-          fill
-          sizes="(max-width: 768px) 100vw, 960px"
-          className="object-cover transition-opacity duration-300"
-        />
+      <div className="bezel-card-static bezel-tint-silver p-2.5 rounded-[20px]">
+        <div className="relative w-full aspect-[16/9] overflow-hidden rounded-xl border border-white/[0.08] bg-surface">
+          <Image
+            src={images[index].url}
+            alt={images[index].alt}
+            fill
+            sizes="(max-width: 768px) 100vw, 960px"
+            className="object-cover transition-opacity duration-300"
+          />
 
-        {images.length > 1 && (
-          <>
-            <button
-              type="button"
-              onClick={prevImage}
-              aria-label="Previous screenshot"
-              className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full border border-line-strong bg-canvas/80 backdrop-blur-md text-ink hover:border-ink/40 hover:bg-canvas transition-colors cursor-pointer"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              type="button"
-              onClick={nextImage}
-              aria-label="Next screenshot"
-              className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full border border-line-strong bg-canvas/80 backdrop-blur-md text-ink hover:border-ink/40 hover:bg-canvas transition-colors cursor-pointer"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </>
-        )}
+          {images.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={prevImage}
+                aria-label="Previous screenshot"
+                className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full border border-line-strong bg-canvas/80 backdrop-blur-md text-ink hover:border-ink/40 hover:bg-canvas transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={nextImage}
+                aria-label="Next screenshot"
+                className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full border border-line-strong bg-canvas/80 backdrop-blur-md text-ink hover:border-ink/40 hover:bg-canvas transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </>
+          )}
+        </div>
       </div>
 
       {note && (

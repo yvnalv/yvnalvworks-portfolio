@@ -280,17 +280,71 @@ body.splash-running .page-stage {
 }
 
 /* ==========================================================================
-   vercel.com/design Translucent Hardware-Bezel Project Cards
+   Unified Card Surface System (Shared Vercel Dark Smoked-Glass DNA)
+   Variants:
+   - .ui-card              Static panels (Resume, Contact briefs, Callouts, Specs)
+   - .ui-card-interactive  Clickable cards (Services, Social links, Feature links)
+   - .ui-card-accent       Subtle Electric Lime top ambient highlight
+   - .bezel-card           Interactive media-bezel cards (Projects, Articles)
+   - .bezel-card-static    Non-interactive media-bezel frames (Detail covers, Showcase)
    ========================================================================== */
-.bezel-card {
+.ui-card,
+.ui-card-interactive {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.048) 0%,
+    rgba(14, 14, 17, 0.94) 30%,
+    rgba(8, 8, 10, 0.99) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.ui-card-interactive {
+  transition:
+    transform 260ms var(--ease-out-expo),
+    border-color 260ms var(--ease-out-expo),
+    box-shadow 260ms var(--ease-out-expo);
+}
+
+.ui-card-interactive:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+.ui-card-accent {
+  background: linear-gradient(
+    180deg,
+    rgba(193, 255, 114, 0.11) 0%,
+    rgba(16, 16, 19, 0.94) 34%,
+    rgba(8, 8, 10, 0.99) 100%
+  );
+  border-color: rgba(193, 255, 114, 0.22);
+  box-shadow: inset 0 1px 0 rgba(193, 255, 114, 0.24);
+}
+
+.bezel-card,
+.bezel-card-static {
   border: 1px solid rgba(255, 255, 255, 0.13);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  transition: transform 280ms var(--ease-out-expo), border-color 280ms var(--ease-out-expo);
+}
+
+.bezel-card {
+  transition:
+    transform 260ms var(--ease-out-expo),
+    border-color 260ms var(--ease-out-expo),
+    box-shadow 260ms var(--ease-out-expo);
 }
 
 .bezel-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 14px 32px rgba(0, 0, 0, 0.48);
 }
 
 .bezel-tint-lime {

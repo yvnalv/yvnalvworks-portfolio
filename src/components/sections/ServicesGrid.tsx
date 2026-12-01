@@ -164,11 +164,11 @@ export default function ServicesGrid({ items }: { items: ServiceCard[] }) {
           <Link
             key={service.slug}
             href={`/services/${service.slug}`}
-            className="group relative flex flex-col justify-between min-h-[290px] rounded-2xl border border-line hover:border-line-strong bg-surface hover:bg-[#09090b] overflow-hidden text-left transition-colors duration-300"
+            className="group ui-card-interactive relative flex flex-col justify-between min-h-[290px] rounded-[20px] overflow-hidden text-left"
           >
             <ServiceArt slug={service.slug} index={idx} />
-            <div className="px-6 pb-5 pt-2 relative z-10 bg-gradient-to-b from-transparent to-surface">
-              <h3 className="text-base font-semibold text-white tracking-[-0.015em]">
+            <div className="px-6 pb-5 pt-3 relative z-10 bg-gradient-to-b from-transparent via-[#0a0a0c]/85 to-[#08080a]">
+              <h3 className="text-base font-semibold text-white tracking-[-0.015em] group-hover:text-accent transition-colors">
                 {service.title}
               </h3>
               <p className="mt-1.5 text-sm text-ink-secondary leading-relaxed">

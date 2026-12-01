@@ -113,7 +113,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             {service.useCases.map((item) => (
               <div
                 key={item.id ?? item.title}
-                className="rounded-2xl border border-line bg-surface p-6"
+                className="ui-card rounded-[20px] p-6"
               >
                 <h3 className="font-semibold text-base text-white mb-1.5">
                   {item.title}
@@ -182,7 +182,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
       {/* Final CTA */}
       <section className="mt-14">
-        <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
+        <div className="ui-card ui-card-accent rounded-[20px] p-6 sm:p-8">
           <h2 className="text-2xl font-semibold tracking-[-0.025em] text-white mb-2">
             {service.cta?.heading || "Ready to talk?"}
           </h2>

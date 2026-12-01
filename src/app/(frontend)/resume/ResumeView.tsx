@@ -48,7 +48,7 @@ export default function ResumeView({ resume, contact }: ResumeViewProps) {
 
         <div className="grid grid-cols-1 lg:grid-cols-[300px_minmax(0,1fr)] gap-8">
           {/* Left sidebar */}
-          <aside className="rounded-2xl border border-line bg-surface p-6 space-y-8 self-start">
+          <aside className="ui-card rounded-[20px] p-6 space-y-8 self-start">
             <Section title="Contact">
               <dl className="space-y-2 text-sm">
                 {contactItems.map((item) => (
@@ -89,7 +89,7 @@ export default function ResumeView({ resume, contact }: ResumeViewProps) {
 
           {/* Main column */}
           <div className="space-y-10 min-w-0">
-            <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8 space-y-8">
+            <div className="ui-card rounded-[20px] p-6 sm:p-8 space-y-8">
               <Section title="Summary">
                 <p className="text-ink-secondary text-[0.95rem] leading-relaxed">
                   {resume.summary}
@@ -139,7 +139,7 @@ export default function ResumeView({ resume, contact }: ResumeViewProps) {
             </div>
 
             {/* Skill Proficiency */}
-            <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
+            <div className="ui-card rounded-[20px] p-6 sm:p-8">
               <Section title="Skill Proficiency">
                 <div className="space-y-4">
                   {resume.skillProficiency.map((skill) => (

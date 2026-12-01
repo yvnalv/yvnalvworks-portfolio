@@ -74,7 +74,7 @@ export default async function ArticleDetailPage({ params }: Props) {
         </header>
 
         {cover?.url && (
-          <div className="bezel-card bezel-tint-silver p-2.5 rounded-[20px] mb-10">
+          <div className="bezel-card-static bezel-tint-silver p-2.5 rounded-[20px] mb-10">
             <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-surface border border-white/[0.08]">
               <Image
                 src={cover.url}

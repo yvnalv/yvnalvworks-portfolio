@@ -78,7 +78,7 @@ export default function ProjectsGrid({ items }: { items: ProjectCardItem[] }) {
       {visible.length === 0 ? (
         <div
           role="status"
-          className="py-12 px-6 rounded-2xl border border-line bg-surface text-center flex flex-col items-center gap-3"
+          className="ui-card py-12 px-6 rounded-[20px] text-center flex flex-col items-center gap-3"
         >
           <h3 className="text-base font-semibold text-white">
             No projects found for {selectedTag}

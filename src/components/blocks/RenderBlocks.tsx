@@ -88,7 +88,7 @@ export default function RenderBlocks({
           case "callout":
             return (
               <section key={key} id={sectionId} className="mb-10 scroll-mt-24">
-                <div className="bg-surface border border-line rounded-xl p-5">
+                <div className="ui-card ui-card-accent rounded-2xl p-5 sm:p-6">
                   {block.heading && (
                     <h3 className="text-lg font-semibold text-white mb-2">
                       {block.heading}
@@ -103,7 +103,7 @@ export default function RenderBlocks({
             return (
               <section key={key} id={sectionId} className="mb-10 scroll-mt-24 min-w-0">
                 <Heading>{block.heading}</Heading>
-                <div className="bg-surface border border-line rounded-xl overflow-hidden min-w-0">
+                <div className="ui-card rounded-2xl overflow-hidden min-w-0">
                   <div className="px-4 py-2 border-b border-line-subtle bg-elevated flex items-center justify-between font-mono text-xs text-ink-muted">
                     <span>architecture.txt</span>
                     <span>System Diagram</span>

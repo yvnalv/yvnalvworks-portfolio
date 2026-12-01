@@ -85,7 +85,7 @@ export default async function ProjectDetailPage({ params }: Props) {
       </div>
 
       {cover?.url && (
-        <div className="bezel-card bezel-tint-lime p-3 rounded-[20px] mb-12">
+        <div className="bezel-card-static bezel-tint-lime p-3 rounded-[20px] mb-12">
           <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-surface border border-white/[0.08]">
             <Image
               src={cover.url}
