@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "@/styles/global.css";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
+import SplashScreen from "@/components/layout/SplashScreen";
+import { getSiteSettings } from "@/lib/settings";
 
 // The footer and navbar read site-settings from the CMS, so every frontend route
 // renders per request. Keeps the Docker image buildable without a database.
@@ -28,11 +30,13 @@ export const metadata: Metadata = {
   description: "Help people to make the right data-driven decision",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { hero, contactEmail } = await getSiteSettings();
+
   return (
     <html lang="en" className={`dark ${geistSans.variable} ${geistMono.variable}`}>
       <body className="bg-canvas text-ink font-sans antialiased">
@@ -43,8 +47,14 @@ export default function RootLayout({
           Skip to main content
         </a>
 
+        <SplashScreen />
+
         <div className="page-stage">
-          <Navbar />
+          <Navbar
+            profileImage={hero.profileImage}
+            brandAlt={hero.name}
+            contactEmail={contactEmail}
+          />
 
           <main id="main-content" className="min-h-screen">
             {children}
