@@ -1,45 +1,67 @@
 export const dynamic = "force-dynamic";
 
+import type { JSX } from "react";
 import Link from "next/link";
 import Container from "@/components/layout/Container";
+import {
+  GraphUp,
+  Database,
+  Eye,
+  CodeSlash,
+  PersonLinesFill,
+  Diagram3,
+  Cpu,
+  HddNetwork,
+  LightningCharge,
+  ArrowRight,
+} from "react-bootstrap-icons";
+
 import { getPublished } from "@/lib/content";
 import { getSiteSettings, buildMailto } from "@/lib/settings";
 import type { Service } from "@/payload-types";
+
+const iconMap: Record<string, JSX.Element> = {
+  GraphUp: <GraphUp className="text-[#c1ff72] text-3xl" />,
+  Database: <Database className="text-[#c1ff72] text-3xl" />,
+  Eye: <Eye className="text-[#c1ff72] text-3xl" />,
+  CodeSlash: <CodeSlash className="text-[#c1ff72] text-3xl" />,
+  PersonLinesFill: <PersonLinesFill className="text-[#c1ff72] text-3xl" />,
+  Diagram3: <Diagram3 className="text-[#c1ff72] text-3xl" />,
+  Cpu: <Cpu className="text-[#c1ff72] text-3xl" />,
+  HddNetwork: <HddNetwork className="text-[#c1ff72] text-3xl" />,
+  LightningCharge: <LightningCharge className="text-[#c1ff72] text-3xl" />,
+};
 
 export default async function ServicesIndexPage() {
   const services = await getPublished<Service>("services", { sort: "order" });
   const { contactEmail, servicesPage } = await getSiteSettings();
 
-  const mailto = buildMailto(
-    contactEmail,
-    servicesPage.mailtoSubject,
-    servicesPage.mailtoBody,
-  );
+  const mailto = buildMailto(contactEmail, servicesPage.mailtoSubject, servicesPage.mailtoBody);
 
   return (
-    <Container className="py-16 md:py-24">
+    <Container className="py-30 md:py-40">
       {/* Header */}
       <div className="max-w-3xl">
-        <span className="font-mono text-xs text-ink-muted">
-          Services / Capabilities
+        <span className="text-gray-400 uppercase tracking-widest text-sm font-semibold">
+          Services
         </span>
-        <h1 className="text-[clamp(2rem,4.6vw,3.3rem)] font-semibold tracking-[-0.04em] leading-[1.1] text-white mt-2 mb-4">
-          What I can help you build.
+        <h1 className="text-3xl md:text-5xl font-bold mt-2 mb-4">
+          What I Can Help You Build
         </h1>
-        <p className="text-ink-secondary leading-relaxed whitespace-pre-line text-[0.98rem]">
+        <p className="text-gray-300 leading-relaxed whitespace-pre-line">
           {servicesPage.intro}
         </p>
 
-        <div className="flex flex-wrap gap-3 mt-7">
+        <div className="flex flex-wrap gap-4 mt-6">
           <a
             href={mailto}
-            className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-accent hover:bg-accent-hover text-accent-ink text-sm font-semibold transition-colors"
+            className="inline-block bg-[#c1ff72] text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
           >
-            Email Me
+            Email me
           </a>
           <Link
             href="/projects"
-            className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-elevated hover:bg-surface-hover text-ink text-sm font-medium border border-line hover:border-line-strong transition-colors"
+            className="inline-block border border-[#c1ff72] text-[#c1ff72] hover:bg-[#c1ff72] hover:text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
           >
             View Projects
           </Link>
@@ -47,38 +69,28 @@ export default async function ServicesIndexPage() {
       </div>
 
       {/* Services grid */}
-      <section className="mt-14">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {services.map((service, idx) => (
+      <section className="mt-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {services.map((service) => (
             <Link
               key={service.slug}
               href={`/services/${service.slug}`}
-              className="group ui-card-interactive flex flex-col gap-3 rounded-[20px] p-6"
+              className="group flex flex-col gap-3 bg-[#232325] rounded-sm px-6 py-6 shadow transition duration-200 hover:shadow-[#c1ff72] hover:scale-[1.02]"
               aria-label={`View service ${service.title}`}
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-xs text-ink-muted">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-                <span className="font-mono text-[11px] text-ink-muted truncate">
-                  /{service.slug}
-                </span>
+              <div className="flex items-center gap-4">
+                {service.icon ? iconMap[service.icon] : null}
+                <h2 className="font-semibold text-lg">{service.title}</h2>
               </div>
 
-              <h2 className="font-semibold text-lg text-white tracking-[-0.015em] group-hover:text-accent transition-colors">
-                {service.title}
-              </h2>
-
-              <p className="text-sm text-ink-secondary leading-relaxed">
-                {service.summary}
-              </p>
+              <p className="text-sm text-gray-400">{service.summary}</p>
 
               {service.deliverables && service.deliverables.length > 0 && (
-                <div className="mt-2 pt-3 border-t border-line-subtle">
-                  <p className="font-mono text-xs text-ink-muted mb-2">
-                    Deliverables
+                <div className="mt-2">
+                  <p className="text-xs uppercase tracking-widest text-gray-500 mb-2">
+                    What you get
                   </p>
-                  <ul className="text-sm text-ink-secondary list-disc pl-4 space-y-1">
+                  <ul className="text-sm text-gray-300 list-disc list-inside space-y-1">
                     {service.deliverables.slice(0, 3).map((d) => (
                       <li key={d.id ?? d.text}>{d.text}</li>
                     ))}
@@ -86,50 +98,40 @@ export default async function ServicesIndexPage() {
                 </div>
               )}
 
-              <div className="mt-auto pt-4 text-sm text-accent font-medium">
-                View details
+              <div className="mt-auto pt-4 flex items-center gap-2 text-[#c1ff72] font-medium">
+                <span>View details</span>
+                <ArrowRight className="transition-transform duration-200 group-hover:translate-x-1" />
               </div>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* How projects typically run */}
-      <section className="mt-16">
-        <h2 className="text-2xl font-semibold tracking-[-0.025em] text-white mb-5">
-          How projects typically run
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          {servicesPage.howItWorks.map((step, idx) => (
+      {/* How it works (site-level copy) */}
+      <section className="mt-14">
+        <h2 className="text-2xl font-semibold mb-4">How projects typically run</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {servicesPage.howItWorks.map((step) => (
             <div
               key={step.title}
-              className="ui-card rounded-[20px] p-6"
+              className="bg-[#232325] rounded-sm px-6 py-5 shadow border border-zinc-800"
             >
-              <span className="font-mono text-xs text-ink-muted">
-                Step {String(idx + 1).padStart(2, "0")}
-              </span>
-              <h3 className="font-semibold text-lg text-white mt-1.5 mb-2">
-                {step.title}
-              </h3>
-              <p className="text-sm text-ink-secondary whitespace-pre-line leading-relaxed">
-                {step.desc}
-              </p>
+              <h3 className="font-semibold text-lg mb-2">{step.title}</h3>
+              <p className="text-sm text-gray-400 whitespace-pre-line">{step.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* What to prepare */}
+      {/* What to prepare (site-level copy) */}
       <section className="mt-14">
-        <div className="ui-card ui-card-accent rounded-[20px] p-6 sm:p-8">
-          <h2 className="text-2xl font-semibold tracking-[-0.025em] text-white mb-2">
-            What to prepare for a consultation
-          </h2>
-          <p className="text-ink-secondary leading-relaxed mb-4 whitespace-pre-line">
+        <div className="bg-[#232325] border border-zinc-800 rounded-sm px-6 py-6 shadow">
+          <h2 className="text-2xl font-semibold mb-2">What to prepare for a consultation</h2>
+          <p className="text-gray-300 leading-relaxed mb-4 whitespace-pre-line">
             {servicesPage.prepareIntro}
           </p>
 
-          <ul className="list-disc pl-5 space-y-2 text-ink-secondary text-sm">
+          <ul className="list-disc list-inside space-y-2 text-gray-400">
             {servicesPage.prepareItems.map((item, i) => (
               <li key={i}>{item}</li>
             ))}
@@ -138,9 +140,9 @@ export default async function ServicesIndexPage() {
           <div className="mt-6">
             <a
               href={mailto}
-              className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-accent hover:bg-accent-hover text-accent-ink text-sm font-semibold transition-colors"
+              className="inline-block bg-[#c1ff72] text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
             >
-              Email Me
+              Email me
             </a>
           </div>
         </div>

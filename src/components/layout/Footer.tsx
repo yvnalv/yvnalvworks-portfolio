@@ -1,55 +1,41 @@
 import Link from "next/link";
+import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
 import { getSiteSettings } from "@/lib/settings";
-import ReplayIntroButton from "@/components/layout/ReplayIntroButton";
 
 export default async function Footer() {
   const { socials } = await getSiteSettings();
 
   return (
-    <footer className="border-t border-line-subtle mt-16 py-7 text-ink-muted text-[0.84rem]">
-      <div className="w-full max-w-[1120px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <span className="text-ink font-medium">
-            © {new Date().getFullYear()} yvnalvworks
-          </span>
-          <span className="text-line-strong" aria-hidden="true">
-            |
-          </span>
-          <Link href="/contact" className="text-ink-secondary hover:text-ink transition-colors">
-            Contact
-          </Link>
+    <footer className="bg-[#121212] text-gray-400 py-10 mt-12 border-t border-zinc-800">
+      <div className="max-w-7xl mx-auto px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        {/* Left: Logo or Name */}
+        <div className="text-sm font-semibold text-white">
+          © {new Date().getFullYear()} yvnalvworks
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-5">
-          <ReplayIntroButton />
+        {/* Center: Navigation */}
+        <nav className="flex gap-6 text-sm">
+          <Link href="/" className="hover:text-[#c1ff72] transition">Home</Link>
+          <Link href="/projects" className="hover:text-[#c1ff72] transition">Projects</Link>
+          <Link href="/services" className="hover:text-[#c1ff72] transition">Services</Link>
+          <Link href="/contact" className="hover:text-[#c1ff72] transition">Contact</Link>
+        </nav>
+
+        {/* Right: Social Icons */}
+        <div className="flex gap-4 text-xl">
           {socials.github && (
-            <a
-              href={socials.github}
-              target="_blank"
-              rel="noreferrer"
-              className="min-h-[44px] inline-flex items-center text-ink-secondary hover:text-ink transition-colors"
-            >
-              GitHub
+            <a href={socials.github} target="_blank" className="hover:text-[#c1ff72] transition" aria-label="GitHub">
+              <FaGithub />
             </a>
           )}
           {socials.linkedin && (
-            <a
-              href={socials.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="min-h-[44px] inline-flex items-center text-ink-secondary hover:text-ink transition-colors"
-            >
-              LinkedIn
+            <a href={socials.linkedin} target="_blank" className="hover:text-[#c1ff72] transition" aria-label="LinkedIn">
+              <FaLinkedin />
             </a>
           )}
           {socials.instagram && (
-            <a
-              href={socials.instagram}
-              target="_blank"
-              rel="noreferrer"
-              className="min-h-[44px] inline-flex items-center text-ink-secondary hover:text-ink transition-colors"
-            >
-              Instagram
+            <a href={socials.instagram} target="_blank" className="hover:text-[#c1ff72] transition" aria-label="Instagram">
+              <FaInstagram />
             </a>
           )}
         </div>

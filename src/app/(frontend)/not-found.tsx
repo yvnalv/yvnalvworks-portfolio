@@ -3,32 +3,35 @@ import Container from "@/components/layout/Container";
 
 export default function NotFound() {
   return (
-    <Container className="py-24 md:py-32">
-      <div className="max-w-xl">
-        <span className="font-mono text-xs text-ink-muted">404 / Not Found</span>
-        <h1 className="text-[clamp(2rem,4.6vw,3.3rem)] font-semibold tracking-[-0.04em] text-white mt-2 mb-4">
-          Page not found.
+    <Container className="py-30 md:py-40">
+      <div className="max-w-2xl">
+        <span className="text-gray-400 uppercase tracking-widest text-sm font-semibold">
+          404
+        </span>
+        <h1 className="text-4xl md:text-5xl font-bold mt-2 mb-4">
+          Page not found
         </h1>
-        <p className="text-ink-secondary leading-relaxed mb-8">
-          The page you are looking for does not exist or may have moved. Try one of these instead.
+        <p className="text-gray-300 leading-relaxed mb-8">
+          The page you’re looking for doesn’t exist or may have moved. Try one of
+          these instead.
         </p>
 
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-4">
           <Link
             href="/"
-            className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-accent hover:bg-accent-hover text-accent-ink text-sm font-semibold transition-colors"
+            className="inline-block bg-[#c1ff72] text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
           >
-            Go Home
+            Go home
           </Link>
           <Link
             href="/projects"
-            className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-elevated hover:bg-surface-hover text-ink text-sm font-medium border border-line hover:border-line-strong transition-colors"
+            className="inline-block border border-[#c1ff72] text-[#c1ff72] hover:bg-[#c1ff72] hover:text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
           >
             View Projects
           </Link>
           <Link
             href="/services"
-            className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-elevated hover:bg-surface-hover text-ink text-sm font-medium border border-line hover:border-line-strong transition-colors"
+            className="inline-block border border-zinc-700 text-gray-200 hover:border-[#c1ff72] font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
           >
             Services
           </Link>

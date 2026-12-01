@@ -1,124 +1,132 @@
+// app/contact/page.tsx
 export const dynamic = "force-dynamic";
 
 import Container from "@/components/layout/Container";
-import CopyEmailButton from "@/components/sections/CopyEmailButton";
+import { Envelope, Linkedin, Github, Instagram } from "react-bootstrap-icons";
 import { getSiteSettings, buildMailto } from "@/lib/settings";
 
 export default async function ContactPage() {
   const { contactEmail, socials, contactPage } = await getSiteSettings();
-  const mailto = buildMailto(
-    contactEmail,
-    contactPage.mailtoSubject,
-    contactPage.mailtoBody,
-  );
 
   return (
-    <Container className="py-16 md:py-24">
+    <Container className="py-30 md:py-40">
+      {/* Header */}
       <div className="max-w-3xl mb-12">
-        <span className="font-mono text-xs text-ink-muted">
-          Contact / Inquiries
+        <span className="text-gray-400 uppercase tracking-widest text-sm font-semibold">
+          Contact
         </span>
-        <h1 className="text-[clamp(2rem,4.6vw,3.3rem)] font-semibold tracking-[-0.04em] leading-[1.1] text-white mt-2 mb-4">
-          Let&apos;s talk.
+        <h1 className="text-3xl md:text-5xl font-bold mt-2 mb-4">
+          Let’s Talk
         </h1>
-        <p className="text-ink-secondary leading-relaxed whitespace-pre-line text-[0.98rem]">
+        <p className="text-gray-300 leading-relaxed whitespace-pre-line">
           {contactPage.intro}
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
-        {/* Primary contact */}
-        <section className="ui-card ui-card-accent rounded-[20px] p-6 sm:p-8 flex flex-col justify-between gap-6">
-          <div>
-            <span className="font-mono text-xs text-accent">Primary Contact</span>
-            <h2 className="text-xl font-semibold text-white mt-1.5 mb-3">
-              {contactEmail}
-            </h2>
-            <p className="text-ink-secondary text-sm leading-relaxed whitespace-pre-line">
-              {contactPage.primaryNote}
-            </p>
+      {/* Primary contact */}
+      <section className="mb-14">
+        <h2 className="text-2xl font-semibold mb-4">
+          Primary contact
+        </h2>
+
+        <div className="bg-[#232325] border border-zinc-800 rounded-sm px-6 py-6 shadow">
+          <div className="flex items-center gap-3 mb-4 text-[#c1ff72]">
+            <Envelope className="text-2xl" />
+            <span className="font-medium">Email</span>
           </div>
 
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={mailto}
-              className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-accent hover:bg-accent-hover text-accent-ink text-sm font-semibold transition-colors"
-            >
-              Email Me
-            </a>
-            <CopyEmailButton email={contactEmail} />
-          </div>
-        </section>
+          <p className="text-gray-300 mb-6 whitespace-pre-line">
+            {contactPage.primaryNote}
+          </p>
 
-        {/* What to include */}
-        <section className="ui-card rounded-[20px] p-6 sm:p-8">
-          <span className="font-mono text-xs text-ink-muted">Brief Checklist</span>
-          <h2 className="text-xl font-semibold text-white mt-1.5 mb-3">
-            What to include in your message
-          </h2>
-          <ul className="list-disc pl-5 space-y-2 text-ink-secondary text-sm leading-relaxed">
+          <a
+            href={buildMailto(contactEmail, contactPage.mailtoSubject, contactPage.mailtoBody)}
+            className="inline-block bg-[#c1ff72] text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
+          >
+            Email me
+          </a>
+        </div>
+      </section>
+
+      {/* What to include */}
+      <section className="mb-14">
+        <h2 className="text-2xl font-semibold mb-4">
+          What to include in your message
+        </h2>
+
+        <div className="bg-[#232325] border border-zinc-800 rounded-sm px-6 py-6 shadow">
+          <ul className="list-disc list-inside space-y-3 text-gray-300">
             {contactPage.include.map((item, i) => (
               <li key={i}>{item}</li>
             ))}
           </ul>
-          <p className="text-xs text-ink-muted mt-4">{contactPage.includeNote}</p>
-        </section>
-      </div>
 
-      {/* Other channels */}
-      <section className="mb-10">
-        <h2 className="text-xl font-semibold text-white mb-4">
-          Other places you can find me
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-          {socials.linkedin && (
-            <a
-              href={socials.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="group ui-card-interactive rounded-[20px] p-6"
-            >
-              <span className="font-mono text-xs text-accent">LinkedIn</span>
-              <p className="text-sm text-ink-secondary mt-2 leading-relaxed">
-                {contactPage.channels.linkedin}
-              </p>
-            </a>
-          )}
-          {socials.github && (
-            <a
-              href={socials.github}
-              target="_blank"
-              rel="noreferrer"
-              className="group ui-card-interactive rounded-[20px] p-6"
-            >
-              <span className="font-mono text-xs text-accent">GitHub</span>
-              <p className="text-sm text-ink-secondary mt-2 leading-relaxed">
-                {contactPage.channels.github}
-              </p>
-            </a>
-          )}
-          {socials.instagram && (
-            <a
-              href={socials.instagram}
-              target="_blank"
-              rel="noreferrer"
-              className="group ui-card-interactive rounded-[20px] p-6"
-            >
-              <span className="font-mono text-xs text-accent">Instagram</span>
-              <p className="text-sm text-ink-secondary mt-2 leading-relaxed">
-                {contactPage.channels.instagram}
-              </p>
-            </a>
-          )}
+          <p className="text-sm text-gray-400 mt-4">{contactPage.includeNote}</p>
         </div>
       </section>
 
+      {/* Other channels */}
+      <section className="mb-14">
+        <h2 className="text-2xl font-semibold mb-4">
+            Other places you can find me
+        </h2>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <a
+            href={socials.linkedin}
+            target="_blank"
+            className="bg-[#232325] border border-zinc-800 rounded-sm px-6 py-5 shadow hover:shadow-[#c1ff72] transition"
+            >
+            <div className="flex items-center gap-3 mb-2">
+                <Linkedin className="text-[#c1ff72] text-2xl" />
+                <span className="font-medium">LinkedIn</span>
+            </div>
+            <p className="text-sm text-gray-400">
+                {contactPage.channels.linkedin}
+            </p>
+            </a>
+
+            <a
+            href={socials.github}
+            target="_blank"
+            className="bg-[#232325] border border-zinc-800 rounded-sm px-6 py-5 shadow hover:shadow-[#c1ff72] transition"
+            >
+            <div className="flex items-center gap-3 mb-2">
+                <Github className="text-[#c1ff72] text-2xl" />
+                <span className="font-medium">GitHub</span>
+            </div>
+            <p className="text-sm text-gray-400">
+                {contactPage.channels.github}
+            </p>
+            </a>
+
+            <a
+            href={socials.instagram}
+            target="_blank"
+            className="bg-[#232325] border border-zinc-800 rounded-sm px-6 py-5 shadow hover:shadow-[#c1ff72] transition"
+            >
+            <div className="flex items-center gap-3 mb-2">
+                <Instagram className="text-[#c1ff72] text-2xl" />
+                <span className="font-medium">Instagram</span>
+            </div>
+            <p className="text-sm text-gray-400">
+                {contactPage.channels.instagram}
+            </p>
+            </a>
+        </div>
+        </section>
+
+
       {/* Availability */}
-      <section className="ui-card rounded-[20px] p-6 sm:p-8">
-        <h2 className="text-xl font-semibold text-white mb-2">Availability</h2>
-        <p className="text-ink-secondary text-sm leading-relaxed whitespace-pre-line">
-          {contactPage.availability}
-        </p>
+      <section>
+        <div className="bg-[#232325] border border-zinc-800 rounded-sm px-6 py-6 shadow">
+          <h2 className="text-2xl font-semibold mb-2">
+            Availability
+          </h2>
+          <p className="text-gray-300 leading-relaxed whitespace-pre-line">
+            {contactPage.availability}
+          </p>
+        </div>
       </section>
     </Container>
   );

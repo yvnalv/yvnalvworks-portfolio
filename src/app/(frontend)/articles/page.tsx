@@ -38,28 +38,30 @@ export default async function ArticlesPage() {
     "Thanks!";
 
   return (
-    <Container className="py-16 md:py-24">
+    <Container className="py-30 md:py-40">
+      {/* Header */}
       <div className="max-w-3xl mb-10">
-        <span className="font-mono text-xs text-ink-muted">
-          Articles / Technical Writing
+        <span className="text-gray-400 uppercase tracking-widest text-sm font-semibold">
+          Articles
         </span>
-        <h1 className="text-[clamp(2rem,4.6vw,3.3rem)] font-semibold tracking-[-0.04em] leading-[1.1] text-white mt-2 mb-4">
-          Insights &amp; case studies.
+        <h1 className="text-3xl md:text-5xl font-bold mt-2 mb-4">
+          Insights & Case Studies
         </h1>
-        <p className="text-ink-secondary leading-relaxed text-[0.98rem]">
-          Write-ups on real projects, practical engineering decisions, and lessons learned while building data, AI, and software systems.
+        <p className="text-gray-300 leading-relaxed">
+          Short write-ups on real projects, practical engineering decisions,
+          and lessons learned while building data, AI, and software systems.
         </p>
 
-        <div className="flex flex-wrap gap-3 mt-7">
+        <div className="flex flex-wrap gap-4 mt-6">
           <Link
             href="/projects"
-            className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-accent hover:bg-accent-hover text-accent-ink text-sm font-semibold transition-colors"
+            className="inline-block bg-[#c1ff72] text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
           >
             View Projects
           </Link>
           <a
             href={`mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${body}`}
-            className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-elevated hover:bg-surface-hover text-ink text-sm font-medium border border-line hover:border-line-strong transition-colors"
+            className="inline-block border border-[#c1ff72] text-[#c1ff72] hover:bg-[#c1ff72] hover:text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
           >
             Ask via Email
           </a>
@@ -68,13 +70,15 @@ export default async function ArticlesPage() {
 
       <ArticlesBrowser items={items} />
 
+      {/* CTA */}
       <section className="mt-14">
-        <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
-          <h2 className="text-2xl font-semibold tracking-[-0.025em] text-white mb-2">
+        <div className="bg-[#232325] border border-zinc-800 rounded-sm px-6 py-6 shadow">
+          <h2 className="text-2xl font-semibold mb-2">
             Want a write-up for your project?
           </h2>
-          <p className="text-ink-secondary leading-relaxed mb-5">
-            If you need a clear technical case study, report, or documentation that explains your system clearly, I can help.
+          <p className="text-gray-300 leading-relaxed mb-4">
+            If you need a clear technical case study, report, or documentation
+            that explains your system in a professional way, I can help.
           </p>
 
           <a
@@ -83,9 +87,9 @@ export default async function ArticlesPage() {
             )}&body=${encodeURIComponent(
               "Hi Yovan,\n\nI’d like help writing a technical case study or documentation.\n\nTopic:\nAudience:\nExpected format:\nTimeline:\n\nThanks!",
             )}`}
-            className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-accent hover:bg-accent-hover text-accent-ink text-sm font-semibold transition-colors"
+            className="inline-block bg-[#c1ff72] text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
           >
-            Email Me
+            Email me
           </a>
         </div>
       </section>
