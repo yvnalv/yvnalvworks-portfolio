@@ -16,23 +16,14 @@ export default function NotFound() {
           these instead.
         </p>
 
-        <div className="flex flex-wrap gap-4">
-          <Link
-            href="/"
-            className="inline-block bg-[#c1ff72] text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
-          >
+        <div className="flex flex-wrap gap-3">
+          <Link href="/" className="btn-primary">
             Go home
           </Link>
-          <Link
-            href="/projects"
-            className="inline-block border border-[#c1ff72] text-[#c1ff72] hover:bg-[#c1ff72] hover:text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
-          >
+          <Link href="/projects" className="btn-secondary">
             View Projects
           </Link>
-          <Link
-            href="/services"
-            className="inline-block border border-border-subtle text-foreground hover:border-[#c1ff72] font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
-          >
+          <Link href="/services" className="btn-secondary">
             Services
           </Link>
         </div>

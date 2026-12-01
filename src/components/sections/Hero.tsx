@@ -31,18 +31,11 @@ export default async function Hero() {
         </p>
 
         {/* CTA Buttons */}
-        <div className="flex flex-wrap gap-4 mb-6">
-          <Link
-            href="/projects"
-            className="inline-block bg-[#c1ff72] hover:bg-[#c1ff72] text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] hover:shadow-teal-500/20 shadow"
-          >
+        <div className="flex flex-wrap gap-3 mb-6">
+          <Link href="/projects" className="btn-primary">
             View Projects
           </Link>
-          <a
-            href={hero.resume}
-            download
-            className="inline-block border border-[#c1ff72] text-[#c1ff72] hover:bg-[#c1ff72] hover:text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] hover:shadow-teal-500/20 shadow"
-          >
+          <a href={hero.resume} download className="btn-secondary">
             Download Resume
           </a>
         </div>

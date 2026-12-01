@@ -52,17 +52,11 @@ export default async function ServicesIndexPage() {
           {servicesPage.intro}
         </p>
 
-        <div className="flex flex-wrap gap-4 mt-6">
-          <a
-            href={mailto}
-            className="inline-block bg-[#c1ff72] text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
-          >
+        <div className="flex flex-wrap gap-3 mt-6">
+          <a href={mailto} className="btn-primary">
             Email me
           </a>
-          <Link
-            href="/projects"
-            className="inline-block border border-[#c1ff72] text-[#c1ff72] hover:bg-[#c1ff72] hover:text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
-          >
+          <Link href="/projects" className="btn-secondary">
             View Projects
           </Link>
         </div>
@@ -146,10 +140,7 @@ export default async function ServicesIndexPage() {
           </ul>
 
           <div className="mt-6">
-            <a
-              href={mailto}
-              className="inline-block bg-[#c1ff72] text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
-            >
+            <a href={mailto} className="btn-primary">
               Email me
             </a>
           </div>

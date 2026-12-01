@@ -89,14 +89,15 @@ export default function ServicesGrid({ items }: { items: ServiceCard[] }) {
       {isSmallScreen && items.length > 3 && (
         <div className="mt-6 flex justify-center">
           <button
+            type="button"
             onClick={() => setShowAll(!showAll)}
-            className="inline-flex items-center gap-2 bg-[#c1ff72] text-black font-medium px-5 py-2 rounded-sm shadow hover:bg-background hover:border border-[#c1ff72] hover:text-[#c1ff72] transition duration-200"
+            className="btn-secondary"
           >
             {showAll ? "Show Less" : "Show More"}
             {showAll ? (
-              <HiChevronUp className="w-5 h-5" />
+              <HiChevronUp className="w-4 h-4" />
             ) : (
-              <HiChevronDown className="w-5 h-5" />
+              <HiChevronDown className="w-4 h-4" />
             )}
           </button>
         </div>

@@ -41,7 +41,7 @@ export default async function ContactPage() {
 
           <a
             href={buildMailto(contactEmail, contactPage.mailtoSubject, contactPage.mailtoBody)}
-            className="inline-block bg-[#c1ff72] text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
+            className="btn-primary"
           >
             Email me
           </a>

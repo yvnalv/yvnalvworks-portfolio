@@ -47,16 +47,18 @@ export default function Showcase({
           {images.length > 1 && (
             <>
               <button
+                type="button"
                 onClick={prevImage}
                 aria-label="Previous screenshot"
-                className="absolute left-3 top-1/2 -translate-y-1/2 bg-surface/80 hover:bg-surface-hover border border-border-subtle text-white p-2 rounded-full"
+                className="btn-icon absolute left-3 top-1/2 -translate-y-1/2"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <button
+                type="button"
                 onClick={nextImage}
                 aria-label="Next screenshot"
-                className="absolute right-3 top-1/2 -translate-y-1/2 bg-surface/80 hover:bg-surface-hover border border-border-subtle text-white p-2 rounded-full"
+                className="btn-icon absolute right-3 top-1/2 -translate-y-1/2"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>

@@ -60,17 +60,11 @@ export default async function ServiceDetailPage({ params }: Props) {
           </div>
         )}
 
-        <div className="flex flex-wrap gap-4 mt-6">
-          <a
-            href={href}
-            className="inline-block bg-[#c1ff72] text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
-          >
+        <div className="flex flex-wrap gap-3 mt-6">
+          <a href={href} className="btn-primary">
             {service.heroCtaLabel || "Discuss a project"}
           </a>
-          <a
-            href="#featured-projects"
-            className="inline-block border border-[#c1ff72] text-[#c1ff72] hover:bg-[#c1ff72] hover:text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
-          >
+          <a href="#featured-projects" className="btn-secondary">
             See related projects
           </a>
         </div>
@@ -177,10 +171,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             </>
           )}
 
-          <a
-            href={href}
-            className="inline-block bg-[#c1ff72] text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
-          >
+          <a href={href} className="btn-primary">
             Email me
           </a>
         </div>

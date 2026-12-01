@@ -56,12 +56,9 @@ export default function ArticlesBrowser({ items }: { items: ArticleCardItem[] })
           {allTags.slice(0, 10).map((tag) => (
             <button
               key={tag}
+              type="button"
               onClick={() => setActiveTag(tag)}
-              className={`text-xs font-medium px-3 py-2 rounded-sm border transition ${
-                activeTag === tag
-                  ? "bg-[#c1ff72] text-black border-[#c1ff72]"
-                  : "bg-surface text-foreground-secondary border-border-subtle hover:border-[#c1ff72]"
-              }`}
+              className={activeTag === tag ? "btn-chip-active" : "btn-chip"}
             >
               {tag}
             </button>

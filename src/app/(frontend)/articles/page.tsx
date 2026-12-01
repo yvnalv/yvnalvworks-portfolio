@@ -52,16 +52,13 @@ export default async function ArticlesPage() {
           and lessons learned while building data, AI, and software systems.
         </p>
 
-        <div className="flex flex-wrap gap-4 mt-6">
-          <Link
-            href="/projects"
-            className="inline-block bg-[#c1ff72] text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
-          >
+        <div className="flex flex-wrap gap-3 mt-6">
+          <Link href="/projects" className="btn-primary">
             View Projects
           </Link>
           <a
             href={`mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${body}`}
-            className="inline-block border border-[#c1ff72] text-[#c1ff72] hover:bg-[#c1ff72] hover:text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
+            className="btn-secondary"
           >
             Ask via Email
           </a>
@@ -87,7 +84,7 @@ export default async function ArticlesPage() {
             )}&body=${encodeURIComponent(
               "Hi Yovan,\n\nI’d like help writing a technical case study or documentation.\n\nTopic:\nAudience:\nExpected format:\nTimeline:\n\nThanks!",
             )}`}
-            className="inline-block bg-[#c1ff72] text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
+            className="btn-primary"
           >
             Email me
           </a>

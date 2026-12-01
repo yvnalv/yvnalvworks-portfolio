@@ -39,12 +39,11 @@ export default function ProjectsGrid({ items }: { items: ProjectCardItem[] }) {
           {[...Array(totalPages)].map((_, i) => (
             <button
               key={i}
+              type="button"
               onClick={() => setPage(i + 1)}
-              className={`px-4 py-2 rounded-sm border ${
-                page === i + 1
-                  ? "bg-[#c1ff72] text-black border-[#c1ff72]"
-                  : "bg-surface text-foreground-secondary border-border-subtle hover:bg-surface-hover"
-              } transition`}
+              className={`min-w-[38px] ${
+                page === i + 1 ? "btn-chip-active" : "btn-chip"
+              }`}
             >
               {i + 1}
             </button>
