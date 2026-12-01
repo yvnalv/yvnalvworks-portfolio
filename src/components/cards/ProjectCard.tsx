@@ -48,18 +48,20 @@ export default function ProjectCard({
         )}
       </div>
 
-      <div className="pt-3 px-1.5 pb-0.5 grid gap-1 mt-auto">
-        <div className="flex items-baseline justify-between gap-2">
-          <h3 className="text-[0.94rem] font-semibold text-white tracking-[-0.015em] truncate">
+      <div className="pt-3 px-1.5 pb-0.5 grid gap-1 mt-auto min-w-0">
+        <div className="flex items-baseline justify-between gap-2 min-w-0">
+          <h3 className="min-w-0 flex-1 text-[0.92rem] font-semibold text-white tracking-[-0.015em] truncate">
             {project.title}
           </h3>
-          <span className="font-mono text-[0.74rem] text-ink-muted shrink-0">
+          <span className="min-w-0 max-w-[42%] font-mono text-[0.72rem] text-ink-muted truncate text-right">
             /{project.slug}
           </span>
         </div>
-        <div className="flex items-baseline justify-between gap-2 text-[0.8rem] text-ink-secondary">
-          <span className="truncate">{primaryTag}</span>
-          <span className="truncate text-right">{secondaryTag}</span>
+        <div className="flex items-baseline justify-between gap-2 min-w-0 text-[0.8rem] text-ink-secondary">
+          <span className="min-w-0 flex-1 truncate">{primaryTag}</span>
+          <span className="min-w-0 max-w-[48%] truncate text-right">
+            {secondaryTag}
+          </span>
         </div>
       </div>
     </Link>

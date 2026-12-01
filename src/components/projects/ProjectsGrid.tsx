@@ -49,7 +49,7 @@ export default function ProjectsGrid({ items }: { items: ProjectCardItem[] }) {
         <div
           role="group"
           aria-label="Filter projects by tag"
-          className="inline-flex flex-wrap gap-1 p-1 rounded-full border border-line bg-surface mb-8 max-w-full"
+          className="inline-flex flex-wrap gap-1 p-1.5 md:p-1 rounded-2xl md:rounded-full border border-line bg-surface mb-8 max-w-full"
         >
           {topTags.map((tag) => {
             const active = selectedTag === tag;

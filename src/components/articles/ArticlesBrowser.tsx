@@ -58,7 +58,7 @@ export default function ArticlesBrowser({ items }: { items: ArticleCardItem[] })
         <div
           role="group"
           aria-label="Filter articles by tag"
-          className="inline-flex flex-wrap gap-1 p-1 rounded-full border border-line bg-surface max-w-full"
+          className="inline-flex flex-wrap gap-1 p-1.5 md:p-1 rounded-2xl md:rounded-full border border-line bg-surface max-w-full"
         >
           {allTags.slice(0, 10).map((tag) => {
             const active = activeTag === tag;

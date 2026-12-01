@@ -44,7 +44,7 @@ export default function HomeProjectsGrid({ items }: { items: ProjectCardItem[] }
       <div
         role="group"
         aria-label="Filter projects by domain"
-        className="inline-flex flex-wrap gap-1 p-1 rounded-full border border-line bg-surface mb-6 max-w-full"
+        className="inline-flex flex-wrap gap-1 p-1.5 md:p-1 rounded-2xl md:rounded-full border border-line bg-surface mb-6 max-w-full"
       >
         {FILTER_BUCKETS.map((b) => {
           const active = activeFilter === b.id;
