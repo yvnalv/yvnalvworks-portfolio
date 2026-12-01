@@ -19,7 +19,7 @@ export default function Navbar() {
 
   return (
     <div className="fixed top-6 left-1/2 z-50 -translate-x-1/2">
-      <div className="backdrop-blur-sm bg-zinc-900/80 border border-zinc-800 rounded-xl shadow-lg px-6 py-3 flex items-center justify-between w-[90vw] max-w-2xs sm:max-w-2xl md:max-w-2xl">
+      <div className="backdrop-blur-md bg-surface/80 border border-border-subtle rounded-xl shadow-lg px-6 py-3 flex items-center justify-between w-[90vw] max-w-2xs sm:max-w-2xl md:max-w-2xl">
         {/* Logo */}
         <Link href="/" className="text-lg font-semibold">
           yvnalv<span className="text-[#c1ff72]">works</span>
@@ -60,7 +60,7 @@ export default function Navbar() {
 
       {/* Mobile dropdown (under the navbar box) */}
       {isOpen && (
-        <div className="sm:hidden mt-2 w-[90vw] max-w-3xl mx-auto bg-zinc-900/90 border border-zinc-800 rounded-xl py-2 px-4 backdrop-blur-sm shadow-lg">
+        <div className="sm:hidden mt-2 w-[90vw] max-w-3xl mx-auto bg-surface/95 border border-border-subtle rounded-xl py-2 px-4 backdrop-blur-md shadow-lg">
           {navItems.map((item) => (
             <Link
               key={item.name}

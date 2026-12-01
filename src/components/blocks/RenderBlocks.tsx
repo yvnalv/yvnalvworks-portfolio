@@ -82,7 +82,7 @@ export default function RenderBlocks({
           case "callout":
             return (
               <section key={key} className="mb-10">
-                <div className="bg-zinc-900 border border-zinc-800 rounded p-4">
+                <div className="bg-surface border border-border-subtle rounded p-4">
                   {block.heading && (
                     <h3 className="text-lg font-semibold mb-2">{block.heading}</h3>
                   )}
@@ -95,7 +95,7 @@ export default function RenderBlocks({
             return (
               <section key={key} className="mb-10">
                 <Heading>{block.heading}</Heading>
-                <div className="bg-zinc-900 border border-zinc-800 rounded p-4 overflow-x-auto">
+                <div className="bg-surface border border-border-subtle rounded p-4 overflow-x-auto">
                   <pre className="text-sm text-gray-300 leading-relaxed whitespace-pre-wrap">
                     {block.content}
                   </pre>

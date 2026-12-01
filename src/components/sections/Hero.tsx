@@ -16,7 +16,7 @@ export default async function Hero() {
           alt={hero.name}
           width={80}
           height={80}
-          className="rounded-full mb-6 border border-zinc-800"
+          className="rounded-full mb-6 border border-border-subtle"
         />
         <h1 className="text-4xl md:text-5xl font-extrabold mb-3 text-left">
           {headlineLines.map((line, i) => (

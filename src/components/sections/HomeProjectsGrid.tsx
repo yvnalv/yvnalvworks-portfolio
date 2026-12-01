@@ -41,21 +41,21 @@ export default function HomeProjectsGrid({ items }: { items: ProjectCardItem[] }
             // Beyond the first 3, hide on mobile until "Show More" is pressed.
             className={!showAll && idx >= 3 ? "hidden sm:block" : undefined}
           >
-            <div className="group flex flex-col gap-3 bg-[#232325] rounded-sm px-6 py-5 shadow transition duration-200 hover:bg-[#c1ff72] hover:scale-[1.02] h-full">
-              <div className="flex items-center gap-4 text-[#c1ff72] group-hover:text-[#121212]">
+            <div className="group flex flex-col gap-3 bg-surface border border-border-subtle rounded-sm px-6 py-5 shadow transition duration-200 hover:bg-[#c1ff72] hover:scale-[1.02] h-full">
+              <div className="flex items-center gap-4 text-[#c1ff72] group-hover:text-black">
                 {project.icon ? iconMap[project.icon] : null}
-                <h3 className="font-semibold text-lg text-[#f0ece2] group-hover:text-[#121212]">
+                <h3 className="font-semibold text-lg text-foreground group-hover:text-black">
                   {project.title}
                 </h3>
               </div>
-              <p className="text-sm text-gray-400 group-hover:text-[#121212]">
+              <p className="text-sm text-foreground-secondary group-hover:text-black">
                 {project.description}
               </p>
               <div className="flex flex-wrap gap-2 mt-auto">
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-xs font-medium text-[#c1ff72] bg-zinc-800 px-2 py-1 rounded-sm"
+                    className="text-xs font-medium text-[#c1ff72] bg-surface-subtle px-2 py-1 rounded-sm"
                   >
                     {tag}
                   </span>
@@ -70,7 +70,7 @@ export default function HomeProjectsGrid({ items }: { items: ProjectCardItem[] }
         <div className="mt-6 flex justify-center sm:hidden">
           <button
             onClick={() => setShowAll(!showAll)}
-            className="inline-flex items-center gap-2 bg-[#c1ff72] text-black font-medium px-5 py-2 rounded-sm shadow hover:bg-[#121212] hover:border border-[#c1ff72] hover:text-[#c1ff72] transition duration-200"
+            className="inline-flex items-center gap-2 bg-[#c1ff72] text-black font-medium px-5 py-2 rounded-sm shadow hover:bg-background hover:border border-[#c1ff72] hover:text-[#c1ff72] transition duration-200"
           >
             {showAll ? "Show Less" : "Show More"}
           </button>

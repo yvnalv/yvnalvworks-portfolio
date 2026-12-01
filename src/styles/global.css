@@ -1,24 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f0ece2;
-  --foreground: #121212;
+  /* Vercel Geist Dark Background & Surface Tokens */
+  --ds-background-100: #000000;
+  --ds-background-200: #0a0a0a;
+  --ds-gray-100: #1a1a1a;
+  --ds-gray-200: #1f1f1f;
+  --ds-gray-400: #2e2e2e;
+  --ds-gray-500: #454545;
+  --ds-gray-800: #888888;
+  --ds-gray-900: #a1a1a1;
+  --ds-gray-1000: #ededed;
+
+  --background: var(--ds-background-100);
+  --foreground: var(--ds-gray-1000);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--ds-background-100);
+  --color-surface: var(--ds-background-200);
+  --color-surface-subtle: var(--ds-gray-100);
+  --color-surface-hover: var(--ds-gray-200);
+  --color-border-subtle: var(--ds-gray-400);
+  --color-border-strong: var(--ds-gray-500);
+  --color-foreground: var(--ds-gray-1000);
+  --color-foreground-secondary: var(--ds-gray-900);
+  --color-foreground-muted: var(--ds-gray-800);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #121212;
-    --foreground: #f0ece2;
-  }
-}
-
+html,
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  /* font-family: Arial, Helvetica, sans-serif; */
 }

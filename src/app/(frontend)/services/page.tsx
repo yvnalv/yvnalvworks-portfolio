@@ -75,7 +75,7 @@ export default async function ServicesIndexPage() {
             <Link
               key={service.slug}
               href={`/services/${service.slug}`}
-              className="group flex flex-col gap-3 bg-[#232325] rounded-sm px-6 py-6 shadow transition duration-200 hover:shadow-[#c1ff72] hover:scale-[1.02]"
+              className="group flex flex-col gap-3 bg-surface border border-border-subtle rounded-sm px-6 py-6 shadow transition duration-200 hover:shadow-[#c1ff72] hover:scale-[1.02]"
               aria-label={`View service ${service.title}`}
             >
               <div className="flex items-center gap-4">
@@ -114,10 +114,10 @@ export default async function ServicesIndexPage() {
           {servicesPage.howItWorks.map((step) => (
             <div
               key={step.title}
-              className="bg-[#232325] rounded-sm px-6 py-5 shadow border border-zinc-800"
+              className="bg-surface rounded-sm px-6 py-5 shadow border border-border-subtle"
             >
               <h3 className="font-semibold text-lg mb-2">{step.title}</h3>
-              <p className="text-sm text-gray-400 whitespace-pre-line">{step.desc}</p>
+              <p className="text-sm text-foreground-secondary whitespace-pre-line">{step.desc}</p>
             </div>
           ))}
         </div>
@@ -125,7 +125,7 @@ export default async function ServicesIndexPage() {
 
       {/* What to prepare (site-level copy) */}
       <section className="mt-14">
-        <div className="bg-[#232325] border border-zinc-800 rounded-sm px-6 py-6 shadow">
+        <div className="bg-surface border border-border-subtle rounded-sm px-6 py-6 shadow">
           <h2 className="text-2xl font-semibold mb-2">What to prepare for a consultation</h2>
           <p className="text-gray-300 leading-relaxed mb-4 whitespace-pre-line">
             {servicesPage.prepareIntro}

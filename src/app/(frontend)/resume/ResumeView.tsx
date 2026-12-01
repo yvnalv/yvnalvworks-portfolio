@@ -90,7 +90,7 @@ export default function ResumeView({ resume, contact }: ResumeViewProps) {
                   <span>{skill.name}</span>
                   <span>{skill.level}%</span>
                 </div>
-                <div className="w-full bg-zinc-800 h-3 rounded">
+                <div className="w-full bg-surface-subtle h-3 rounded">
                   <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${skill.level}%` }}
@@ -113,7 +113,7 @@ export default function ResumeView({ resume, contact }: ResumeViewProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
                 viewport={{ once: true }}
-                className="bg-zinc-900 rounded-md p-4 border border-zinc-700"
+                className="bg-surface rounded-md p-4 border border-border-subtle"
               >
                 <div className="flex items-center gap-2 mb-2 text-[#c1ff72]">
                   <CheckCircleFill className="w-4 h-4" />

@@ -72,7 +72,7 @@ export default async function ArticlesPage() {
 
       {/* CTA */}
       <section className="mt-14">
-        <div className="bg-[#232325] border border-zinc-800 rounded-sm px-6 py-6 shadow">
+        <div className="bg-surface border border-border-subtle rounded-sm px-6 py-6 shadow">
           <h2 className="text-2xl font-semibold mb-2">
             Want a write-up for your project?
           </h2>

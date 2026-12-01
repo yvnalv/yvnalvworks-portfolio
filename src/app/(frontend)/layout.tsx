@@ -31,7 +31,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`bg-zinc-950 ${inter.variable} font-sans`}
+        className={`bg-background text-foreground ${inter.variable} font-sans`}
       >
         <Navbar />
 

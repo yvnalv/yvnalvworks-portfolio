@@ -36,7 +36,7 @@ export default async function ArticlesSection() {
           return (
             <div
               key={article.slug}
-              className="group bg-[#232325] rounded-sm overflow-hidden shadow hover:shadow-[#c1ff72] hover:scale-[1.02] transition duration-200 flex flex-col"
+              className="group bg-surface border border-border-subtle rounded-sm overflow-hidden shadow hover:shadow-[#c1ff72] hover:scale-[1.02] transition duration-200 flex flex-col"
             >
               {cover?.url && (
                 <div className="relative w-full h-48">
@@ -57,7 +57,7 @@ export default async function ArticlesSection() {
                   {(article.tags ?? []).map((t) => (
                     <span
                       key={t.id ?? t.tag}
-                      className="text-xs font-medium text-[#c1ff72] bg-zinc-800 px-2 py-1 rounded-sm"
+                      className="text-xs font-medium text-[#c1ff72] bg-surface-subtle px-2 py-1 rounded-sm"
                     >
                       {t.tag}
                     </span>

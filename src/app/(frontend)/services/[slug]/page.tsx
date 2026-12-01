@@ -52,7 +52,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             {service.tags.map((t) => (
               <span
                 key={t.id ?? t.tag}
-                className="text-xs font-medium text-[#c1ff72] bg-zinc-800 px-3 py-1 rounded-sm"
+                className="text-xs font-medium text-[#c1ff72] bg-surface-subtle px-3 py-1 rounded-sm"
               >
                 {t.tag}
               </span>
@@ -96,7 +96,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             {service.useCases.map((item) => (
               <div
                 key={item.id ?? item.title}
-                className="bg-[#232325] rounded-sm px-6 py-5 shadow border border-zinc-800"
+                className="bg-surface rounded-sm px-6 py-5 shadow border border-border-subtle"
               >
                 <h3 className="font-semibold text-lg mb-2">{item.title}</h3>
                 <p className="text-sm text-gray-400">{item.description}</p>
@@ -142,7 +142,7 @@ export default async function ServiceDetailPage({ params }: Props) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {featured.map((project) => (
               <Link key={project.slug} href={`/projects/${project.slug}`}>
-                <div className="group bg-[#232325] rounded-sm overflow-hidden shadow hover:shadow-[#c1ff72] hover:scale-[1.02] transition duration-200 flex flex-col h-full">
+                <div className="group bg-surface border border-border-subtle rounded-sm overflow-hidden shadow hover:shadow-[#c1ff72] hover:scale-[1.02] transition duration-200 flex flex-col h-full">
                   {project.image && (
                     <div className="relative w-full h-44">
                       <Image
@@ -162,7 +162,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-xs font-medium text-[#c1ff72] bg-zinc-800 px-2 py-1 rounded-sm"
+                          className="text-xs font-medium text-[#c1ff72] bg-surface-subtle px-2 py-1 rounded-sm"
                         >
                           {tag}
                         </span>
@@ -192,7 +192,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
       {/* Final CTA */}
       <section className="mt-14">
-        <div className="bg-[#232325] border border-zinc-800 rounded-sm px-6 py-6 shadow">
+        <div className="bg-surface border border-border-subtle rounded-sm px-6 py-6 shadow">
           <h2 className="text-2xl font-semibold mb-2">
             {service.cta?.heading || "Ready to talk?"}
           </h2>

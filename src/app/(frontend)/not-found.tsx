@@ -31,7 +31,7 @@ export default function NotFound() {
           </Link>
           <Link
             href="/services"
-            className="inline-block border border-zinc-700 text-gray-200 hover:border-[#c1ff72] font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
+            className="inline-block border border-border-subtle text-foreground hover:border-[#c1ff72] font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] shadow"
           >
             Services
           </Link>

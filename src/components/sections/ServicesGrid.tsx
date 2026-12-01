@@ -67,7 +67,7 @@ export default function ServicesGrid({ items }: { items: ServiceCard[] }) {
             key={service.slug}
             href={`/services/${service.slug}`}
             aria-label={`View service: ${service.title}`}
-            className="flex flex-col gap-2 bg-[#232325] rounded-sm px-6 py-5 shadow hover:shadow-[#c1ff72] transition-shadow hover:scale-[1.02] duration-200"
+            className="flex flex-col gap-2 bg-surface border border-border-subtle rounded-sm px-6 py-5 shadow hover:shadow-[#c1ff72] transition-shadow hover:scale-[1.02] duration-200"
           >
             <div className="flex items-center gap-4">
               {service.icon && iconMap[service.icon] ? <div>{iconMap[service.icon]}</div> : null}
@@ -82,7 +82,7 @@ export default function ServicesGrid({ items }: { items: ServiceCard[] }) {
         <div className="mt-6 flex justify-center">
           <button
             onClick={() => setShowAll(!showAll)}
-            className="inline-flex items-center gap-2 bg-[#c1ff72] text-black font-medium px-5 py-2 rounded-sm shadow hover:bg-[#121212] hover:border border-[#c1ff72] hover:text-[#c1ff72] transition duration-200"
+            className="inline-flex items-center gap-2 bg-[#c1ff72] text-black font-medium px-5 py-2 rounded-sm shadow hover:bg-background hover:border border-[#c1ff72] hover:text-[#c1ff72] transition duration-200"
           >
             {showAll ? "Show Less" : "Show More"}
             {showAll ? (

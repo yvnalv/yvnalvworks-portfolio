@@ -35,7 +35,7 @@ export default function Showcase({
     <section className="mt-14">
       {heading && <h2 className="text-2xl font-semibold mb-6">{heading}</h2>}
 
-      <div className="relative w-full max-w-6xl h-[230px] md:h-[500px] mx-auto overflow-hidden rounded shadow-lg border border-zinc-700">
+      <div className="relative w-full max-w-6xl h-[230px] md:h-[500px] mx-auto overflow-hidden rounded shadow-lg border border-border-subtle bg-surface">
         <Image
           src={images[index].url}
           alt={images[index].alt}
@@ -48,14 +48,14 @@ export default function Showcase({
             <button
               onClick={prevImage}
               aria-label="Previous screenshot"
-              className="absolute left-3 top-1/2 -translate-y-1/2 bg-zinc-800/70 hover:bg-zinc-700 text-white p-2 rounded-full"
+              className="absolute left-3 top-1/2 -translate-y-1/2 bg-surface/80 hover:bg-surface-hover border border-border-subtle text-white p-2 rounded-full"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
               onClick={nextImage}
               aria-label="Next screenshot"
-              className="absolute right-3 top-1/2 -translate-y-1/2 bg-zinc-800/70 hover:bg-zinc-700 text-white p-2 rounded-full"
+              className="absolute right-3 top-1/2 -translate-y-1/2 bg-surface/80 hover:bg-surface-hover border border-border-subtle text-white p-2 rounded-full"
             >
               <ChevronRight className="w-5 h-5" />
             </button>

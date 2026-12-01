@@ -46,7 +46,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           {project.tags.map((t) => (
             <span
               key={t.id ?? t.tag}
-              className="text-xs font-medium text-[#c1ff72] bg-zinc-800 px-3 py-1 rounded-sm"
+              className="text-xs font-medium text-[#c1ff72] bg-surface-subtle px-3 py-1 rounded-sm"
             >
               {t.tag}
             </span>

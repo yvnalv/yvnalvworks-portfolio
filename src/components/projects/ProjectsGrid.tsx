@@ -51,7 +51,7 @@ export default function ProjectsGrid({ items }: { items: ProjectCardItem[] }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
         {visible.map((project) => (
           <Link href={`/projects/${project.slug}`} key={project.slug}>
-            <div className="group flex flex-col gap-3 bg-[#232325] rounded-sm overflow-hidden shadow transition duration-200 hover:bg-[#c1ff72] hover:scale-[1.02] h-full">
+            <div className="group flex flex-col gap-3 bg-surface border border-border-subtle rounded-sm overflow-hidden shadow transition duration-200 hover:bg-[#c1ff72] hover:scale-[1.02] h-full">
               {project.image && (
                 <Image
                   src={project.image}
@@ -62,14 +62,14 @@ export default function ProjectsGrid({ items }: { items: ProjectCardItem[] }) {
                 />
               )}
 
-              <div className="flex items-center text-[#c1ff72] gap-4 px-6 pt-4 group-hover:text-[#121212]">
+              <div className="flex items-center text-[#c1ff72] gap-4 px-6 pt-4 group-hover:text-black">
                 {project.icon ? iconMap[project.icon] : null}
-                <h3 className="text-white font-semibold text-lg group-hover:text-[#121212]">
+                <h3 className="text-white font-semibold text-lg group-hover:text-black">
                   {project.title}
                 </h3>
               </div>
 
-              <p className="text-sm text-gray-400 px-6 group-hover:text-[#121212]">
+              <p className="text-sm text-foreground-secondary px-6 group-hover:text-black">
                 {project.description}
               </p>
 
@@ -77,7 +77,7 @@ export default function ProjectsGrid({ items }: { items: ProjectCardItem[] }) {
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-xs font-medium text-[#c1ff72] bg-zinc-800 px-2 py-1 rounded-sm"
+                    className="text-xs font-medium text-[#c1ff72] bg-surface-subtle px-2 py-1 rounded-sm"
                   >
                     {tag}
                   </span>
@@ -96,8 +96,8 @@ export default function ProjectsGrid({ items }: { items: ProjectCardItem[] }) {
               onClick={() => setPage(i + 1)}
               className={`px-4 py-2 rounded-sm border ${
                 page === i + 1
-                  ? "bg-[#c1ff72] text-black"
-                  : "text-gray-300 border-gray-600 hover:bg-gray-700"
+                  ? "bg-[#c1ff72] text-black border-[#c1ff72]"
+                  : "bg-surface text-foreground-secondary border-border-subtle hover:bg-surface-hover"
               } transition`}
             >
               {i + 1}

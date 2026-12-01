@@ -6,7 +6,7 @@ export default async function Footer() {
   const { socials } = await getSiteSettings();
 
   return (
-    <footer className="bg-[#121212] text-gray-400 py-10 mt-12 border-t border-zinc-800">
+    <footer className="bg-surface text-foreground-secondary py-10 mt-12 border-t border-border-subtle">
       <div className="max-w-7xl mx-auto px-8 flex flex-col md:flex-row items-center justify-between gap-6">
         {/* Left: Logo or Name */}
         <div className="text-sm font-semibold text-white">

@@ -48,7 +48,7 @@ export default function ArticlesBrowser({ items }: { items: ArticleCardItem[] })
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search articles..."
-            className="w-full bg-[#232325] border border-zinc-800 text-gray-200 placeholder:text-gray-500 rounded-sm px-4 py-3 outline-none focus:border-[#c1ff72] transition"
+            className="w-full bg-surface border border-border-subtle text-foreground placeholder:text-foreground-muted rounded-sm px-4 py-3 outline-none focus:border-[#c1ff72] transition"
           />
         </div>
 
@@ -60,7 +60,7 @@ export default function ArticlesBrowser({ items }: { items: ArticleCardItem[] })
               className={`text-xs font-medium px-3 py-2 rounded-sm border transition ${
                 activeTag === tag
                   ? "bg-[#c1ff72] text-black border-[#c1ff72]"
-                  : "bg-[#232325] text-gray-300 border-zinc-800 hover:border-[#c1ff72]"
+                  : "bg-surface text-foreground-secondary border-border-subtle hover:border-[#c1ff72]"
               }`}
             >
               {tag}
@@ -72,8 +72,8 @@ export default function ArticlesBrowser({ items }: { items: ArticleCardItem[] })
       {/* Grid */}
       <section>
         {filtered.length === 0 ? (
-          <div className="bg-[#232325] border border-zinc-800 rounded-sm px-6 py-8">
-            <p className="text-gray-300">
+          <div className="bg-surface border border-border-subtle rounded-sm px-6 py-8">
+            <p className="text-foreground-secondary">
               No articles found. Try a different keyword or tag.
             </p>
           </div>
@@ -82,7 +82,7 @@ export default function ArticlesBrowser({ items }: { items: ArticleCardItem[] })
             {filtered.map((article) => (
               <div
                 key={article.slug}
-                className="group bg-[#232325] rounded-sm overflow-hidden shadow hover:shadow-[#c1ff72] hover:scale-[1.02] transition duration-200 flex flex-col"
+                className="group bg-surface border border-border-subtle rounded-sm overflow-hidden shadow hover:shadow-[#c1ff72] hover:scale-[1.02] transition duration-200 flex flex-col"
               >
                 {article.image && (
                   <div className="relative w-full h-48">
@@ -100,13 +100,13 @@ export default function ArticlesBrowser({ items }: { items: ArticleCardItem[] })
                     {article.title}
                   </h3>
 
-                  <p className="text-sm text-gray-400">{article.description}</p>
+                  <p className="text-sm text-foreground-secondary">{article.description}</p>
 
                   <div className="flex flex-wrap gap-2 mt-2">
                     {article.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-xs font-medium text-[#c1ff72] bg-zinc-800 px-2 py-1 rounded-sm"
+                        className="text-xs font-medium text-[#c1ff72] bg-surface-subtle px-2 py-1 rounded-sm"
                       >
                         {tag}
                       </span>
