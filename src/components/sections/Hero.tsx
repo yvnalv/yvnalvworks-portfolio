@@ -1,71 +1,68 @@
-import Image from "next/image";
 import Link from "next/link";
-import { FaInstagram, FaLinkedin, FaGithub } from "react-icons/fa";
-import Container from "@/components/layout/Container";
 import { getSiteSettings } from "@/lib/settings";
+import HeroHeadline from "@/components/sections/HeroHeadline";
 
 export default async function Hero() {
-  const { hero, socials } = await getSiteSettings();
-  const headlineLines = hero.headline.split("\n");
+  const { hero } = await getSiteSettings();
 
   return (
-    <Container className="py-30 md:pt-40 pb-20">
-      <div>
-        <Image
-          src={hero.profileImage}
-          alt={hero.name}
-          width={80}
-          height={80}
-          className="rounded-full mb-6 border border-zinc-800"
-        />
-        <h1 className="text-4xl md:text-5xl font-extrabold mb-3 text-left">
-          {headlineLines.map((line, i) => (
-            <span key={i}>
-              {line}
-              {i < headlineLines.length - 1 && <br />}
-            </span>
-          ))}
-        </h1>
-        <p className="text-gray-300 mb-6 text-left whitespace-pre-line">
+    <section className="relative py-20 md:py-28 px-4 sm:px-6 overflow-hidden text-center">
+      {/* Concentric orbital hairlines centered behind the hero headline */}
+      <div
+        className="pointer-events-none absolute inset-0 grid place-items-center overflow-hidden"
+        aria-hidden="true"
+      >
+        <div className="absolute rounded-full border border-white/[0.035] w-[min(780px,150vw)] h-[min(780px,150vw)]" />
+        <div className="orbit-ring-spin-reverse absolute rounded-full border border-white/[0.055] w-[min(560px,118vw)] h-[min(560px,118vw)]">
+          <svg
+            className="absolute top-[24%] left-[7%] w-[9px] h-[9px] text-white/55"
+            viewBox="0 0 12 12"
+            fill="currentColor"
+          >
+            <path d="M6 0L7.2 4.8L12 6L7.2 7.2L6 12L4.8 7.2L0 6L4.8 4.8Z" />
+          </svg>
+        </div>
+        <div className="orbit-ring-spin absolute rounded-full border border-white/[0.09] w-[min(360px,84vw)] h-[min(360px,84vw)]">
+          <svg
+            className="absolute -top-[5px] left-1/2 -translate-x-1/2 w-[9px] h-[9px] text-accent"
+            viewBox="0 0 12 12"
+            fill="currentColor"
+          >
+            <path d="M6 0L7.2 4.8L12 6L7.2 7.2L6 12L4.8 7.2L0 6L4.8 4.8Z" />
+          </svg>
+          <svg
+            className="absolute bottom-[18%] right-[8%] w-[9px] h-[9px] text-white/55"
+            viewBox="0 0 12 12"
+            fill="currentColor"
+          >
+            <path d="M6 0L7.2 4.8L12 6L7.2 7.2L6 12L4.8 7.2L0 6L4.8 4.8Z" />
+          </svg>
+        </div>
+      </div>
+
+      <div className="relative z-10 max-w-[780px] mx-auto flex flex-col items-center gap-6">
+        <HeroHeadline />
+
+        <p className="max-w-[52ch] text-ink-secondary text-[clamp(0.96rem,1.5vw,1.08rem)] leading-relaxed whitespace-pre-line">
           {hero.intro}
         </p>
 
-        {/* CTA Buttons */}
-        <div className="flex flex-wrap gap-4 mb-6">
+        <div className="flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/projects"
-            className="inline-block bg-[#c1ff72] hover:bg-[#c1ff72] text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] hover:shadow-teal-500/20 shadow"
+            className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-accent hover:bg-accent-hover text-accent-ink text-[0.9rem] font-semibold transition-colors"
           >
             View Projects
           </Link>
           <a
             href={hero.resume}
             download
-            className="inline-block border border-[#c1ff72] text-[#c1ff72] hover:bg-[#c1ff72] hover:text-black font-medium px-6 py-3 rounded-sm transition duration-200 hover:scale-[1.02] hover:shadow-teal-500/20 shadow"
+            className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-elevated hover:bg-surface-hover text-ink text-[0.9rem] font-medium border border-line hover:border-line-strong transition-colors"
           >
             Download Resume
           </a>
         </div>
-
-        {/* Social Icons */}
-        <div className="flex space-x-6 mt-2">
-          {socials.github && (
-            <a href={socials.github} aria-label="Github" className="text-gray-400 hover:text-white">
-              <FaGithub className="w-6 h-6" />
-            </a>
-          )}
-          {socials.instagram && (
-            <a href={socials.instagram} aria-label="Instagram" className="text-gray-400 hover:text-white">
-              <FaInstagram className="w-6 h-6" />
-            </a>
-          )}
-          {socials.linkedin && (
-            <a href={socials.linkedin} aria-label="LinkedIn" className="text-gray-400 hover:text-white">
-              <FaLinkedin className="w-6 h-6" />
-            </a>
-          )}
-        </div>
       </div>
-    </Container>
+    </section>
   );
 }
