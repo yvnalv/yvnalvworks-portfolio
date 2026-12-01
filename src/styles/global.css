@@ -125,12 +125,12 @@ body {
 }
 
 /* ==========================================================================
-   Modern Button System — Option A (Vercel Pill CTAs + Lime Primary + Tactile Press)
-   - .btn-primary      Solid Electric Lime pill CTA (1 primary action per section)
-   - .btn-secondary    Monochrome smoked-glass pill CTA (supporting action)
+   Modern Button System — Option B (Vercel Geist / Raycast 8px Radius + Lime Primary)
+   - .btn-primary      Solid Electric Lime 8px CTA (1 primary action per section)
+   - .btn-secondary    Monochrome smoked-glass 8px CTA (supporting action)
    - .btn-chip         Compact 8px rounded-lg filter / pagination control
    - .btn-chip-active  Active compact chip in Electric Lime
-   - .btn-icon         Circular smoked-glass icon button (carousel controls)
+   - .btn-icon         Compact 10px smoked-glass icon button (carousel controls)
    ========================================================================== */
 .btn-primary,
 .btn-secondary,
@@ -161,9 +161,9 @@ body {
 }
 
 .btn-primary {
-  min-height: 42px;
-  padding: 0 22px;
-  border-radius: 9999px;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 8px;
   font-size: 0.875rem;
   font-weight: 600;
   background-color: #c1ff72;
@@ -183,9 +183,9 @@ body {
 }
 
 .btn-secondary {
-  min-height: 42px;
-  padding: 0 22px;
-  border-radius: 9999px;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 8px;
   font-size: 0.875rem;
   font-weight: 500;
   background-color: #111113;
@@ -257,7 +257,7 @@ body {
 .btn-icon {
   width: 40px;
   height: 40px;
-  border-radius: 9999px;
+  border-radius: 10px;
   background-color: rgba(10, 10, 12, 0.78);
   color: #ededed;
   backdrop-filter: blur(8px);
