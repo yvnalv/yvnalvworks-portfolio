@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "@/styles/global.css";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 
-// The footer reads site-settings from the CMS, so every frontend route renders
-// per request. Keeps the Docker image buildable without a database.
+// The footer and navbar read site-settings from the CMS, so every frontend route
+// renders per request. Keeps the Docker image buildable without a database.
 export const dynamic = "force-dynamic";
 
-const inter = Inter({
+const geistSans = Geist({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-geist-sans",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
 });
 
 export const metadata: Metadata = {
@@ -29,17 +34,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body
-        className={`bg-zinc-950 ${inter.variable} font-sans`}
-      >
-        <Navbar />
+    <html lang="en" className={`dark ${geistSans.variable} ${geistMono.variable}`}>
+      <body className="bg-canvas text-ink font-sans antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent-ink"
+        >
+          Skip to main content
+        </a>
 
-        <main className="min-h-screen px-8">
+        <div className="page-stage">
+          <Navbar />
+
+          <main id="main-content" className="min-h-screen">
             {children}
-        </main>
+          </main>
 
-        <Footer />
+          <Footer />
+        </div>
       </body>
     </html>
   );

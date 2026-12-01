@@ -1,11 +1,15 @@
 type ContainerProps = {
   children: React.ReactNode;
   className?: string;
+  id?: string;
 };
 
-export default function Container({ children, className = "" }: ContainerProps) {
+export default function Container({ children, className = "", id }: ContainerProps) {
   return (
-    <section className={`md:py-10 px-2 sm:px-6 lg:px-8 max-w-7xl mx-auto ${className}`}>
+    <section
+      id={id}
+      className={`w-full max-w-[1120px] mx-auto px-4 sm:px-6 ${className}`}
+    >
       {children}
     </section>
   );

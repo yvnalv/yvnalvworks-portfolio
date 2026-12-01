@@ -1,24 +1,313 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f0ece2;
-  --foreground: #121212;
+  --bg-canvas: #000000;
+  --bg-surface: #070708;
+  --bg-elevated: #101013;
+  --bg-hover: #151519;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.28);
+
+  --text-primary: #ededed;
+  --text-secondary: #a1a1a6;
+  --text-muted: #8a8a92;
+
+  --accent: #c1ff72;
+  --accent-hover: #d2ff96;
+  --accent-ink: #080808;
+  --accent-soft: rgba(193, 255, 114, 0.12);
+  --accent-border: rgba(193, 255, 114, 0.42);
+
+  /* Raycast-geometry floating navbar tokens (single blurred surface) */
+  --nav-bg: rgba(18, 18, 22, 0.72);
+  --nav-border: rgba(255, 255, 255, 0.09);
+  --nav-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 8px 32px rgba(0, 0, 0, 0.55);
+
+  --ease-out-expo: cubic-bezier(0.2, 0, 0, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-surface-hover: var(--bg-hover);
+
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+
+  --color-line: var(--border-default);
+  --color-line-subtle: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #121212;
-    --foreground: #f0ece2;
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  [role="button"],
+  [role="tab"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  /* font-family: Arial, Helvetica, sans-serif; */
+/* ==========================================================================
+   Raycast Floating Navbar Surface
+   ========================================================================== */
+.nav-raycast-surface {
+  background: var(--nav-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--nav-border);
+  box-shadow: var(--nav-shadow);
+}
+
+/* ==========================================================================
+   Synced Page Stage for Multilingual Splash Exit
+   ========================================================================== */
+.page-stage {
+  transition: transform 780ms var(--ease-curtain);
+}
+
+body.splash-running .page-stage {
+  transform: translateY(30px);
+}
+
+/* Dennis Snellenberg Multilingual "Hello" Splash Screen */
+.splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  background: #101112;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(0%);
+}
+
+.splash-overlay.exiting {
+  transition: transform 780ms var(--ease-curtain);
+  transform: translateY(-116%);
+  pointer-events: none;
+}
+
+.splash-dome {
+  position: absolute;
+  left: -10%;
+  top: calc(100% - 1px);
+  width: 120%;
+  height: 14vh;
+  background: #101112;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  transition: height 760ms var(--ease-curtain);
+}
+
+.splash-overlay.exiting .splash-dome {
+  height: 0vh;
+}
+
+/* ==========================================================================
+   vercel.com/design Hero Orbital Rings & Interactive Typography
+   ========================================================================== */
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes loupeGlide {
+  0% {
+    left: 16%;
+  }
+  100% {
+    left: 78%;
+  }
+}
+
+@keyframes cursorDrift {
+  0% {
+    transform: translate(0px, 0px);
+  }
+  100% {
+    transform: translate(var(--dx, 5px), var(--dy, -6px));
+  }
+}
+
+.orbit-ring-spin {
+  animation: orbitSpin 42s linear infinite;
+}
+
+.orbit-ring-spin-reverse {
+  animation: orbitSpinReverse 64s linear infinite;
+}
+
+.word-wireframe {
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.5);
+  transition: color 240ms var(--ease-out-expo), -webkit-text-stroke-color 240ms var(--ease-out-expo);
+}
+
+.word-wireframe:hover {
+  color: var(--accent);
+  -webkit-text-stroke-color: var(--accent);
+}
+
+.word-loupe-glass {
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0.03) 65%,
+    transparent
+  );
+  backdrop-filter: blur(1px) brightness(1.22);
+  -webkit-backdrop-filter: blur(1px) brightness(1.22);
+  box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.25), 0 6px 18px rgba(0, 0, 0, 0.55);
+  animation: loupeGlide 5.5s ease-in-out infinite alternate;
+}
+
+/* ==========================================================================
+   vercel.com/design Architectural Resource Card Canvases
+   ========================================================================== */
+.art-drafting {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.art-drafting::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    62deg,
+    transparent 0 110px,
+    rgba(255, 255, 255, 0.06) 110px 111px
+  );
+  pointer-events: none;
+}
+
+.art-fluted {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.028) 0 18px,
+    transparent 18px 36px
+  );
+}
+
+/* ==========================================================================
+   vercel.com/design Translucent Hardware-Bezel Project Cards
+   ========================================================================== */
+.bezel-card {
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 280ms var(--ease-out-expo), border-color 280ms var(--ease-out-expo);
+}
+
+.bezel-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.bezel-tint-lime {
+  background: linear-gradient(
+    180deg,
+    rgba(193, 255, 114, 0.16) 0%,
+    rgba(255, 255, 255, 0.03) 38%,
+    rgba(11, 11, 13, 0.98) 100%
+  );
+}
+
+.bezel-tint-cyan {
+  background: linear-gradient(
+    180deg,
+    rgba(56, 189, 248, 0.16) 0%,
+    rgba(255, 255, 255, 0.03) 38%,
+    rgba(11, 11, 13, 0.98) 100%
+  );
+}
+
+.bezel-tint-silver {
+  background: linear-gradient(
+    180deg,
+    rgba(228, 228, 231, 0.16) 0%,
+    rgba(255, 255, 255, 0.03) 38%,
+    rgba(11, 11, 13, 0.98) 100%
+  );
+}
+
+/* ==========================================================================
+   vercel.com/design Orbital Contact Grid & Cursor Drift
+   ========================================================================== */
+.orbital-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 20px 20px;
+  mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 35%, transparent 92%);
+  -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 35%, transparent 92%);
+}
+
+.cursor-drift {
+  animation: cursorDrift 6s ease-in-out infinite alternate;
+}
+
+/* Reduced motion respects user accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
