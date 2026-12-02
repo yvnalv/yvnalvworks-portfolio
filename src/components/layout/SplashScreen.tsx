@@ -115,7 +115,7 @@ export default function SplashScreen() {
         }`}
       >
         <span
-          className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#c1ff72]"
+          className="h-2.5 w-2.5 shrink-0 rounded-full bg-accent"
           aria-hidden="true"
         />
         <span>{word}</span>

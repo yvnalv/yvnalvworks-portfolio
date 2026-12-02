@@ -26,7 +26,7 @@ export default function ResumeView({ resume, contact }: ResumeViewProps) {
           initial={{ opacity: 0, y: -40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="text-4xl md:text-5xl font-bold text-[#c1ff72]"
+          className="text-4xl md:text-5xl font-bold text-accent"
         >
           Resume
         </motion.h1>
@@ -95,7 +95,7 @@ export default function ResumeView({ resume, contact }: ResumeViewProps) {
                     initial={{ width: 0 }}
                     animate={{ width: `${skill.level}%` }}
                     transition={{ duration: 1 }}
-                    className="bg-[#c1ff72] h-full rounded"
+                    className="bg-accent h-full rounded"
                   />
                 </div>
               </div>
@@ -115,7 +115,7 @@ export default function ResumeView({ resume, contact }: ResumeViewProps) {
                 viewport={{ once: true }}
                 className="vercel-card rounded-2xl p-5"
               >
-                <div className="flex items-center gap-2 mb-2 text-[#c1ff72]">
+                <div className="flex items-center gap-2 mb-2 text-accent">
                   <CheckCircleFill className="w-4 h-4" />
                   <h3 className="font-bold">{cert.title}</h3>
                 </div>

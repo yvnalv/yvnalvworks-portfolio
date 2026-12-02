@@ -88,7 +88,7 @@ export default function TableOfContents({
                     item.level === 3 ? "pl-4 text-[13px]" : ""
                   } ${
                     isActive
-                      ? "text-[#c1ff72] font-medium"
+                      ? "text-accent font-medium"
                       : "text-foreground-secondary hover:text-white"
                   }`}
                 >
@@ -121,7 +121,7 @@ export default function TableOfContents({
                     item.level === 3 ? "pl-6 text-[13px]" : "pl-3.5 text-sm"
                   } ${
                     isActive
-                      ? "border-[#c1ff72] text-white font-medium"
+                      ? "border-accent text-white font-medium"
                       : "border-transparent text-foreground-muted hover:text-white hover:border-white/30"
                   }`}
                 >

@@ -14,8 +14,64 @@
 
   --background: var(--ds-background-100);
   --foreground: var(--ds-gray-1000);
+
+  /* Semantic Brand Accent Tokens (switch presets via data-accent on <html>) */
+  --accent: #c1ff72;
+  --accent-hover: #d4ff9a;
+  --accent-active: #b4f562;
+  --accent-ink: #080808;
+  --accent-rgb: 193, 255, 114;
+
   --ease-vercel: cubic-bezier(0.2, 0, 0, 1);
   --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+:root[data-accent="teal"] {
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-active: #14b8a6;
+  --accent-ink: #061412;
+  --accent-rgb: 45, 212, 191;
+}
+
+:root[data-accent="emerald"] {
+  --accent: #34d399;
+  --accent-hover: #6ee7b7;
+  --accent-active: #10b981;
+  --accent-ink: #05130e;
+  --accent-rgb: 52, 211, 153;
+}
+
+:root[data-accent="sage"] {
+  --accent: #a3d96c;
+  --accent-hover: #bce88c;
+  --accent-active: #8cc455;
+  --accent-ink: #080808;
+  --accent-rgb: 163, 217, 108;
+}
+
+:root[data-accent="monochrome"] {
+  --accent: #ededed;
+  --accent-hover: #ffffff;
+  --accent-active: #d4d4d8;
+  --accent-ink: #080808;
+  --accent-rgb: 237, 237, 237;
+}
+
+:root[data-accent="ice"] {
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-active: #0ea5e9;
+  --accent-ink: #06111a;
+  --accent-rgb: 56, 189, 248;
+}
+
+:root[data-accent="amber"] {
+  --accent: #f59e0b;
+  --accent-hover: #fbbf24;
+  --accent-active: #d97706;
+  --accent-ink: #0c0904;
+  --accent-rgb: 245, 158, 11;
 }
 
 @theme inline {
@@ -28,6 +84,11 @@
   --color-foreground: var(--ds-gray-1000);
   --color-foreground-secondary: var(--ds-gray-900);
   --color-foreground-muted: var(--ds-gray-800);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-active: var(--accent-active);
+  --color-accent-ink: var(--accent-ink);
 
   --font-sans: var(--font-plus-jakarta-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -168,8 +229,8 @@
 .bg-light-lime {
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(193, 255, 114, 0.075) 0%,
-    rgba(193, 255, 114, 0.025) 42%,
+    rgba(var(--accent-rgb), 0.075) 0%,
+    rgba(var(--accent-rgb), 0.025) 42%,
     transparent 72%
   );
   filter: blur(56px);
@@ -201,7 +262,7 @@
     90deg,
     transparent 0%,
     rgba(255, 255, 255, 0.04) 30%,
-    rgba(193, 255, 114, 0.28) 50%,
+    rgba(var(--accent-rgb), 0.28) 50%,
     rgba(255, 255, 255, 0.04) 70%,
     transparent 100%
   );
@@ -224,7 +285,7 @@
 }
 
 .bg-node-pulse {
-  box-shadow: 0 0 10px rgba(193, 255, 114, 0.35);
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.35);
   animation: nodeBreath 5.5s ease-in-out infinite;
 }
 
@@ -359,7 +420,7 @@ body.splash-running .page-stage {
 .vercel-bezel-lime {
   background: linear-gradient(
     180deg,
-    rgba(193, 255, 114, 0.14) 0%,
+    rgba(var(--accent-rgb), 0.14) 0%,
     rgba(255, 255, 255, 0.03) 36%,
     rgba(10, 10, 11, 0.99) 100%
   );
@@ -422,7 +483,7 @@ body.splash-running .page-stage {
 .btn-chip:focus-visible,
 .btn-chip-active:focus-visible,
 .btn-icon:focus-visible {
-  outline: 2px solid #c1ff72;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -432,20 +493,20 @@ body.splash-running .page-stage {
   border-radius: 8px;
   font-size: 0.875rem;
   font-weight: 600;
-  background-color: #c1ff72;
-  color: #080808;
+  background-color: var(--accent);
+  color: var(--accent-ink);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
     0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
 .btn-primary:hover {
-  background-color: #d4ff9a;
+  background-color: var(--accent-hover);
 }
 
 .btn-primary:active {
   transform: scale(0.97);
-  background-color: #b4f562;
+  background-color: var(--accent-active);
 }
 
 .btn-secondary {
@@ -505,15 +566,15 @@ body.splash-running .page-stage {
 
 .btn-chip-active {
   font-weight: 600;
-  background-color: #c1ff72;
-  color: #080808;
+  background-color: var(--accent);
+  color: var(--accent-ink);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    0 0 0 1px #c1ff72;
+    0 0 0 1px var(--accent);
 }
 
 .btn-chip-active:hover {
-  background-color: #d4ff9a;
+  background-color: var(--accent-hover);
 }
 
 .btn-chip-active:active {

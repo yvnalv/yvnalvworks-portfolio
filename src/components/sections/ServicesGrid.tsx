@@ -26,15 +26,15 @@ export type ServiceCard = {
 // Maps a service's `icon` text field to a react-bootstrap icon (same set the
 // /services index uses). Unknown/empty values simply render no icon.
 const iconMap: Record<string, JSX.Element> = {
-  GraphUp: <GraphUp className="text-[#c1ff72] text-3xl" />,
-  Database: <Database className="text-[#c1ff72] text-3xl" />,
-  Eye: <Eye className="text-[#c1ff72] text-3xl" />,
-  CodeSlash: <CodeSlash className="text-[#c1ff72] text-3xl" />,
-  PersonLinesFill: <PersonLinesFill className="text-[#c1ff72] text-3xl" />,
-  Diagram3: <Diagram3 className="text-[#c1ff72] text-3xl" />,
-  Cpu: <Cpu className="text-[#c1ff72] text-3xl" />,
-  HddNetwork: <HddNetwork className="text-[#c1ff72] text-3xl" />,
-  LightningCharge: <LightningCharge className="text-[#c1ff72] text-3xl" />,
+  GraphUp: <GraphUp className="text-accent text-3xl" />,
+  Database: <Database className="text-accent text-3xl" />,
+  Eye: <Eye className="text-accent text-3xl" />,
+  CodeSlash: <CodeSlash className="text-accent text-3xl" />,
+  PersonLinesFill: <PersonLinesFill className="text-accent text-3xl" />,
+  Diagram3: <Diagram3 className="text-accent text-3xl" />,
+  Cpu: <Cpu className="text-accent text-3xl" />,
+  HddNetwork: <HddNetwork className="text-accent text-3xl" />,
+  LightningCharge: <LightningCharge className="text-accent text-3xl" />,
 };
 
 export default function ServicesGrid({ items }: { items: ServiceCard[] }) {
@@ -75,7 +75,7 @@ export default function ServicesGrid({ items }: { items: ServiceCard[] }) {
                   {iconMap[service.icon]}
                 </div>
               ) : null}
-              <span className="font-semibold text-base text-white tracking-[-0.015em] group-hover:text-[#c1ff72] transition-colors">
+              <span className="font-semibold text-base text-white tracking-[-0.015em] group-hover:text-accent transition-colors">
                 {service.title}
               </span>
             </div>

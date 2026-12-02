@@ -48,7 +48,7 @@ export default function ArticlesBrowser({ items }: { items: ArticleCardItem[] })
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search articles..."
-            className="w-full bg-surface border border-border-subtle text-foreground placeholder:text-foreground-muted rounded-sm px-4 py-3 outline-none focus:border-[#c1ff72] transition"
+            className="w-full bg-surface border border-border-subtle text-foreground placeholder:text-foreground-muted rounded-sm px-4 py-3 outline-none focus:border-accent transition"
           />
         </div>
 
@@ -103,7 +103,7 @@ export default function ArticlesBrowser({ items }: { items: ArticleCardItem[] })
                   )}
 
                   <div className="pt-3.5 px-2 flex flex-col gap-2 flex-grow">
-                    <h3 className="text-white font-semibold text-base tracking-[-0.015em] group-hover:text-[#c1ff72] transition-colors leading-snug">
+                    <h3 className="text-white font-semibold text-base tracking-[-0.015em] group-hover:text-accent transition-colors leading-snug">
                       {article.title}
                     </h3>
 
@@ -115,7 +115,7 @@ export default function ArticlesBrowser({ items }: { items: ArticleCardItem[] })
                       {article.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-xs font-medium text-[#c1ff72] bg-surface-subtle border border-white/[0.07] px-2 py-0.5 rounded-md"
+                          className="text-xs font-medium text-accent bg-surface-subtle border border-white/[0.07] px-2 py-0.5 rounded-md"
                         >
                           {tag}
                         </span>

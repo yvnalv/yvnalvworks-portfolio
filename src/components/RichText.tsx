@@ -74,13 +74,13 @@ export default function RichText({
         "[&_h4]:text-lg [&_h4]:font-semibold [&_h4]:text-white [&_h4]:mt-6 [&_h4]:mb-2",
         "[&_ul]:list-disc [&_ul]:list-inside [&_ul]:mb-5 [&_ul]:space-y-2",
         "[&_ol]:list-decimal [&_ol]:list-inside [&_ol]:mb-5 [&_ol]:space-y-2",
-        "[&_a]:text-[#c1ff72] [&_a]:underline hover:[&_a]:text-white",
+        "[&_a]:text-accent [&_a]:underline hover:[&_a]:text-white",
         "[&_strong]:text-white [&_strong]:font-semibold",
-        "[&_blockquote]:border-l-2 [&_blockquote]:border-[#c1ff72] [&_blockquote]:pl-4",
+        "[&_blockquote]:border-l-2 [&_blockquote]:border-accent [&_blockquote]:pl-4",
         "[&_blockquote]:italic [&_blockquote]:text-gray-400 [&_blockquote]:my-6",
         "[&_hr]:border-border-subtle [&_hr]:my-10",
         "[&_img]:rounded-xl [&_img]:my-6",
-        "[&_code]:text-[#c1ff72] [&_code]:font-mono",
+        "[&_code]:text-accent [&_code]:font-mono",
         className,
       ].join(" ")}
     >

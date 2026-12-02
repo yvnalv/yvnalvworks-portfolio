@@ -30,7 +30,7 @@ export default async function ContactPage() {
         </h2>
 
         <div className="vercel-card rounded-2xl p-6 sm:p-7">
-          <div className="flex items-center gap-3 mb-4 text-[#c1ff72]">
+          <div className="flex items-center gap-3 mb-4 text-accent">
             <Envelope className="text-2xl" />
             <span className="font-medium">Email</span>
           </div>
@@ -78,7 +78,7 @@ export default async function ContactPage() {
             className="vercel-card-interactive rounded-2xl p-6"
             >
             <div className="flex items-center gap-3 mb-2">
-                <Linkedin className="text-[#c1ff72] text-2xl" />
+                <Linkedin className="text-accent text-2xl" />
                 <span className="font-medium">LinkedIn</span>
             </div>
             <p className="text-sm text-gray-400">
@@ -92,7 +92,7 @@ export default async function ContactPage() {
             className="vercel-card-interactive rounded-2xl p-6"
             >
             <div className="flex items-center gap-3 mb-2">
-                <Github className="text-[#c1ff72] text-2xl" />
+                <Github className="text-accent text-2xl" />
                 <span className="font-medium">GitHub</span>
             </div>
             <p className="text-sm text-gray-400">
@@ -106,7 +106,7 @@ export default async function ContactPage() {
             className="vercel-card-interactive rounded-2xl p-6"
             >
             <div className="flex items-center gap-3 mb-2">
-                <Instagram className="text-[#c1ff72] text-2xl" />
+                <Instagram className="text-accent text-2xl" />
                 <span className="font-medium">Instagram</span>
             </div>
             <p className="text-sm text-gray-400">

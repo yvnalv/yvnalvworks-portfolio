@@ -16,27 +16,27 @@ export default async function Footer() {
 
         {/* Center: Navigation */}
         <nav className="flex flex-wrap items-center justify-center gap-6 text-sm">
-          <Link href="/" className="hover:text-[#c1ff72] transition">Home</Link>
-          <Link href="/projects" className="hover:text-[#c1ff72] transition">Projects</Link>
-          <Link href="/services" className="hover:text-[#c1ff72] transition">Services</Link>
-          <Link href="/contact" className="hover:text-[#c1ff72] transition">Contact</Link>
+          <Link href="/" className="hover:text-accent transition">Home</Link>
+          <Link href="/projects" className="hover:text-accent transition">Projects</Link>
+          <Link href="/services" className="hover:text-accent transition">Services</Link>
+          <Link href="/contact" className="hover:text-accent transition">Contact</Link>
           <ReplayIntroButton />
         </nav>
 
         {/* Right: Social Icons */}
         <div className="flex gap-4 text-xl">
           {socials.github && (
-            <a href={socials.github} target="_blank" className="hover:text-[#c1ff72] transition" aria-label="GitHub">
+            <a href={socials.github} target="_blank" className="hover:text-accent transition" aria-label="GitHub">
               <FaGithub />
             </a>
           )}
           {socials.linkedin && (
-            <a href={socials.linkedin} target="_blank" className="hover:text-[#c1ff72] transition" aria-label="LinkedIn">
+            <a href={socials.linkedin} target="_blank" className="hover:text-accent transition" aria-label="LinkedIn">
               <FaLinkedin />
             </a>
           )}
           {socials.instagram && (
-            <a href={socials.instagram} target="_blank" className="hover:text-[#c1ff72] transition" aria-label="Instagram">
+            <a href={socials.instagram} target="_blank" className="hover:text-accent transition" aria-label="Instagram">
               <FaInstagram />
             </a>
           )}

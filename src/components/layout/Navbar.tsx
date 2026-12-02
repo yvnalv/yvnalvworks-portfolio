@@ -22,7 +22,7 @@ export default function Navbar() {
       <div className="backdrop-blur-md bg-surface/80 border border-border-subtle rounded-xl shadow-lg px-6 py-3 flex items-center justify-between w-[90vw] max-w-2xs sm:max-w-2xl md:max-w-2xl">
         {/* Logo */}
         <Link href="/" className="text-lg font-semibold">
-          yvnalv<span className="text-[#c1ff72]">works</span>
+          yvnalv<span className="text-accent">works</span>
         </Link>
 
         {/* Desktop nav */}

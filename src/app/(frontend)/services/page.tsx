@@ -21,15 +21,15 @@ import { getSiteSettings, buildMailto } from "@/lib/settings";
 import type { Service } from "@/payload-types";
 
 const iconMap: Record<string, JSX.Element> = {
-  GraphUp: <GraphUp className="text-[#c1ff72] text-3xl" />,
-  Database: <Database className="text-[#c1ff72] text-3xl" />,
-  Eye: <Eye className="text-[#c1ff72] text-3xl" />,
-  CodeSlash: <CodeSlash className="text-[#c1ff72] text-3xl" />,
-  PersonLinesFill: <PersonLinesFill className="text-[#c1ff72] text-3xl" />,
-  Diagram3: <Diagram3 className="text-[#c1ff72] text-3xl" />,
-  Cpu: <Cpu className="text-[#c1ff72] text-3xl" />,
-  HddNetwork: <HddNetwork className="text-[#c1ff72] text-3xl" />,
-  LightningCharge: <LightningCharge className="text-[#c1ff72] text-3xl" />,
+  GraphUp: <GraphUp className="text-accent text-3xl" />,
+  Database: <Database className="text-accent text-3xl" />,
+  Eye: <Eye className="text-accent text-3xl" />,
+  CodeSlash: <CodeSlash className="text-accent text-3xl" />,
+  PersonLinesFill: <PersonLinesFill className="text-accent text-3xl" />,
+  Diagram3: <Diagram3 className="text-accent text-3xl" />,
+  Cpu: <Cpu className="text-accent text-3xl" />,
+  HddNetwork: <HddNetwork className="text-accent text-3xl" />,
+  LightningCharge: <LightningCharge className="text-accent text-3xl" />,
 };
 
 export default async function ServicesIndexPage() {
@@ -78,7 +78,7 @@ export default async function ServicesIndexPage() {
                     {iconMap[service.icon]}
                   </div>
                 ) : null}
-                <h2 className="font-semibold text-base text-white tracking-[-0.015em] group-hover:text-[#c1ff72] transition-colors">
+                <h2 className="font-semibold text-base text-white tracking-[-0.015em] group-hover:text-accent transition-colors">
                   {service.title}
                 </h2>
               </div>
@@ -100,7 +100,7 @@ export default async function ServicesIndexPage() {
                 </div>
               )}
 
-              <div className="mt-auto pt-4 flex items-center gap-2 text-sm text-[#c1ff72] font-medium">
+              <div className="mt-auto pt-4 flex items-center gap-2 text-sm text-accent font-medium">
                 <span>View details</span>
                 <ArrowRight className="transition-transform duration-200 group-hover:translate-x-1" />
               </div>

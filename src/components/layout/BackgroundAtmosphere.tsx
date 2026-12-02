@@ -17,9 +17,9 @@ export default function BackgroundAtmosphere() {
         <div className="bg-scan-vertical absolute top-0 left-[68%] w-px h-[520px]" />
 
         {/* Subtle pulsing calibration nodes in the upper-right negative space */}
-        <span className="bg-node-pulse bg-node-delay-1 absolute top-[144px] right-[22%] h-1.5 w-1.5 rounded-full bg-[#c1ff72]/60" />
+        <span className="bg-node-pulse bg-node-delay-1 absolute top-[144px] right-[22%] h-1.5 w-1.5 rounded-full bg-accent/60" />
         <span className="bg-node-pulse bg-node-delay-2 absolute top-[240px] right-[14%] h-1 w-1 rounded-full bg-white/45" />
-        <span className="bg-node-pulse bg-node-delay-3 absolute top-[336px] right-[28%] h-1 w-1 rounded-full bg-[#c1ff72]/40" />
+        <span className="bg-node-pulse bg-node-delay-3 absolute top-[336px] right-[28%] h-1 w-1 rounded-full bg-accent/40" />
 
         {/* Silky fine micro-grain across the lit zone (anti-banding, never sandy) */}
         <div className="bg-studio-grain-lit absolute inset-0" />

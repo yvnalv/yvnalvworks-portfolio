@@ -52,7 +52,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             {service.tags.map((t) => (
               <span
                 key={t.id ?? t.tag}
-                className="text-xs font-medium text-[#c1ff72] bg-surface-subtle px-3 py-1 rounded-sm"
+                className="text-xs font-medium text-accent bg-surface-subtle px-3 py-1 rounded-sm"
               >
                 {t.tag}
               </span>
@@ -143,7 +143,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         <div className="mt-6">
           <Link
             href="/projects"
-            className="inline-block text-sm text-[#c1ff72] hover:text-white font-medium"
+            className="inline-block text-sm text-accent hover:text-white font-medium"
           >
             Browse all projects →
           </Link>

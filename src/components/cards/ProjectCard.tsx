@@ -49,7 +49,7 @@ export default function ProjectCard({
 
       <div className="pt-3.5 px-1.5 pb-0.5 grid gap-1 mt-auto min-w-0">
         <div className="flex items-baseline justify-between gap-2 min-w-0">
-          <h3 className="min-w-0 flex-1 text-[0.95rem] font-semibold text-white tracking-[-0.015em] group-hover:text-[#c1ff72] transition-colors truncate">
+          <h3 className="min-w-0 flex-1 text-[0.95rem] font-semibold text-white tracking-[-0.015em] group-hover:text-accent transition-colors truncate">
             {project.title}
           </h3>
           <span className="min-w-0 max-w-[42%] font-mono text-[0.72rem] text-foreground-muted truncate text-right">

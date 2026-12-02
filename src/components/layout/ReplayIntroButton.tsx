@@ -7,7 +7,7 @@ export default function ReplayIntroButton() {
     <button
       type="button"
       onClick={() => window.dispatchEvent(new Event(REPLAY_SPLASH_EVENT))}
-      className="text-sm text-[#c1ff72] hover:text-[#d4ff9a] transition cursor-pointer"
+      className="text-sm text-accent hover:text-accent-hover transition cursor-pointer"
     >
       Replay Intro
     </button>

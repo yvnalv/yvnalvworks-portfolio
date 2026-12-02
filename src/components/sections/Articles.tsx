@@ -57,7 +57,7 @@ export default async function ArticlesSection() {
                 </div>
               )}
               <div className="pt-3.5 px-2 flex flex-col gap-2 flex-grow">
-                <h3 className="text-white font-semibold text-base tracking-[-0.015em] group-hover:text-[#c1ff72] transition-colors leading-snug">
+                <h3 className="text-white font-semibold text-base tracking-[-0.015em] group-hover:text-accent transition-colors leading-snug">
                   {article.title}
                 </h3>
                 <p className="text-sm text-foreground-secondary leading-relaxed">
@@ -67,7 +67,7 @@ export default async function ArticlesSection() {
                   {(article.tags ?? []).map((t) => (
                     <span
                       key={t.id ?? t.tag}
-                      className="text-xs font-medium text-[#c1ff72] bg-surface-subtle border border-white/[0.07] px-2 py-0.5 rounded-md"
+                      className="text-xs font-medium text-accent bg-surface-subtle border border-white/[0.07] px-2 py-0.5 rounded-md"
                     >
                       {t.tag}
                     </span>
