@@ -55,6 +55,82 @@
 }
 
 /* ==========================================================================
+   Atmospheric Grainy Studio Background (yvnalvworks Original Pattern)
+   - Asymmetric top-left charcoal-silver key light + whisper Electric Lime rim
+   - Optical calibration micro-dot & sparse fiducial crosshair lattice (masked)
+   - Layered monochrome SVG feTurbulence film grain (lit spotlight + global matte)
+   ========================================================================== */
+.bg-studio-light {
+  background:
+    radial-gradient(
+      ellipse 56% 62% at 24% 8%,
+      rgba(255, 255, 255, 0.095) 0%,
+      rgba(255, 255, 255, 0.042) 38%,
+      rgba(255, 255, 255, 0.012) 64%,
+      transparent 84%
+    ),
+    radial-gradient(
+      ellipse 44% 52% at 78% 12%,
+      rgba(193, 255, 114, 0.05) 0%,
+      rgba(193, 255, 114, 0.016) 44%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 90% 45% at 50% 0%,
+      rgba(255, 255, 255, 0.032) 0%,
+      transparent 75%
+    );
+}
+
+.bg-studio-pattern {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg stroke='rgba(255,255,255,0.14)' stroke-width='1'%3E%3Cline x1='48' y1='44' x2='48' y2='52'/%3E%3Cline x1='44' y1='48' x2='52' y2='48'/%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='0.9' fill='rgba(255,255,255,0.11)'/%3E%3Ccircle cx='36' cy='12' r='0.9' fill='rgba(255,255,255,0.08)'/%3E%3Ccircle cx='60' cy='12' r='0.9' fill='rgba(255,255,255,0.08)'/%3E%3Ccircle cx='84' cy='12' r='0.9' fill='rgba(255,255,255,0.11)'/%3E%3Ccircle cx='12' cy='36' r='0.9' fill='rgba(255,255,255,0.08)'/%3E%3Ccircle cx='84' cy='36' r='0.9' fill='rgba(255,255,255,0.08)'/%3E%3Ccircle cx='12' cy='60' r='0.9' fill='rgba(255,255,255,0.08)'/%3E%3Ccircle cx='84' cy='60' r='0.9' fill='rgba(255,255,255,0.08)'/%3E%3Ccircle cx='12' cy='84' r='0.9' fill='rgba(255,255,255,0.11)'/%3E%3Ccircle cx='36' cy='84' r='0.9' fill='rgba(255,255,255,0.08)'/%3E%3Ccircle cx='60' cy='84' r='0.9' fill='rgba(255,255,255,0.08)'/%3E%3Ccircle cx='84' cy='84' r='0.9' fill='rgba(255,255,255,0.11)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 96px 96px;
+  opacity: 0.72;
+  mask-image: radial-gradient(
+    ellipse 78% 72% at 36% 18%,
+    #000 18%,
+    rgba(0, 0, 0, 0.45) 54%,
+    transparent 86%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 78% 72% at 36% 18%,
+    #000 18%,
+    rgba(0, 0, 0, 0.45) 54%,
+    transparent 86%
+  );
+}
+
+.bg-studio-grain-lit {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+  opacity: 0.32;
+  mix-blend-mode: overlay;
+  mask-image: radial-gradient(
+    ellipse 86% 78% at 38% 14%,
+    #000 22%,
+    rgba(0, 0, 0, 0.48) 58%,
+    transparent 92%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 86% 78% at 38% 14%,
+    #000 22%,
+    rgba(0, 0, 0, 0.48) 58%,
+    transparent 92%
+  );
+}
+
+.bg-studio-grain-global {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='g' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  opacity: 0.045;
+  mix-blend-mode: soft-light;
+}
+
+/* ==========================================================================
    Multilingual Curved-Dome Splash Screen & Synced Page Stage
    ========================================================================== */
 .page-stage {

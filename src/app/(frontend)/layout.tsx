@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "@/styles/global.css";
+import BackgroundAtmosphere from "@/components/layout/BackgroundAtmosphere";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import SplashScreen from "@/components/layout/SplashScreen";
@@ -39,10 +40,11 @@ export default function RootLayout({
       lang="en"
       className={`dark ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-background text-foreground font-sans antialiased">
+      <body className="relative bg-background text-foreground font-sans antialiased">
         <SplashScreen />
+        <BackgroundAtmosphere />
 
-        <div className="page-stage">
+        <div className="page-stage relative z-10">
           <Navbar />
 
           <main className="min-h-screen px-8">
