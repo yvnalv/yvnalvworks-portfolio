@@ -34,6 +34,10 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   html,
   body {
     background-color: var(--background);
@@ -340,6 +344,9 @@ body.splash-running .page-stage {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .vercel-card-interactive,
   .vercel-bezel,
   .btn-primary,

@@ -7,9 +7,11 @@ import Image from "next/image";
 import type { Metadata } from "next";
 
 import Container from "@/components/layout/Container";
+import TableOfContents from "@/components/layout/TableOfContents";
 import RichText from "@/components/RichText";
 import { getBySlug } from "@/lib/content";
 import { buildMetadata } from "@/lib/metadata";
+import { extractLexicalHeadings } from "@/lib/toc";
 import type { Article } from "@/payload-types";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -42,10 +44,12 @@ export default async function ArticleDetailPage({ params }: Props) {
       ? article.coverImage
       : null;
 
+  const headings = extractLexicalHeadings(article.content);
+
   return (
     <Container className="py-30 md:py-40">
-      <article className="max-w-3xl mx-auto">
-        <header className="mb-10">
+      <article className={headings.length > 0 ? "max-w-5xl mx-auto" : "max-w-3xl mx-auto"}>
+        <header className="mb-10 max-w-3xl">
           <h1 className="text-3xl md:text-5xl font-bold mb-4">{article.title}</h1>
           <p className="text-gray-400 text-lg leading-relaxed">
             {article.description}
@@ -66,7 +70,7 @@ export default async function ArticleDetailPage({ params }: Props) {
         </header>
 
         {cover?.url && (
-          <div className="vercel-bezel-static vercel-bezel-silver p-2.5 rounded-[20px] mb-10">
+          <div className="vercel-bezel-static vercel-bezel-silver p-2.5 rounded-[20px] mb-12">
             <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-surface border border-white/[0.08]">
               <Image
                 src={cover.url}
@@ -80,7 +84,16 @@ export default async function ArticleDetailPage({ params }: Props) {
           </div>
         )}
 
-        <RichText data={article.content} />
+        {headings.length > 0 ? (
+          <div className="grid grid-cols-1 lg:grid-cols-[210px_minmax(0,1fr)] gap-8 lg:gap-12">
+            <TableOfContents items={headings} />
+            <div className="min-w-0 max-w-3xl">
+              <RichText data={article.content} />
+            </div>
+          </div>
+        ) : (
+          <RichText data={article.content} />
+        )}
       </article>
     </Container>
   );

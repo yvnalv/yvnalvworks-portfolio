@@ -6,6 +6,7 @@ import type {
   DefaultNodeTypes,
   SerializedBlockNode,
 } from "@payloadcms/richtext-lexical";
+import { createHeadingIdGenerator, extractNodeText } from "@/lib/toc";
 
 type CodeBlockData = {
   blockType: "code";
@@ -15,16 +16,34 @@ type CodeBlockData = {
 
 type NodeTypes = DefaultNodeTypes | SerializedBlockNode<CodeBlockData>;
 
-const converters: JSXConvertersFunction<NodeTypes> = ({ defaultConverters }) => ({
-  ...defaultConverters,
-  blocks: {
-    code: ({ node }) => (
-      <pre className="my-6 overflow-x-auto rounded bg-[#18181a] border border-zinc-800 p-4 text-sm">
-        <code className="text-gray-200">{node.fields.code}</code>
-      </pre>
-    ),
-  },
-});
+function buildConverters(): JSXConvertersFunction<NodeTypes> {
+  const nextId = createHeadingIdGenerator();
+
+  return ({ defaultConverters }) => ({
+    ...defaultConverters,
+    heading: ({ node, nodesToJSX }) => {
+      const children = nodesToJSX({ nodes: node.children });
+      const Tag = node.tag;
+      if (Tag === "h2" || Tag === "h3") {
+        const label = extractNodeText(node).trim();
+        const id = label ? nextId(label) : undefined;
+        return (
+          <Tag id={id} className="scroll-mt-28">
+            {children}
+          </Tag>
+        );
+      }
+      return <Tag>{children}</Tag>;
+    },
+    blocks: {
+      code: ({ node }) => (
+        <pre className="my-6 overflow-x-auto vercel-card rounded-2xl p-4 text-sm font-mono">
+          <code className="text-gray-200">{node.fields.code}</code>
+        </pre>
+      ),
+    },
+  });
+}
 
 /**
  * Renders a Payload rich-text (Lexical) value as styled JSX.
@@ -39,6 +58,8 @@ export default function RichText({
   data: Parameters<typeof PayloadRichText>[0]["data"];
   className?: string;
 }) {
+  const converters = buildConverters();
+
   return (
     // The wrapper is ours: `disableContainer` removes Payload's own container,
     // so the typography classes must live on a div we render — passing both
@@ -57,9 +78,9 @@ export default function RichText({
         "[&_strong]:text-white [&_strong]:font-semibold",
         "[&_blockquote]:border-l-2 [&_blockquote]:border-[#c1ff72] [&_blockquote]:pl-4",
         "[&_blockquote]:italic [&_blockquote]:text-gray-400 [&_blockquote]:my-6",
-        "[&_hr]:border-zinc-800 [&_hr]:my-10",
-        "[&_img]:rounded [&_img]:my-6",
-        "[&_code]:text-[#c1ff72]",
+        "[&_hr]:border-border-subtle [&_hr]:my-10",
+        "[&_img]:rounded-xl [&_img]:my-6",
+        "[&_code]:text-[#c1ff72] [&_code]:font-mono",
         className,
       ].join(" ")}
     >

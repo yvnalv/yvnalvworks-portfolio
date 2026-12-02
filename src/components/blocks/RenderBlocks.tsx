@@ -42,11 +42,12 @@ export default function RenderBlocks({
     <>
       {blocks.map((block, i) => {
         const key = block.id ?? `${block.blockType}-${i}`;
+        const sectionId = `section-${i}`;
 
         switch (block.blockType) {
           case "prose":
             return (
-              <section key={key} className="mb-10">
+              <section key={key} id={sectionId} className="mb-10 scroll-mt-28">
                 <Heading>{block.heading}</Heading>
                 <RichText data={block.body} />
               </section>
@@ -56,7 +57,7 @@ export default function RenderBlocks({
             const numbered = block.style === "numbered";
             const ListTag = numbered ? "ol" : "ul";
             return (
-              <section key={key} className="mb-10">
+              <section key={key} id={sectionId} className="mb-10 scroll-mt-28">
                 <Heading>{block.heading}</Heading>
                 <ListTag
                   className={`${
@@ -81,7 +82,7 @@ export default function RenderBlocks({
 
           case "callout":
             return (
-              <section key={key} className="mb-10">
+              <section key={key} id={sectionId} className="mb-10 scroll-mt-28">
                 <div className="vercel-card rounded-2xl p-5">
                   {block.heading && (
                     <h3 className="text-lg font-semibold mb-2">{block.heading}</h3>
@@ -93,10 +94,10 @@ export default function RenderBlocks({
 
           case "diagram":
             return (
-              <section key={key} className="mb-10">
+              <section key={key} id={sectionId} className="mb-10 scroll-mt-28 min-w-0">
                 <Heading>{block.heading}</Heading>
                 <div className="vercel-card rounded-2xl p-5 overflow-x-auto">
-                  <pre className="text-sm text-gray-300 leading-relaxed whitespace-pre-wrap">
+                  <pre className="text-sm text-gray-300 leading-relaxed whitespace-pre-wrap font-mono">
                     {block.content}
                   </pre>
                 </div>
@@ -109,12 +110,13 @@ export default function RenderBlocks({
               .filter((x): x is ShowcaseImage => x !== null);
 
             return (
-              <Showcase
-                key={key}
-                heading={block.heading}
-                images={images}
-                note={block.note}
-              />
+              <div key={key} id={sectionId} className="scroll-mt-28">
+                <Showcase
+                  heading={block.heading}
+                  images={images}
+                  note={block.note}
+                />
+              </div>
             );
           }
 

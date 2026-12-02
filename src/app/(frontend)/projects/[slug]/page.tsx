@@ -8,7 +8,9 @@ import type { Metadata } from "next";
 
 import { getBySlug } from "@/lib/content";
 import RenderBlocks from "@/components/blocks/RenderBlocks";
+import TableOfContents from "@/components/layout/TableOfContents";
 import { buildMetadata } from "@/lib/metadata";
+import type { TocItem } from "@/lib/toc";
 import type { Project } from "@/payload-types";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -37,6 +39,15 @@ export default async function ProjectDetailPage({ params }: Props) {
       ? project.coverImage
       : null;
 
+  const sectionHeadings: TocItem[] = (project.sections ?? [])
+    .map((block, idx): TocItem | null => {
+      const heading = "heading" in block ? block.heading : null;
+      return heading
+        ? { id: `section-${idx}`, label: heading, level: 2 }
+        : null;
+    })
+    .filter((item): item is TocItem => item !== null);
+
   return (
     <div className="max-w-5xl mx-auto py-30 md:py-40 px-4">
       <h1 className="text-3xl md:text-5xl font-bold mb-4">{project.title}</h1>
@@ -55,7 +66,7 @@ export default async function ProjectDetailPage({ params }: Props) {
       )}
 
       {cover?.url && (
-        <div className="vercel-bezel-static vercel-bezel-lime p-2.5 rounded-[20px] mb-10">
+        <div className="vercel-bezel-static vercel-bezel-lime p-2.5 rounded-[20px] mb-12">
           <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-surface border border-white/[0.08]">
             <Image
               src={cover.url}
@@ -69,7 +80,16 @@ export default async function ProjectDetailPage({ params }: Props) {
         </div>
       )}
 
-      <RenderBlocks blocks={project.sections} />
+      {sectionHeadings.length > 0 ? (
+        <div className="grid grid-cols-1 lg:grid-cols-[210px_minmax(0,1fr)] gap-8 lg:gap-12">
+          <TableOfContents items={sectionHeadings} />
+          <div className="min-w-0">
+            <RenderBlocks blocks={project.sections} />
+          </div>
+        </div>
+      ) : (
+        <RenderBlocks blocks={project.sections} />
+      )}
     </div>
   );
 }
